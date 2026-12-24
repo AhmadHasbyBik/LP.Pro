@@ -5,6 +5,8 @@ import { EASE } from '@/lib/utils';
 import type { ProcessStep } from '@/types';
 import { Reveal, SectionLabel, WordReveal } from './primitives';
 
+const ANGKA = ['Nol', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh'];
+
 export function Process({ steps }: { steps: ProcessStep[] }) {
     const listRef = useRef<HTMLOListElement>(null);
     const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 70%', 'end 60%'] });
@@ -20,7 +22,8 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
                         <SectionLabel index="03">Proses kerja</SectionLabel>
                         <WordReveal
                             id="proses-title"
-                            text="Lima langkah yang jelas, tanpa kejutan di tengah jalan."
+                            // Jumlah mengikuti data di admin (tambah/hapus langkah tidak membuat judul salah).
+                            text={`${ANGKA[steps.length] ?? steps.length} langkah yang jelas, tanpa kejutan di tengah jalan.`}
                             highlight="jelas,"
                             className="mt-6 font-display text-display-md text-stone-900"
                         />

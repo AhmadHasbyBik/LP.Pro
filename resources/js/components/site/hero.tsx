@@ -109,7 +109,7 @@ export function Hero({ hero, site }: { hero: HeroData; site: Site }) {
                         style={{ animationDelay: '1s' }}
                     >
                         <p className="flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.18em] text-clay-600 uppercase">
-                            <ArchMark className="h-4 w-3 text-clay-500" /> Sejak {site.about.foundedYear ?? '2017'}
+                            <ArchMark className="h-4 w-3 text-clay-500" /> {site.about.foundedYear ? `Sejak ${site.about.foundedYear}` : site.name}
                         </p>
                         <span aria-hidden className="mt-3 block h-px w-10 bg-brass-400" />
                         <p className="mt-3 font-display text-lg leading-snug text-stone-900">{site.serviceArea ?? site.city}</p>
