@@ -72,6 +72,10 @@ class SiteSettings extends Page
                                     ->helperText('Opsional. Bila kosong, logo teks bawaan yang dipakai. Disarankan PNG/SVG transparan.'),
                                 Fields::image('logo_light', 'brand', ['Bebas' => null])->label('Logo putih (untuk latar gelap)')
                                     ->acceptedFileTypes(['image/png', 'image/webp', 'image/svg+xml', 'image/jpeg']),
+                                Fields::image('favicon', 'brand', ['1:1' => '1:1'])->label('Favicon (ikon tab browser)')
+                                    ->acceptedFileTypes(['image/png', 'image/svg+xml'])
+                                    ->maxSize(512)
+                                    ->helperText('Opsional. PNG persegi minimal 64×64 px atau SVG. Bila kosong, favicon bawaan yang dipakai.'),
                             ]),
                         ]),
                         Tab::make('Kontak & Lokasi')->icon(Heroicon::OutlinedMapPin)->schema([

@@ -305,6 +305,7 @@ Untuk perubahan **kode**:
 | Email notifikasi tidak terkirim | Cron belum aktif (bagian 4), atau kredensial SMTP salah. Uji: `php artisan queue:work --once` lalu lihat `storage/logs/laravel.log`. |
 | `Specified key was too long` saat migrate | MySQL lama; sudah ditangani (`defaultStringLength(191)`). Pastikan memakai versi kode terbaru. |
 | Lupa password admin | Di Terminal: `php artisan tinker` → `App\Models\User::where('email','email@anda')->first()->update(['password' => 'password-baru']);` |
+| Formulir kontak sering ditolak "terlalu banyak pesan" padahal jarang dipakai | Situs berada di belakang Cloudflare/proxy sehingga semua pengunjung terbaca ber-IP sama. Isi `TRUSTED_PROXIES=*` di `.env`, lalu `php artisan optimize:clear && php artisan optimize`. |
 
 ---
 
