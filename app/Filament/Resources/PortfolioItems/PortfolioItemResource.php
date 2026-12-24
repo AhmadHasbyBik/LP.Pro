@@ -2,23 +2,16 @@
 
 namespace App\Filament\Resources\PortfolioItems;
 
-use App\Filament\Resources\PortfolioItems\Pages;
-use App\Models\PortfolioItem;
 use App\Filament\Support\Fields;
+use App\Models\PortfolioItem;
 use BackedEnum;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -58,7 +51,7 @@ class PortfolioItemResource extends Resource
                     ->createOptionForm([TextInput::make('category')->label('Kategori baru')->required()])
                     ->createOptionUsing(fn (array $data) => $data['category'])
                     ->helperText('Pilih kategori yang ada atau ketik baru lewat tombol +.'),
-                TextInput::make('location')->label('Lokasi')->placeholder('Dago, Bandung'),
+                TextInput::make('location')->label('Lokasi')->placeholder('Banyumanik, Semarang'),
                 TextInput::make('year')->label('Tahun')->numeric()->minValue(1990)->maxValue(2100),
                 Textarea::make('description')->label('Deskripsi singkat')->rows(3)->maxLength(500),
                 Fields::visible(),
