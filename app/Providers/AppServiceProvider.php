@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Support\SiteContent;
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureTrustedProxies();
         $this->configureRateLimiting();
         $this->shareSeoWithRootView();
     }
@@ -42,6 +44,19 @@ class AppServiceProvider extends ServiceProvider
             ? Password::min(10)->letters()->numbers()
             : null,
         );
+    }
+
+    /**
+     * Bila situs di belakang Cloudflare/proxy, isi TRUSTED_PROXIES di .env agar
+     * IP pengunjung asli yang dipakai (batas kirim formulir tidak tercampur).
+     */
+    protected function configureTrustedProxies(): void
+    {
+        $proxies = config('app.trusted_proxies');
+
+        if (filled($proxies)) {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', (string) $proxies)));
+        }
     }
 
     protected function configureRateLimiting(): void

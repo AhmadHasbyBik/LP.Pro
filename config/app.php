@@ -97,6 +97,12 @@ return [
 
     'cipher' => 'AES-256-CBC',
 
+    /*
+    | Proxy tepercaya (mis. Cloudflare): '*' atau daftar IP dipisah koma.
+    | Kosongkan bila situs tidak berada di belakang proxy.
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
     'key' => env('APP_KEY'),
 
     'previous_keys' => [
