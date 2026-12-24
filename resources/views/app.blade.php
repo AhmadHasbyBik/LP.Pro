@@ -113,7 +113,11 @@
             <script type="application/ld+json">{!! json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
         @endforeach
 
-        <link rel="icon" href="{{ $seo['faviconUrl'] ?? '/favicon.svg' }}" type="image/svg+xml">
+        @if (! empty($seo['faviconUrl']))
+            <link rel="icon" href="{{ $seo['faviconUrl'] }}" @if (str_ends_with($seo['faviconUrl'], '.svg')) type="image/svg+xml" @endif>
+        @else
+            <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        @endif
         <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">

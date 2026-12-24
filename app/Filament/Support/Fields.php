@@ -2,6 +2,7 @@
 
 namespace App\Filament\Support;
 
+use App\Support\SiteContent;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -73,6 +74,9 @@ class Fields
     {
         return $table
             ->reorderable('sort')
+            // Urutan disimpan lewat satu query massal (tanpa event model), jadi
+            // cache konten publik dibersihkan manual agar urutan baru langsung tampil.
+            ->afterReordering(fn () => SiteContent::flush())
             ->defaultSort('sort')
             ->paginated(false)
             ->reorderRecordsTriggerAction(fn ($action, bool $isReordering) => $action
