@@ -12,7 +12,7 @@
     if ($c) {
         $business = array_filter([
             '@context' => 'https://schema.org',
-            '@type' => 'LocalBusiness',
+            '@type' => 'MedicalClinic',
             '@id' => $canonical.'#bisnis',
             'name' => $site['name'] ?? null,
             'description' => $description ?: null,
@@ -76,7 +76,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <meta name="theme-color" content="#FAF7F2">
+        <meta name="theme-color" content="#FCF9F8">
         <meta name="color-scheme" content="light">
 
         {{-- SEO: dirender server-side dari Pengaturan Situs --}}
@@ -119,16 +119,16 @@
         <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
         {{-- Font self-host: preload agar teks tidak "melompat" --}}
-        <link rel="preload" href="/fonts/fraunces-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="preload" href="/fonts/fraunces-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/playfair-display-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/fonts/playfair-display-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
         @if ($heroImage)
             <link rel="preload" as="image" href="{{ $heroImage['src'] }}"
-                @if ($heroImage['srcset']) imagesrcset="{{ $heroImage['srcset'] }}" imagesizes="(min-width: 1024px) 42vw, 88vw" @endif
+                @if ($heroImage['srcset']) imagesrcset="{{ $heroImage['srcset'] }}" imagesizes="(min-width: 1024px) 28vw, 80vw" @endif
                 fetchpriority="high">
         @endif
 
-        <style>html{background:#FAF7F2}</style>
+        <style>html{background:#FCF9F8}</style>
 
         @if (! empty($site['ga4Id']))
             {{-- GA4 dimuat setelah halaman siap agar tidak memperlambat --}}
@@ -158,10 +158,10 @@
         {{-- Cadangan tanpa JavaScript: konten inti tetap terbaca --}}
         @if ($c)
             <noscript>
-                <main style="max-width:48rem;margin:0 auto;padding:2rem;font-family:Georgia,serif;color:#1C1A17">
+                <main style="max-width:48rem;margin:0 auto;padding:2rem;font-family:Georgia,serif;color:#22121B">
                     <h1>{{ $c['hero']['title'] ?? $site['name'] }}</h1>
                     <p>{{ $c['hero']['subtitle'] ?? $description }}</p>
-                    <h2>Layanan</h2>
+                    <h2>Perawatan</h2>
                     <ul>
                         @foreach ($c['services'] ?? [] as $s)
                             <li><strong>{{ $s['title'] }}</strong>: {{ $s['summary'] }}</li>

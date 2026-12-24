@@ -37,9 +37,9 @@ class PortfolioItemResource extends Resource
 
     protected static ?string $modelLabel = 'foto galeri';
 
-    protected static ?string $pluralModelLabel = 'Galeri Portofolio';
+    protected static ?string $pluralModelLabel = 'Galeri Klinik';
 
-    protected static ?string $navigationLabel = 'Galeri Portofolio';
+    protected static ?string $navigationLabel = 'Galeri Klinik';
 
     protected static ?string $recordTitleAttribute = 'title';
 
@@ -47,11 +47,11 @@ class PortfolioItemResource extends Resource
     {
         return $schema->columns(3)->components([
             Section::make('Foto')->columnSpan(2)->schema([
-                Fields::image('image', 'galeri')->label('Foto proyek')->required()
+                Fields::image('image', 'galeri')->label('Foto')->required()
                     ->helperText('Foto potret, lanskap, maupun persegi akan tersusun rapi otomatis (masonry). Maks. 8 MB.'),
             ]),
             Section::make('Keterangan')->columnSpan(1)->schema([
-                TextInput::make('title')->label('Judul proyek')->required()->maxLength(120),
+                TextInput::make('title')->label('Judul foto')->required()->maxLength(120),
                 Select::make('category')->label('Kategori')->required()
                     ->options(fn () => PortfolioItem::categoryOptions())
                     ->searchable()

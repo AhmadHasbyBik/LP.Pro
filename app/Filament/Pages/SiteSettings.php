@@ -62,8 +62,8 @@ class SiteSettings extends Page
                             Grid::make(2)->schema([
                                 TextInput::make('site_name')->label('Nama usaha')->required()->maxLength(80),
                                 TextInput::make('tagline')->label('Tagline')->maxLength(140),
-                                TextInput::make('business_type')->label('Bidang usaha')->placeholder('Studio arsitektur & interior'),
-                                TextInput::make('service_area')->label('Area layanan')->placeholder('Bandung Raya & Jabodetabek'),
+                                TextInput::make('business_type')->label('Bidang usaha')->placeholder('Klinik kecantikan & perawatan kulit'),
+                                TextInput::make('service_area')->label('Area layanan')->placeholder('Semarang & sekitarnya'),
                                 TextInput::make('founded_year')->label('Tahun berdiri')->numeric()->minValue(1900)->maxValue(2100),
                             ]),
                             Grid::make(2)->schema([
@@ -84,7 +84,8 @@ class SiteSettings extends Page
                                 TextInput::make('phone')->label('Telepon kantor')->tel(),
                                 TextInput::make('notification_email')->label('Email penerima notifikasi formulir')->email()
                                     ->helperText('Setiap pesan dari formulir kontak dikirim ke alamat ini.'),
-                                TextInput::make('opening_hours')->label('Jam operasional')->placeholder('Senin–Sabtu, 09.00–17.00'),
+                                TextInput::make('opening_hours')->label('Jam praktik')->placeholder('Senin–Sabtu 10.00–20.00, Minggu 10.00–16.00 WIB')
+                                    ->helperText('Slot jam di bagian Reservasi diatur di resources/js/lib/reservasi.ts.'),
                             ]),
                             Textarea::make('address')->label('Alamat lengkap')->rows(2),
                             Grid::make(3)->schema([
@@ -112,8 +113,8 @@ class SiteSettings extends Page
                                 TextInput::make('pinterest')->label('Pinterest')->url(),
                             ]),
                         ]),
-                        Tab::make('Tentang Kami')->icon(Heroicon::OutlinedBookOpen)->schema([
-                            TextInput::make('about_eyebrow')->label('Label kecil')->placeholder('Tentang kami'),
+                        Tab::make('Tentang Klinik')->icon(Heroicon::OutlinedBookOpen)->schema([
+                            TextInput::make('about_eyebrow')->label('Label kecil')->placeholder('Tentang klinik'),
                             TextInput::make('about_title')->label('Judul')->maxLength(160),
                             Textarea::make('about_body')->label('Cerita singkat')->rows(6)
                                 ->helperText('2–3 paragraf pendek. Pisahkan paragraf dengan baris kosong.'),
@@ -137,7 +138,7 @@ class SiteSettings extends Page
                         Tab::make('Ajakan & Footer')->icon(Heroicon::OutlinedMegaphone)->schema([
                             TextInput::make('cta_title')->label('Judul ajakan besar')->maxLength(140),
                             Textarea::make('cta_body')->label('Teks ajakan')->rows(3),
-                            TextInput::make('cta_button_label')->label('Teks tombol')->placeholder('Konsultasi Gratis'),
+                            TextInput::make('cta_button_label')->label('Teks tombol')->placeholder('Konsultasi via WhatsApp'),
                             Textarea::make('footer_note')->label('Teks singkat di footer')->rows(2),
                         ]),
                         Tab::make('SEO & Analitik')->icon(Heroicon::OutlinedMagnifyingGlass)->schema([

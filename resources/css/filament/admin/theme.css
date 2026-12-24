@@ -4,61 +4,60 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
-/* ——— Branding Lawang di panel admin ——— */
+/* ——— Branding Seruni di panel admin ——— */
 :root {
-    --lawang-clay: #a9482a;
-    --lawang-ink: #1e2a23;
-    --lawang-brass: #c9a15b;
-    --lawang-stone: #faf7f2;
+    --seruni-rose: #b34a61;
+    --seruni-plum: #22121b;
+    --seruni-gold: #cfa265;
+    --seruni-porcelain: #fcf9f8;
 }
 
-.lawang-brand {
+.seruni-brand {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--lawang-ink);
+    color: var(--seruni-plum);
 }
-.dark .lawang-brand {
-    color: var(--lawang-stone);
+.dark .seruni-brand {
+    color: var(--seruni-porcelain);
 }
-.lawang-brand__mark {
-    width: 1.45rem;
-    height: 1.8rem;
-    color: var(--lawang-clay);
+.seruni-brand__mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--seruni-rose);
 }
-.lawang-brand__name {
-    font-family: 'Fraunces Variable', Georgia, serif;
-    font-size: 1.35rem;
+.seruni-brand__name {
+    font-family: 'Playfair Display Variable', Georgia, serif;
+    font-size: 1.3rem;
     font-weight: 500;
     letter-spacing: -0.01em;
-    font-variation-settings: 'opsz' 72;
 }
 
-/* Halaman login: latar hangat dengan lengkung khas */
+/* Halaman login: latar porselen dengan cahaya rose lembut */
 .fi-simple-layout {
     background:
-        radial-gradient(60rem 40rem at 110% -10%, rgb(169 72 42 / 0.14), transparent 60%),
-        radial-gradient(40rem 30rem at -10% 110%, rgb(201 161 91 / 0.16), transparent 60%),
-        var(--lawang-stone);
+        radial-gradient(60rem 40rem at 110% -10%, rgb(179 74 97 / 0.14), transparent 60%),
+        radial-gradient(40rem 30rem at -10% 110%, rgb(207 162 101 / 0.16), transparent 60%),
+        var(--seruni-porcelain);
 }
 .dark .fi-simple-layout {
     background:
-        radial-gradient(60rem 40rem at 110% -10%, rgb(169 72 42 / 0.22), transparent 60%),
-        #141a16;
+        radial-gradient(60rem 40rem at 110% -10%, rgb(179 74 97 / 0.22), transparent 60%),
+        #180c13;
 }
 .fi-simple-main {
-    border-radius: 1.25rem;
-    box-shadow: 0 30px 80px -30px rgb(28 26 23 / 0.35);
+    border-radius: 1.75rem;
+    box-shadow: 0 30px 80px -30px rgb(34 18 27 / 0.35);
 }
-.lawang-login-note {
+.seruni-login-note {
     margin-top: 0.25rem;
     text-align: center;
     font-size: 0.8rem;
-    color: rgb(107 97 83);
+    color: rgb(117 103 99);
 }
 
 .fi-header-heading {
-    font-family: 'Fraunces Variable', Georgia, serif;
+    font-family: 'Playfair Display Variable', Georgia, serif;
     font-weight: 500;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
 }

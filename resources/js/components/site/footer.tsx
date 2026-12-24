@@ -3,14 +3,14 @@ import { trackWhatsapp } from '@/lib/analytics';
 import { whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
 import { NAV_ITEMS } from './navbar';
-import { ArchMark, Logo, SocialIcon } from './primitives';
+import { Logo, SeruniMark, SocialIcon } from './primitives';
 
 export function Footer({ site, services }: { site: Site; services: Service[] }) {
     const year = new Date().getFullYear();
     const wa = whatsappUrl(site.whatsappNumber, site.whatsappMessage);
 
     return (
-        <footer className="grain relative overflow-hidden bg-ink-950 text-stone-300">
+        <footer className="grain relative overflow-hidden bg-plum-950 text-stone-300">
             <div className="container-x relative z-[2] pt-20 sm:pt-28">
                 <div className="grid gap-12 border-b border-stone-50/10 pb-16 md:grid-cols-2 lg:grid-cols-12">
                     <div className="md:col-span-2 lg:col-span-3">
@@ -19,7 +19,7 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                         {site.socials.length > 0 && (
                             <div className="mt-8 flex gap-2">
                                 {site.socials.map((s) => (
-                                    <a key={s.key} href={s.url} target="_blank" rel="noopener" aria-label={s.label} className="grid size-11 place-items-center rounded-full ring-1 ring-stone-50/15 transition-colors hover:bg-stone-50 hover:text-ink-950">
+                                    <a key={s.key} href={s.url} target="_blank" rel="noopener" aria-label={s.label} className="grid size-11 place-items-center rounded-full ring-1 ring-stone-50/15 transition-colors hover:bg-stone-50 hover:text-plum-950">
                                         <SocialIcon name={s.key} className="size-[1.1rem]" />
                                     </a>
                                 ))}
@@ -28,7 +28,7 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                     </div>
 
                     <nav aria-label="Tautan footer" className="lg:col-span-2 lg:col-start-5">
-                        <h2 className="text-xs font-semibold tracking-[0.16em] text-brass-300 uppercase">Jelajahi</h2>
+                        <h2 className="text-xs font-semibold tracking-[0.16em] text-gold-300 uppercase">Jelajahi</h2>
                         <ul className="mt-5 space-y-3">
                             {[...NAV_ITEMS, { id: 'kontak', label: 'Kontak' }].map((item) => (
                                 <li key={item.id}>
@@ -41,11 +41,11 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                     </nav>
 
                     <div className="lg:col-span-3">
-                        <h2 className="text-xs font-semibold tracking-[0.16em] text-brass-300 uppercase">Layanan</h2>
+                        <h2 className="text-xs font-semibold tracking-[0.16em] text-gold-300 uppercase">Perawatan</h2>
                         <ul className="mt-5 space-y-3">
                             {services.map((s) => (
                                 <li key={s.id}>
-                                    <a href="#layanan" className="transition-colors hover:text-stone-50">
+                                    <a href="#perawatan" className="transition-colors hover:text-stone-50">
                                         {s.title}
                                     </a>
                                 </li>
@@ -54,7 +54,7 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                     </div>
 
                     <div className="lg:col-span-3">
-                        <h2 className="text-xs font-semibold tracking-[0.16em] text-brass-300 uppercase">Studio</h2>
+                        <h2 className="text-xs font-semibold tracking-[0.16em] text-gold-300 uppercase">Klinik</h2>
                         <address className="mt-5 space-y-3 not-italic">
                             {site.address && (
                                 <p>
@@ -83,8 +83,8 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
 
                 {/* Wordmark raksasa sebagai penutup */}
                 <div aria-hidden className="relative flex items-end gap-[2vw] overflow-hidden pt-10 select-none">
-                    <ArchMark className="h-[14vw] w-auto shrink-0 text-clay-500 lg:h-[11rem]" />
-                    <p className="font-display text-[clamp(4rem,17vw,15rem)] leading-[0.78] font-light tracking-[-0.05em] whitespace-nowrap text-stone-50/90">{site.name.split(' ')[0]}</p>
+                    <SeruniMark className="size-[13vw] shrink-0 self-center text-rose-400 lg:size-[10rem]" />
+                    <p className="font-display text-[clamp(4rem,17vw,15rem)] pb-[0.12em] leading-[0.9] tracking-[-0.04em] whitespace-nowrap text-stone-50/90 italic">{site.name.split(' ')[0]}</p>
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-stone-50/10 py-8 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">

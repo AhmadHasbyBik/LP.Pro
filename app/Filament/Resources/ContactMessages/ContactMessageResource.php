@@ -73,7 +73,7 @@ class ContactMessageResource extends Resource
                 TextEntry::make('created_at')->label('Dikirim')->dateTime('d M Y, H:i'),
                 TextEntry::make('whatsapp')->label('WhatsApp')->copyable()->copyMessage('Nomor disalin'),
                 TextEntry::make('email')->label('Email')->placeholder('—')->copyable(),
-                TextEntry::make('service')->label('Layanan diminati')->placeholder('—')->badge(),
+                TextEntry::make('service')->label('Perawatan diminati')->placeholder('—')->badge(),
                 TextEntry::make('read_at')->label('Dibaca')->dateTime('d M Y, H:i')->placeholder('Belum'),
                 TextEntry::make('message')->label('Pesan')->columnSpanFull()->prose(),
             ]),
@@ -118,7 +118,7 @@ class ContactMessageResource extends Resource
                     ->tooltip(fn (bool $state) => $state ? 'Sudah dibaca' : 'Belum dibaca'),
                 TextColumn::make('name')->label('Nama')->searchable()
                     ->description(fn (ContactMessage $record) => $record->whatsapp),
-                TextColumn::make('service')->label('Layanan')->badge()->placeholder('—')->searchable(),
+                TextColumn::make('service')->label('Perawatan')->badge()->placeholder('—')->searchable(),
                 TextColumn::make('message')->label('Pesan')->limit(60)->wrap()->searchable(),
                 TextColumn::make('created_at')->label('Masuk')->since()->sortable()
                     ->tooltip(fn (ContactMessage $record) => $record->created_at?->format('d M Y H:i')),

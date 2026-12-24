@@ -80,7 +80,7 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
             role="dialog"
             aria-modal="true"
             aria-label={`Galeri: ${item.title}`}
-            className="fixed inset-0 z-[70] flex flex-col bg-ink-950/95 text-stone-50 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex flex-col bg-plum-950/95 text-stone-50 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.35 }}
@@ -133,7 +133,7 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
             </div>
 
             <div className="px-5 py-5 text-center sm:px-8">
-                <p className="text-xs tracking-[0.14em] text-brass-300 uppercase">{item.category}</p>
+                <p className="text-xs tracking-[0.14em] text-gold-300 uppercase">{item.category}</p>
                 <h2 className="mt-1 font-display text-2xl">{item.title}</h2>
                 {(item.location || item.year) && <p className="mt-1 text-sm text-stone-400">{[item.location, item.year].filter(Boolean).join(' · ')}</p>}
                 <p className="mt-3 hidden text-xs text-stone-500 sm:block">Gunakan ← → untuk berpindah, Esc untuk menutup</p>

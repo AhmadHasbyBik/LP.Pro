@@ -1,10 +1,11 @@
-# Lawang Studio: Landing Page + Panel Admin
+# Seruni Skin Clinic: Landing Page + Panel Admin
 
-Landing page satu halaman untuk studio arsitektur & interior, lengkap dengan panel admin
-untuk mengelola semua isinya tanpa menyentuh kode. Dirancang agar bisa dipasang di
+Landing page satu halaman untuk klinik kecantikan & perawatan kulit, lengkap dengan panel admin
+untuk mengelola semua isinya tanpa menyentuh kode. Pengunjung bisa memilih perawatan,
+tanggal, dan jam lalu mengirim reservasi lewat WhatsApp. Dirancang agar bisa dipasang di
 **hosting cPanel biasa** (PHP + MySQL, tanpa Node.js di server).
 
-> Semua konten bawaan (nama "Lawang Studio", alamat, nomor, testimoni, foto) adalah
+> Semua konten bawaan (nama "Seruni Skin Clinic", alamat, nomor, dokter, testimoni, foto) adalah
 > **contoh fiktif**. Ganti sebelum situs dipublikasikan (lihat [Daftar yang harus diganti](#daftar-yang-harus-diganti)).
 
 | Bagian | Teknologi |
@@ -123,8 +124,8 @@ Pastikan ekstensi berikut aktif (cPanel » Select PHP Version » Extensions):
 
 cPanel » **MySQL® Databases**:
 
-1. *Create New Database*, misalnya `lawang` → nama lengkapnya jadi `cpaneluser_lawang`.
-2. *Add New User*, misalnya `lawang`, dengan password kuat → `cpaneluser_lawang`.
+1. *Create New Database*, misalnya `seruni` → nama lengkapnya jadi `cpaneluser_seruni`.
+2. *Add New User*, misalnya `seruni`, dengan password kuat → `cpaneluser_seruni`.
 3. *Add User To Database* → centang **ALL PRIVILEGES**.
 
 Catat nama database, user, dan password-nya.
@@ -135,22 +136,22 @@ Kode aplikasi (termasuk `.env`) **tidak boleh** bisa diakses dari internet. Kare
 proyek ditaruh di luar `public_html`, dan hanya isi folder `public/` yang terbuka.
 
 1. cPanel » **File Manager** » buka folder home (`/home/cpaneluser/`).
-2. Unggah zip, lalu **Extract** sehingga menjadi `/home/cpaneluser/lawang/`
+2. Unggah zip, lalu **Extract** sehingga menjadi `/home/cpaneluser/seruni/`
    (di dalamnya ada `app/`, `bootstrap/`, `public/`, `vendor/`, `artisan`, dst.).
 
 Lalu pilih **salah satu** cara berikut:
 
-#### Cara A (disarankan): arahkan document root ke `lawang/public`
+#### Cara A (disarankan): arahkan document root ke `seruni/public`
 
 Bisa dipakai untuk *addon domain* / *subdomain*, dan di banyak hosting juga untuk domain utama:
 
-cPanel » **Domains** » klik domain » ubah **Document Root** menjadi `lawang/public` » Simpan.
+cPanel » **Domains** » klik domain » ubah **Document Root** menjadi `seruni/public` » Simpan.
 
 Selesai, lanjut ke 3.4.
 
 #### Cara B: domain utama tetap memakai `public_html`
 
-1. Salin **seluruh isi** `lawang/public/` (termasuk file tersembunyi `.htaccess`) ke
+1. Salin **seluruh isi** `seruni/public/` (termasuk file tersembunyi `.htaccess`) ke
    `public_html/`.
 2. Edit `public_html/index.php`, ganti isinya menjadi:
 
@@ -162,14 +163,14 @@ Selesai, lanjut ke 3.4.
 
    define('LARAVEL_START', microtime(true));
 
-   if (file_exists($maintenance = __DIR__.'/../lawang/storage/framework/maintenance.php')) {
+   if (file_exists($maintenance = __DIR__.'/../seruni/storage/framework/maintenance.php')) {
        require $maintenance;
    }
 
-   require __DIR__.'/../lawang/vendor/autoload.php';
+   require __DIR__.'/../seruni/vendor/autoload.php';
 
    /** @var Application $app */
-   $app = require_once __DIR__.'/../lawang/bootstrap/app.php';
+   $app = require_once __DIR__.'/../seruni/bootstrap/app.php';
 
    // Beritahu Laravel bahwa folder publiknya adalah public_html
    $app->usePublicPath(__DIR__);
@@ -181,14 +182,14 @@ Selesai, lanjut ke 3.4.
 
 ### 3.4 Buat file `.env`
 
-Di `/home/cpaneluser/lawang/`, salin `.env.example` menjadi `.env`, lalu isi semua
+Di `/home/cpaneluser/seruni/`, salin `.env.example` menjadi `.env`, lalu isi semua
 baris bertanda **GANTI**:
 
 ```dotenv
 APP_URL=https://www.domainanda.com
 
-DB_DATABASE=cpaneluser_lawang
-DB_USERNAME=cpaneluser_lawang
+DB_DATABASE=cpaneluser_seruni
+DB_USERNAME=cpaneluser_seruni
 DB_PASSWORD=password-database-anda
 
 MAIL_HOST=mail.domainanda.com
@@ -211,7 +212,7 @@ ADMIN_PASSWORD=password-admin-yang-kuat
 cPanel » **Terminal** (atau SSH):
 
 ```bash
-cd ~/lawang
+cd ~/seruni
 php -v                                   # pastikan 8.3+; kalau tidak, lihat Masalah umum
 php artisan key:generate --force
 php artisan migrate --force              # membuat tabel
@@ -224,7 +225,7 @@ php artisan filament:optimize            # cache komponen panel admin
 **Untuk Cara B**, ganti `storage:link` dengan symlink manual:
 
 ```bash
-ln -s ~/lawang/storage/app/public ~/public_html/storage
+ln -s ~/seruni/storage/app/public ~/public_html/storage
 ```
 
 > Tidak ada Terminal? Minta hosting mengaktifkan SSH/Terminal, karena perintah di atas
@@ -252,13 +253,13 @@ cPanel » **Cron Jobs** » *Add New Cron Job*:
 - Command:
 
 ```bash
-cd /home/cpaneluser/lawang && php artisan schedule:run >> /dev/null 2>&1
+cd /home/cpaneluser/seruni && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 Jika `php` di cron masih versi lama, pakai path PHP 8.3 lengkap, misalnya:
 
 ```bash
-cd /home/cpaneluser/lawang && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
+cd /home/cpaneluser/seruni && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 
 (Path persisnya bisa dilihat di Terminal: `ls /opt/cpanel/ | grep php`. Di hosting
@@ -282,7 +283,7 @@ Untuk perubahan **kode**:
 3. Di Terminal:
 
    ```bash
-   cd ~/lawang
+   cd ~/seruni
    php artisan migrate --force      # bila ada migrasi baru
    php artisan optimize:clear && php artisan filament:optimize-clear
    php artisan optimize && php artisan filament:optimize
@@ -314,18 +315,20 @@ dan `.env.example`. Cara termudah adalah mengubahnya lewat panel admin setelah i
 
 | Data | Di admin |
 | --- | --- |
-| Nama usaha, tagline, logo, tahun berdiri, area layanan | Pengaturan Situs » Identitas |
-| WhatsApp, email, telepon, alamat, jam buka, peta, email notifikasi | Pengaturan Situs » Kontak & Lokasi |
+| Nama klinik, tagline, logo, tahun berdiri, area layanan | Pengaturan Situs » Identitas |
+| WhatsApp, email, telepon, alamat, jam praktik, peta, email notifikasi | Pengaturan Situs » Kontak & Lokasi |
+| Slot jam reservasi (harus sama dengan jam praktik) | file `resources/js/lib/reservasi.ts` (`JAM_PRAKTIK`), lalu `npm run build` |
 | Instagram, TikTok, Facebook, YouTube, LinkedIn, Pinterest | Pengaturan Situs » Media Sosial |
-| Cerita & nilai perusahaan, foto "Tentang" | Pengaturan Situs » Tentang Kami |
+| Cerita & nilai klinik, foto "Tentang" | Pengaturan Situs » Tentang Klinik |
 | Judul ajakan (CTA) & catatan footer | Pengaturan Situs » Ajakan & Footer |
 | Judul/deskripsi SEO, gambar share, ID Google Analytics 4, rating Google | Pengaturan Situs » SEO & Analitik |
 | Judul, foto, tombol, dan "jumlah ulasan" di banner utama | Konten Halaman » Hero |
 | Angka pencapaian | Konten Halaman » Angka Pencapaian |
-| Layanan & harga mulai | Konten Halaman » Layanan |
-| Proses kerja | Konten Halaman » Proses Kerja |
-| Foto proyek (semua foto bawaan adalah **ilustrasi buatan**, bukan foto asli) | Konten Halaman » Galeri Portofolio |
-| Testimoni (pakai testimoni asli, dengan izin klien) | Konten Halaman » Testimoni |
+| Perawatan, harga mulai, durasi | Konten Halaman » Perawatan |
+| Alur perawatan | Konten Halaman » Alur Perawatan |
+| Foto klinik (semua foto bawaan adalah **ilustrasi buatan**, bukan foto asli) | Konten Halaman » Galeri Klinik |
+| Testimoni (pakai testimoni asli, dengan izin tertulis pasien) | Konten Halaman » Testimoni Pasien |
+| Klaim medis (dokter, BPOM, hasil perawatan) | Sesuaikan dengan izin praktik dan aturan promosi layanan kesehatan yang berlaku |
 | Pertanyaan umum | Konten Halaman » FAQ |
 | Database, SMTP, akun admin awal, domain | file `.env` |
 | Favicon | `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png` |
@@ -349,12 +352,13 @@ database/
   seeders/             Akun admin + konten contoh (bertanda GANTI)
 public/
   build/               Hasil `npm run build` (wajib diunggah)
-  fonts/               Font self-host (Fraunces, Instrument Sans, lisensi OFL)
+  fonts/               Font self-host (Playfair Display, Manrope, lisensi OFL)
   .htaccess            Rewrite + kompresi gzip + cache aset
 resources/
   css/app.css          Token desain (warna, tipografi fluid, animasi)
   js/pages/home.tsx    Halaman utama
-  js/components/site/  Section-section halaman (hero, layanan, portofolio, lightbox, dst.)
+  js/lib/reservasi.ts  Jam praktik & slot reservasi (dipakai section Reservasi)
+  js/components/site/  Section-section halaman (hero, perawatan, reservasi, galeri, lightbox, dst.)
   views/app.blade.php  Kerangka HTML: SEO, Open Graph, JSON-LD, GA4
 routes/
   web.php              /, /kontak, /sitemap.xml, /robots.txt

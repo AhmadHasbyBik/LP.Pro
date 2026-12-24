@@ -6,6 +6,7 @@ import { Cta } from './cta';
 import { Faq } from './faq';
 import { Portfolio } from './portfolio';
 import { Process } from './process';
+import { Reservasi } from './reservasi';
 import { Services } from './services';
 import { Stats } from './stats';
 import { Testimonials } from './testimonials';
@@ -28,8 +29,9 @@ export default function BelowFold({ site, stats, services, process, portfolio, t
             <Stats stats={stats} site={site} />
             <About site={site} />
             <Services services={services} site={site} />
-            <Process steps={process} />
+            <Reservasi services={services} site={site} />
             <Portfolio items={portfolio.items} categories={portfolio.categories} />
+            <Process steps={process} />
             <Testimonials items={testimonials} site={site} />
             <Faq faqs={faqs} site={site} />
             <Cta site={site} />

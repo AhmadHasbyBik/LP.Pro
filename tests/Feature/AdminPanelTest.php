@@ -32,7 +32,7 @@ class AdminPanelTest extends TestCase
     public function test_tamu_diarahkan_ke_login(): void
     {
         $this->get('/admin')->assertRedirect('/admin/login');
-        $this->get('/admin/login')->assertOk()->assertSee('Lawang Studio');
+        $this->get('/admin/login')->assertOk()->assertSee('Seruni Skin Clinic');
     }
 
     public function test_semua_halaman_admin_bisa_dibuka(): void
@@ -66,12 +66,12 @@ class AdminPanelTest extends TestCase
         $this->get('/')->assertInertia(fn (Assert $page) => $page->where('faqs.0.question', 'Apakah bisa cicilan?'));
     }
 
-    public function test_buat_layanan_baru_dari_admin(): void
+    public function test_buat_perawatan_baru_dari_admin(): void
     {
         $this->actingAs($this->admin());
 
         Livewire::test(CreateService::class)
-            ->fillForm(['title' => 'Konsultasi Online', 'summary' => 'Via video call', 'price_from' => 500000, 'is_active' => true])
+            ->fillForm(['title' => 'Konsultasi Online', 'summary' => 'Via video call bersama dokter', 'price_from' => 150000, 'is_active' => true])
             ->call('create')
             ->assertHasNoFormErrors();
 
@@ -84,7 +84,7 @@ class AdminPanelTest extends TestCase
 
         Livewire::test(SiteSettings::class)
             ->fillForm([
-                'site_name' => 'Lawang Studio Baru',
+                'site_name' => 'Seruni Skin Clinic Baru',
                 'whatsapp' => '081299998888',
                 'maps_embed_url' => '<iframe src="https://www.google.com/maps/embed?pb=abc" width="600"></iframe>',
                 'ga4_id' => 'G-ABC123',
@@ -93,7 +93,7 @@ class AdminPanelTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->get('/')->assertInertia(fn (Assert $page) => $page
-            ->where('site.name', 'Lawang Studio Baru')
+            ->where('site.name', 'Seruni Skin Clinic Baru')
             ->where('site.whatsappNumber', '6281299998888')
             ->where('site.mapsEmbedUrl', 'https://www.google.com/maps/embed?pb=abc'));
     }
@@ -121,8 +121,8 @@ class AdminPanelTest extends TestCase
 
     public function test_link_balas_whatsapp(): void
     {
-        $msg = ContactMessage::query()->create(['name' => 'Budi', 'whatsapp' => '0812 3456 7890', 'service' => 'Renovasi', 'message' => 'Halo halo halo']);
+        $msg = ContactMessage::query()->create(['name' => 'Budi', 'whatsapp' => '0812 3456 7890', 'service' => 'Chemical Peeling', 'message' => 'Halo halo halo']);
 
-        $this->assertStringStartsWith('https://wa.me/6281234567890?text=Halo%20Budi', $msg->whatsappReplyUrl('Lawang'));
+        $this->assertStringStartsWith('https://wa.me/6281234567890?text=Halo%20Budi', $msg->whatsappReplyUrl('Seruni'));
     }
 }

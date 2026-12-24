@@ -18,7 +18,7 @@ class ResponsiveImageTest extends TestCase
         Storage::fake('public');
         $path = UploadedFile::fake()->image('dapur.jpg', 2000, 1500)->store('galeri', 'public');
 
-        $item = PortfolioItem::query()->create(['title' => 'Dapur', 'category' => 'Renovasi', 'image' => $path]);
+        $item = PortfolioItem::query()->create(['title' => 'Ruang Tunggu', 'category' => 'Ruang Klinik', 'image' => $path]);
 
         $disk = Storage::disk('public');
         $disk->assertExists(ResponsiveImage::variantPath($path));

@@ -39,13 +39,13 @@ class AdminPanelProvider extends PanelProvider
             ->profile(isSimple: false)
             ->passwordReset()
             ->colors([
-                // Terakota brand Lawang
-                'primary' => Color::hex('#A9482A'),
+                // Rose brand Seruni
+                'primary' => Color::hex('#963A50'),
                 'gray' => Color::Stone,
-                'success' => Color::hex('#3F6B4E'),
-                'warning' => Color::hex('#C9A15B'),
+                'success' => Color::hex('#4F7350'),
+                'warning' => Color::hex('#CFA265'),
             ])
-            ->font('Instrument Sans Variable', provider: LocalFontProvider::class)
+            ->font('Manrope Variable', provider: LocalFontProvider::class)
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->brandName(fn () => static::siteName())
             ->brandLogo(fn () => view('filament.brand'))
@@ -70,7 +70,7 @@ class AdminPanelProvider extends PanelProvider
             )
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
-                fn () => Blade::render('<p class="lawang-login-note">Panel pengelola situs {{ $name }}</p>', ['name' => static::siteName()]),
+                fn () => Blade::render('<p class="seruni-login-note">Panel pengelola situs {{ $name }}</p>', ['name' => static::siteName()]),
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

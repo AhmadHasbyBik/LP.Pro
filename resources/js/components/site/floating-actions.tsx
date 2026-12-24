@@ -47,14 +47,14 @@ export function FloatingActions({ site }: { site: Site }) {
                         rel="noopener"
                         onClick={() => trackWhatsapp('floating_button')}
                         aria-label={`Chat WhatsApp dengan ${site.name}`}
-                        className="group pointer-events-auto flex items-center gap-3 rounded-full bg-ink-900 py-2 pr-2 pl-2 text-stone-50 shadow-[0_18px_40px_-14px_rgb(20_26_22/0.7)] sm:pl-5"
+                        className="group pointer-events-auto flex items-center gap-3 rounded-full bg-plum-900 py-2 pr-2 pl-2 text-stone-50 shadow-[0_18px_40px_-14px_rgb(34_18_27/0.7)] sm:pl-5"
                         initial={{ opacity: 0, y: 16, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 16, scale: 0.9 }}
                         transition={{ duration: 0.45, ease: EASE }}
                     >
                         <span className="hidden text-sm font-medium sm:inline">Tanya via WhatsApp</span>
-                        <span className="relative grid size-11 place-items-center rounded-full bg-[#25D366] text-ink-950">
+                        <span className="relative grid size-11 place-items-center rounded-full bg-[#25D366] text-plum-950">
                             <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.6s]" />
                             <WhatsappIcon className="relative size-5" />
                         </span>

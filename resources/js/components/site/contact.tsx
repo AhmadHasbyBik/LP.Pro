@@ -6,7 +6,7 @@ import type { FormEvent, ReactNode } from 'react';
 import { track, trackWhatsapp } from '@/lib/analytics';
 import { cn, EASE, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
-import { ArchMark, Reveal, SectionLabel, SocialIcon, WhatsappIcon, WordReveal } from './primitives';
+import { Reveal, SeruniMark, SectionLabel, SocialIcon, WhatsappIcon, WordReveal } from './primitives';
 
 /** Google Maps dimuat hanya saat mendekati layar (lazy). */
 function LazyMap({ src, title }: { src: string; title: string }) {
@@ -49,7 +49,7 @@ function Field({ label, error, hint, children, id, optional }: { label: string; 
             </label>
             <div className="mt-2">{children}</div>
             {error ? (
-                <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-clay-600">
+                <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-rose-600">
                     {error}
                 </p>
             ) : hint ? (
@@ -63,9 +63,9 @@ function Field({ label, error, hint, children, id, optional }: { label: string; 
 
 const inputClass = (hasError: boolean) =>
     cn(
-        'block w-full rounded-xl border bg-stone-50 px-4 py-3.5 text-base text-stone-900 placeholder:text-stone-400 transition-[border-color,box-shadow] duration-300 outline-none',
-        'focus:border-clay-500 focus:ring-4 focus:ring-clay-500/15',
-        hasError ? 'border-clay-500' : 'border-stone-300 hover:border-stone-400',
+        'block w-full rounded-2xl border bg-stone-50 px-4 py-3.5 text-base text-stone-900 placeholder:text-stone-400 transition-[border-color,box-shadow] duration-300 outline-none',
+        'focus:border-rose-500 focus:ring-4 focus:ring-rose-500/15',
+        hasError ? 'border-rose-500' : 'border-stone-300 hover:border-stone-400',
     );
 
 export function Contact({ site, services }: { site: Site; services: Service[] }) {
@@ -104,36 +104,36 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
     const err = form.errors as Partial<Record<keyof typeof form.data, string>>;
 
     const info = [
-        site.address && { icon: MapPin, label: 'Studio', value: site.address + (site.city ? `, ${site.city}` : ''), href: site.mapsUrl },
+        site.address && { icon: MapPin, label: 'Klinik', value: site.address + (site.city ? `, ${site.city}` : ''), href: site.mapsUrl },
         site.whatsapp && { icon: WhatsappIcon, label: 'WhatsApp', value: site.whatsapp, href: wa, wa: true },
         site.phone && { icon: Phone, label: 'Telepon', value: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, '')}` },
         site.email && { icon: Mail, label: 'Email', value: site.email, href: `mailto:${site.email}` },
-        site.openingHours && { icon: Clock, label: 'Jam kerja', value: site.openingHours },
+        site.openingHours && { icon: Clock, label: 'Jam praktik', value: site.openingHours },
     ].filter(Boolean) as { icon: typeof MapPin; label: string; value: string; href?: string | null; wa?: boolean }[];
 
     return (
         <section id="kontak" aria-labelledby="kontak-title" className="section-y relative bg-stone-100">
             <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-5">
-                    <SectionLabel index="07">Kontak</SectionLabel>
-                    <WordReveal id="kontak-title" text="Mari bicara tentang ruang Anda." highlight="ruang" className="mt-6 font-display text-display-md text-stone-900" />
+                    <SectionLabel index="08">Kontak</SectionLabel>
+                    <WordReveal id="kontak-title" text="Ceritakan keluhan kulit Anda, kami dengarkan." highlight="kami dengarkan." className="mt-6 font-display text-display-md text-stone-900" />
                     <Reveal delay={0.1}>
-                        <p className="mt-6 max-w-md text-stone-600">Isi formulir singkat ini dan kami hubungi lewat WhatsApp di hari yang sama, pada jam kerja.</p>
+                        <p className="mt-6 max-w-md text-stone-600">Belum yakin perawatan mana yang cocok? Tulis keluhan Anda, admin kami menghubungi lewat WhatsApp di hari yang sama pada jam praktik.</p>
                     </Reveal>
 
-                    <ul className="mt-10 divide-y divide-stone-300 border-y border-stone-300">
+                    <ul className="mt-10 divide-y divide-stone-200 border-y border-stone-200">
                         {info.map((item, i) => {
                             const Icon = item.icon;
                             const content = (
                                 <>
-                                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-stone-50 text-clay-500 ring-1 ring-stone-200">
+                                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-500 ring-1 ring-rose-100">
                                         <Icon className="size-[1.1rem]" aria-hidden />
                                     </span>
                                     <span className="min-w-0">
                                         <span className="block text-xs tracking-[0.12em] text-stone-500 uppercase">{item.label}</span>
                                         <span className="block text-stone-900">{item.value}</span>
                                     </span>
-                                    {item.href && <ArrowUpRight className="ml-auto size-4 shrink-0 text-stone-400 transition-transform group-hover:rotate-45 group-hover:text-clay-500" aria-hidden />}
+                                    {item.href && <ArrowUpRight className="ml-auto size-4 shrink-0 text-stone-400 transition-transform group-hover:rotate-45 group-hover:text-rose-500" aria-hidden />}
                                 </>
                             );
                             return (
@@ -153,7 +153,7 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
                     {site.socials.length > 0 && (
                         <div className="mt-6 flex gap-2">
                             {site.socials.map((s) => (
-                                <a key={s.key} href={s.url} target="_blank" rel="noopener" aria-label={s.label} className="grid size-11 place-items-center rounded-full ring-1 ring-stone-300 transition-colors hover:bg-ink-900 hover:text-stone-50 hover:ring-ink-900">
+                                <a key={s.key} href={s.url} target="_blank" rel="noopener" aria-label={s.label} className="grid size-11 place-items-center rounded-full ring-1 ring-stone-300 transition-colors hover:bg-plum-900 hover:text-stone-50 hover:ring-plum-900">
                                     <SocialIcon name={s.key} className="size-[1.15rem]" />
                                 </a>
                             ))}
@@ -168,7 +168,7 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
                 </div>
 
                 <div className="lg:col-span-6 lg:col-start-7">
-                    <div className="relative overflow-hidden rounded-[1.75rem] bg-stone-50 p-6 shadow-[0_40px_80px_-50px_rgb(28_26_23/0.45)] ring-1 ring-stone-200 sm:p-10 lg:sticky lg:top-28">
+                    <div className="relative overflow-hidden rounded-[2rem] bg-stone-50 p-6 shadow-[0_40px_80px_-50px_rgb(34_18_27/0.45)] ring-1 ring-stone-200 sm:p-10 lg:sticky lg:top-28">
                         <AnimatePresence mode="wait" initial={false}>
                             {success ? (
                                 <m.div
@@ -181,16 +181,16 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
                                     role="status"
                                     aria-live="polite"
                                 >
-                                    <m.div className="relative grid h-28 w-24 place-items-center overflow-hidden arch bg-clay-500 pt-4 text-stone-50" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }} transition={{ duration: 0.8, ease: EASE }}>
+                                    <m.div className="relative grid size-28 place-items-center overflow-hidden rounded-full bg-rose-500 text-stone-50" initial={{ clipPath: 'inset(50% 50% round 999px)' }} animate={{ clipPath: 'inset(0% 0% round 999px)' }} transition={{ duration: 0.8, ease: EASE }}>
                                         <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                                             <m.path d="M5 12.5 10 17.5 19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.5, ease: EASE }} />
                                         </svg>
                                     </m.div>
                                     <h3 className="mt-8 font-display text-display-sm text-stone-900">Terima kasih{sentName ? `, ${sentName}` : ''}.</h3>
-                                    <p className="mt-3 max-w-sm text-stone-600">Pesan Anda sudah kami terima. Tim kami akan menghubungi lewat WhatsApp di hari yang sama pada jam kerja.</p>
+                                    <p className="mt-3 max-w-sm text-stone-600">Pesan Anda sudah kami terima. Admin kami akan menghubungi lewat WhatsApp di hari yang sama pada jam praktik.</p>
                                     <div className="mt-8 flex flex-wrap justify-center gap-3">
                                         {wa && (
-                                            <a href={wa} target="_blank" rel="noopener" onClick={() => trackWhatsapp('form_success')} className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-medium text-stone-50 hover:bg-clay-500">
+                                            <a href={wa} target="_blank" rel="noopener" onClick={() => trackWhatsapp('form_success')} className="inline-flex items-center gap-2 rounded-full bg-plum-900 px-5 py-3 text-sm font-medium text-stone-50 hover:bg-rose-500">
                                                 <WhatsappIcon className="size-4" /> Butuh cepat? Chat sekarang
                                             </a>
                                         )}
@@ -212,8 +212,8 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
                                     aria-describedby="form-note"
                                 >
                                     <div className="flex items-center justify-between gap-4 pb-2">
-                                        <h3 className="font-display text-display-sm text-stone-900">Ceritakan rencana Anda</h3>
-                                        <ArchMark className="hidden h-9 w-7 text-brass-400 sm:block" />
+                                        <h3 className="font-display text-display-sm text-stone-900">Tanya dokter kami</h3>
+                                        <SeruniMark className="hidden size-9 text-rose-400 sm:block" />
                                     </div>
 
                                     {/* Honeypot: disembunyikan dari manusia & pembaca layar */}
@@ -231,9 +231,9 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
                                         </Field>
                                     </div>
                                     <div className="grid gap-5 sm:grid-cols-2">
-                                        <Field id="service" label="Layanan yang diminati" optional error={err.service}>
-                                            <select id="service" name="service" value={form.data.service} onChange={(e) => form.setData('service', e.target.value)} className={cn(inputClass(!!err.service), 'appearance-none bg-[url("data:image/svg+xml,%3Csvg_xmlns=%27http://www.w3.org/2000/svg%27_viewBox=%270_0_20_20%27_fill=%27%23716656%27%3E%3Cpath_d=%27M5.5_7.5_10_12l4.5-4.5%27_stroke=%27%23716656%27_stroke-width=%271.6%27_fill=%27none%27/%3E%3C/svg%3E")] bg-[length:1.25rem] bg-[right_1rem_center] bg-no-repeat pr-11')}>
-                                                <option value="">Pilih layanan…</option>
+                                        <Field id="service" label="Perawatan yang diminati" optional error={err.service}>
+                                            <select id="service" name="service" value={form.data.service} onChange={(e) => form.setData('service', e.target.value)} className={cn(inputClass(!!err.service), 'appearance-none bg-[url("data:image/svg+xml,%3Csvg_xmlns=%27http://www.w3.org/2000/svg%27_viewBox=%270_0_20_20%27_fill=%27%23756763%27%3E%3Cpath_d=%27M5.5_7.5_10_12l4.5-4.5%27_stroke=%27%23756763%27_stroke-width=%271.6%27_fill=%27none%27/%3E%3C/svg%3E")] bg-[length:1.25rem] bg-[right_1rem_center] bg-no-repeat pr-11')}>
+                                                <option value="">Pilih perawatan…</option>
                                                 {services.map((s) => (
                                                     <option key={s.id} value={s.title}>
                                                         {s.title}
@@ -246,15 +246,15 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
                                             <input id="email" name="email" type="email" autoComplete="email" value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} aria-invalid={!!err.email} aria-describedby={err.email ? 'email-error' : undefined} placeholder="nama@email.com" className={inputClass(!!err.email)} />
                                         </Field>
                                     </div>
-                                    <Field id="message" label="Pesan" error={err.message} hint="Misal: luas ruang, lokasi, perkiraan anggaran, dan target selesai.">
-                                        <textarea id="message" name="message" rows={5} required value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} aria-invalid={!!err.message} aria-describedby={err.message ? 'message-error' : 'message-hint'} placeholder="Saya ingin merenovasi dapur 3×4 m di Antapani…" className={cn(inputClass(!!err.message), 'resize-y')} />
+                                    <Field id="message" label="Pesan" error={err.message} hint="Misal: keluhan utama, sudah berapa lama, dan produk yang sedang dipakai.">
+                                        <textarea id="message" name="message" rows={5} required value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} aria-invalid={!!err.message} aria-describedby={err.message ? 'message-error' : 'message-hint'} placeholder="Bekas jerawat di pipi sejak 2 tahun lalu, sekarang pakai sunscreen dan serum vitamin C…" className={cn(inputClass(!!err.message), 'resize-y')} />
                                     </Field>
 
                                     <div className="flex flex-col-reverse items-stretch gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                                         <p id="form-note" className="text-xs text-stone-500">Data Anda hanya dipakai untuk membalas pesan ini.</p>
-                                        <button type="submit" disabled={form.processing} className="group inline-flex items-center justify-center gap-3 rounded-full bg-clay-500 py-3 pr-3 pl-7 font-medium text-stone-50 transition-colors hover:bg-clay-600 disabled:cursor-wait disabled:opacity-80">
+                                        <button type="submit" disabled={form.processing} className="group inline-flex items-center justify-center gap-3 rounded-full bg-rose-500 py-3 pr-3 pl-7 font-medium text-stone-50 transition-colors hover:bg-rose-600 disabled:cursor-wait disabled:opacity-80">
                                             {form.processing ? 'Mengirim…' : 'Kirim pesan'}
-                                            <span className="grid size-9 place-items-center rounded-full bg-stone-50 text-clay-600">
+                                            <span className="grid size-9 place-items-center rounded-full bg-stone-50 text-rose-600">
                                                 {form.processing ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <ArrowUpRight className="size-4 transition-transform duration-500 ease-soft group-hover:rotate-45" aria-hidden />}
                                             </span>
                                         </button>

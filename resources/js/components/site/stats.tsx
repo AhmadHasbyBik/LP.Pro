@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import type { Site, Stat } from '@/types';
-import { ArchMark, Counter, Reveal } from './primitives';
+import { Counter, Reveal, SeruniMark } from './primitives';
 
 /**
  * Strip angka asimetris: kolom pengantar editorial + angka besar sebagai elemen visual.
@@ -9,13 +9,13 @@ export function Stats({ stats, site }: { stats: Stat[]; site: Site }) {
     if (!stats.length) return null;
 
     return (
-        <section aria-labelledby="angka-title" className="grain relative overflow-hidden bg-ink-900 text-stone-50">
-            <ArchMark className="pointer-events-none absolute -bottom-24 -left-16 h-[26rem] w-auto text-stone-50/[0.04]" />
+        <section aria-labelledby="angka-title" className="grain relative overflow-hidden bg-plum-900 text-stone-50">
+            <SeruniMark className="pointer-events-none absolute -bottom-32 -left-24 size-[28rem] text-stone-50/[0.05]" />
             <div className="container-x relative z-[2] grid gap-y-4 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-24">
                 <Reveal className="lg:col-span-3 lg:pb-2">
-                    <p className="text-[0.75rem] font-medium tracking-[0.18em] text-brass-300 uppercase">Dalam angka</p>
+                    <p className="text-[0.75rem] font-medium tracking-[0.18em] text-gold-300 uppercase">Dalam angka</p>
                     <h2 id="angka-title" className="mt-4 font-display text-display-sm text-stone-50">
-                        Jejak yang <span className="text-brass-300 italic">bisa diukur</span>
+                        Kepercayaan yang <span className="text-rose-300 italic">tumbuh pelan</span>
                         {site.about.foundedYear ? `, sejak ${site.about.foundedYear}.` : '.'}
                     </h2>
                 </Reveal>
@@ -36,10 +36,10 @@ export function Stats({ stats, site }: { stats: Stat[]; site: Site }) {
                                 <span className="block text-[0.95rem] font-medium tracking-wide text-stone-100">{stat.label}</span>
                                 {stat.description && <span className="mt-1 block text-sm text-stone-400">{stat.description}</span>}
                             </dt>
-                            <dd className="font-display text-[clamp(2.9rem,1.8rem+3.6vw,5.5rem)] leading-none font-light tracking-[-0.04em] text-stone-50">
+                            <dd className="font-display text-[clamp(2.4rem,1.4rem+2.8vw,4.25rem)] leading-none font-light tracking-[-0.04em] text-stone-50">
                                 {stat.prefix}
                                 <Counter value={stat.value} decimals={stat.decimals} />
-                                <span className="text-brass-400 italic">{stat.suffix}</span>
+                                <span className="text-gold-400 italic">{stat.suffix}</span>
                             </dd>
                         </Reveal>
                     ))}

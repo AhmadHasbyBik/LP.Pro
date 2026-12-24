@@ -17,7 +17,10 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * Konten contoh untuk klien fiktif "Lawang Studio".
+ * Konten contoh untuk klien fiktif "Seruni Skin Clinic" (klinik perawatan kulit, Semarang).
+ *
+ * Klaim medis sengaja dibuat hati-hati: tidak ada janji hasil. Sesuaikan dengan
+ * izin praktik, kompetensi dokter, dan aturan promosi layanan kesehatan yang berlaku.
  *
  * Semua baris bertanda "GANTI:" adalah contoh dan WAJIB diganti dengan data asli
  * (bisa langsung lewat panel admin /admin, tidak perlu mengubah file ini).
@@ -68,60 +71,61 @@ class SiteContentSeeder extends Seeder
 
         SiteSetting::query()->create([
             // GANTI: identitas usaha
-            'site_name' => 'Lawang Studio',
-            'tagline' => 'Ruang yang tenang, dibangun dengan teliti.',
-            'business_type' => 'Studio arsitektur & interior desain-bangun',
-            'service_area' => 'Bandung Raya & Jabodetabek',
-            'founded_year' => '2017',
+            'site_name' => 'Seruni Skin Clinic',
+            'tagline' => 'Kulit sehat, dirawat dengan tenang.',
+            'business_type' => 'Klinik kecantikan & perawatan kulit',
+            'service_area' => 'Semarang & sekitarnya',
+            'founded_year' => '2016',
 
             // GANTI: kontak (nomor & alamat di bawah fiktif)
-            'whatsapp' => '0812 2000 1717',
-            'whatsapp_message' => 'Halo Lawang Studio, saya ingin konsultasi tentang rencana proyek saya.',
-            'email' => 'halo@lawangstudio.id',
-            'notification_email' => 'halo@lawangstudio.id',
-            'phone' => '(022) 2050 1717',
-            'address' => 'Jl. Ir. H. Juanda No. 128, Dago, Coblong',
-            'city' => 'Bandung',
-            'province' => 'Jawa Barat',
-            'postal_code' => '40135',
-            'opening_hours' => 'Senin–Sabtu, 09.00–17.00 WIB',
-            'maps_url' => 'https://maps.google.com/?q=Dago,+Bandung',
-            'maps_embed_url' => 'https://www.google.com/maps?q=Dago%2C%20Bandung&z=15&output=embed',
-            'latitude' => -6.8848,
-            'longitude' => 107.6131,
+            'whatsapp' => '0812 2600 1616',
+            'whatsapp_message' => 'Halo Seruni Skin Clinic, saya ingin konsultasi tentang perawatan kulit.',
+            'email' => 'halo@seruniclinic.id',
+            'notification_email' => 'halo@seruniclinic.id',
+            'phone' => '(024) 8600 1616',
+            'address' => 'Jl. Kawi Raya No. 16, Candisari',
+            'city' => 'Semarang',
+            'province' => 'Jawa Tengah',
+            'postal_code' => '50257',
+            // Jam ini juga dipakai slot reservasi (resources/js/lib/reservasi.ts).
+            'opening_hours' => 'Senin–Sabtu 10.00–20.00, Minggu 10.00–16.00 WIB',
+            'maps_url' => 'https://maps.google.com/?q=Candisari,+Semarang',
+            'maps_embed_url' => 'https://www.google.com/maps?q=Candisari%2C%20Semarang&z=15&output=embed',
+            'latitude' => -7.0108,
+            'longitude' => 110.4196,
 
             // GANTI: media sosial
-            'instagram' => 'https://instagram.com/lawangstudio',
-            'pinterest' => 'https://pinterest.com/lawangstudio',
-            'tiktok' => 'https://tiktok.com/@lawangstudio',
+            'instagram' => 'https://instagram.com/seruniclinic',
+            'tiktok' => 'https://tiktok.com/@seruniclinic',
+            'youtube' => 'https://youtube.com/@seruniclinic',
 
-            // GANTI: cerita & nilai perusahaan
-            'about_eyebrow' => 'Tentang Lawang',
-            'about_title' => 'Lawang berarti pintu. Setiap proyek kami dimulai dengan mendengarkan.',
-            'about_body' => "Lawang Studio lahir di Bandung pada 2017 dari meja gambar dua arsitek yang lelah melihat rumah dibangun asal jadi. Kami percaya ruang yang baik tidak harus mahal: cukup dirancang jujur, dihitung teliti, dan dikerjakan oleh orang yang peduli.\n\nHari ini kami adalah tim 28 orang (arsitek, desainer interior, drafter, dan tukang) yang bekerja di bawah satu atap. Dari gambar pertama sampai kunci diserahkan, Anda cukup bicara dengan satu tim.",
+            // GANTI: cerita & nilai klinik
+            'about_eyebrow' => 'Tentang Seruni',
+            'about_title' => 'Klinik kecil yang memilih mendengarkan lebih lama.',
+            'about_body' => "Seruni Skin Clinic dibuka di Semarang pada 2016 oleh dua dokter yang ingin perawatan kulit terasa seperti kunjungan ke teman yang paham, bukan ke etalase produk. Setiap pasien baru diawali analisis kulit dan obrolan tentang kebiasaan sehari-hari, sebelum ada satu tindakan pun.\n\nHari ini tim kami terdiri dari dokter, perawat, dan terapis yang dilatih untuk menjelaskan dengan bahasa sederhana: apa yang dilakukan, kenapa, dan apa yang bisa Anda harapkan secara realistis.",
             'about_image' => $this->image('images/tentang-kami.jpg', 'tentang'),
             'about_image_secondary' => $this->image('images/tentang-detail.jpg', 'tentang'),
             'about_values' => [
-                ['title' => 'RAB transparan', 'description' => 'Rincian biaya per item sejak awal. Tidak ada biaya siluman di tengah jalan.'],
-                ['title' => 'Satu tim, satu tanggung jawab', 'description' => 'Desainer, drafter, dan tukang in-house, sehingga tidak ada lempar tanggung jawab.'],
-                ['title' => 'Progres tiap minggu', 'description' => 'Laporan foto & video rutin lewat WhatsApp, termasuk saat Anda di luar kota.'],
-                ['title' => 'Garansi 12 bulan', 'description' => 'Perbaikan tanpa biaya untuk pekerjaan struktur dan finishing setelah serah terima.'],
+                ['title' => 'Analisis dulu, baru tindakan', 'description' => 'Rencana perawatan disusun dari kondisi kulit Anda, bukan dari promo bulan ini.'],
+                ['title' => 'Ditangani dokter', 'description' => 'Tindakan medis dikerjakan atau diawasi langsung oleh dokter yang menangani Anda.'],
+                ['title' => 'Harga tertulis di awal', 'description' => 'Estimasi biaya dijelaskan sebelum tindakan. Tidak ada paket yang dipaksakan.'],
+                ['title' => 'Alat steril, ruang privat', 'description' => 'Ruang perawatan tertutup dan alat sekali pakai untuk tindakan yang membutuhkannya.'],
             ],
 
-            'cta_title' => 'Punya rencana ruang yang ingin diwujudkan?',
-            'cta_body' => 'Ceritakan kebutuhan Anda. Konsultasi pertama gratis, tanpa kewajiban apa pun. Kami balas di hari yang sama.',
-            'cta_button_label' => 'Konsultasi Gratis via WhatsApp',
-            'footer_note' => 'Studio arsitektur & interior desain-bangun. Merancang dan membangun ruang yang tenang sejak 2017.',
+            'cta_title' => 'Kulit sehat dimulai dari satu percakapan.',
+            'cta_body' => 'Ceritakan keluhan Anda. Analisis kulit pertama gratis bersama dokter, tanpa kewajiban mengambil perawatan apa pun.',
+            'cta_button_label' => 'Konsultasi via WhatsApp',
+            'footer_note' => 'Klinik kecantikan & perawatan kulit di Semarang. Merawat kulit dengan tenang dan jujur sejak 2016.',
 
             // GANTI: SEO
-            'seo_title' => 'Lawang Studio — Arsitek & Desain Interior Bandung',
-            'seo_description' => 'Studio arsitektur & interior desain-bangun di Bandung. Desain interior, bangun & renovasi rumah, kafe, dan furnitur custom dengan RAB transparan dan garansi 12 bulan.',
-            'seo_keywords' => 'desain interior bandung, arsitek bandung, renovasi rumah bandung, jasa bangun rumah, kitchen set custom',
+            'seo_title' => 'Seruni Skin Clinic — Klinik Kecantikan & Perawatan Kulit Semarang',
+            'seo_description' => 'Klinik perawatan kulit di Semarang. Facial, perawatan jerawat, chemical peeling, laser, dan skin booster yang ditangani dokter. Analisis kulit pertama gratis, reservasi lewat WhatsApp.',
+            'seo_keywords' => 'klinik kecantikan semarang, klinik kulit semarang, facial semarang, perawatan jerawat semarang, chemical peeling semarang',
             'og_image' => $this->image('images/og-default.jpg', 'seo'),
             'ga4_id' => null, // GANTI: isi G-XXXXXXX bila memakai Google Analytics 4
             'price_range' => '$$',
             'rating_value' => 4.9,
-            'rating_count' => 186,
+            'rating_count' => 412,
         ]);
     }
 
@@ -132,19 +136,19 @@ class SiteContentSeeder extends Seeder
         }
 
         Hero::query()->create([
-            'eyebrow' => 'Studio arsitektur & interior · Bandung',
-            'title' => 'Ruang yang tenang, dibangun dengan teliti.',
-            'highlight' => 'tenang',
-            'subtitle' => 'Kami merancang dan membangun rumah, kafe, dan ruang kerja yang hangat untuk ditinggali. RAB transparan, satu tim dari gambar pertama sampai kunci diserahkan.',
-            'primary_cta_label' => 'Jadwalkan Konsultasi',
-            'primary_cta_url' => '#kontak',
-            'secondary_cta_label' => 'Lihat Karya Kami',
-            'secondary_cta_url' => '#portofolio',
+            'eyebrow' => 'Klinik perawatan kulit · Semarang',
+            'title' => 'Kulit sehat, dirawat dengan tenang.',
+            'highlight' => 'dirawat dengan tenang.',
+            'subtitle' => 'Perawatan wajah dan kulit yang diawali analisis bersama dokter. Rencana yang jujur, ruang yang privat, dan jadwal yang bisa Anda pilih sendiri.',
+            'primary_cta_label' => 'Reservasi Sekarang',
+            'primary_cta_url' => '#reservasi',
+            'secondary_cta_label' => 'Lihat Perawatan',
+            'secondary_cta_url' => '#perawatan',
             'image' => $this->image('images/hero-utama.jpg', 'hero'),
             'image_secondary' => $this->image('images/hero-detail.jpg', 'hero'),
-            'image_alt' => 'Ruang tamu dengan jendela lengkung dan cahaya pagi yang jatuh ke lantai',
+            'image_alt' => 'Ruang perawatan klinik dengan kursi facial, lampu lembut, dan rak produk perawatan kulit',
             'trust_value' => '4,9/5',
-            'trust_label' => 'dari 186 ulasan Google', // GANTI
+            'trust_label' => 'dari 412 ulasan Google', // GANTI
             'is_active' => true,
         ]);
     }
@@ -157,10 +161,10 @@ class SiteContentSeeder extends Seeder
 
         // GANTI: angka pencapaian asli
         $stats = [
-            ['value' => 9, 'suffix' => '', 'label' => 'Tahun berkarya', 'description' => 'Sejak 2017 di Bandung'],
-            ['value' => 240, 'suffix' => '+', 'label' => 'Proyek selesai', 'description' => 'Rumah, kafe, dan kantor'],
-            ['value' => 4.9, 'suffix' => '/5', 'label' => 'Rating Google', 'description' => 'Dari 186 ulasan klien'],
-            ['value' => 96, 'suffix' => '%', 'label' => 'Tepat waktu', 'description' => 'Sesuai jadwal kontrak'],
+            ['value' => 10, 'suffix' => '', 'label' => 'Tahun melayani', 'description' => 'Sejak 2016 di Semarang'],
+            ['value' => 12000, 'suffix' => '+', 'label' => 'Kunjungan pasien', 'description' => 'Facial hingga tindakan laser'],
+            ['value' => 6, 'suffix' => '', 'label' => 'Dokter', 'description' => 'Didampingi 14 perawat & terapis'],
+            ['value' => 4.9, 'suffix' => '/5', 'label' => 'Rating Google', 'description' => 'Dari 412 ulasan pasien'],
         ];
 
         foreach ($stats as $i => $stat) {
@@ -174,55 +178,56 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // GANTI: layanan & harga mulai
+        // GANTI: perawatan & harga mulai. price_note dipakai untuk durasi.
         $services = [
             [
-                'title' => 'Desain Interior',
-                'icon' => 'sofa',
-                'summary' => 'Tata ruang, material, dan pencahayaan yang dirancang sesuai cara Anda hidup, bukan sekadar mengikuti tren.',
-                'features' => ['Konsep & moodboard', 'Visual 3D fotorealistis', 'Gambar kerja detail', 'RAB per item'],
-                'price_from' => 350000, 'price_unit' => '/m²', 'price_note' => 'jasa desain',
-                'image' => $this->image('images/layanan-interior.jpg', 'layanan'),
+                'title' => 'Facial Signature Seruni',
+                'icon' => 'flower-2',
+                'summary' => 'Pembersihan menyeluruh, ekstraksi lembut, dan masker yang dipilih sesuai kondisi kulit hari itu. Cocok sebagai perawatan rutin bulanan.',
+                'features' => ['Analisis kulit singkat', 'Double cleansing & ekstraksi', 'Masker sesuai jenis kulit', 'Pijat wajah relaksasi'],
+                'price_from' => 350000, 'price_unit' => '/sesi', 'price_note' => '75 menit',
+                'image' => $this->image('images/perawatan-facial.jpg', 'perawatan'),
                 'is_featured' => true,
             ],
             [
-                'title' => 'Desain & Bangun Rumah',
-                'icon' => 'house',
-                'summary' => 'Dari lahan kosong sampai rumah siap huni, ditangani satu tim dengan satu kontrak.',
-                'features' => ['Desain arsitektur', 'Pengurusan PBG', 'Pengawasan harian'],
-                'price_from' => 4800000, 'price_unit' => '/m²', 'price_note' => 'termasuk material standar',
-                'image' => $this->image('images/layanan-bangun.jpg', 'layanan'),
+                'title' => 'Perawatan Jerawat',
+                'icon' => 'droplet',
+                'summary' => 'Untuk jerawat aktif dan komedo. Dokter menilai penyebabnya dulu, lalu menyusun tindakan dan skincare rumah yang tidak memperparah iritasi.',
+                'features' => ['Pemeriksaan dokter', 'Ekstraksi steril', 'Masker penenang', 'Panduan skincare rumah'],
+                'price_from' => 450000, 'price_unit' => '/sesi', 'price_note' => '60 menit',
+                'image' => $this->image('images/perawatan-jerawat.jpg', 'perawatan'),
             ],
             [
-                'title' => 'Renovasi Rumah',
-                'icon' => 'hammer',
-                'summary' => 'Dapur sempit, kamar lembap, atau fasad yang lelah: kami perbaiki tanpa membuat Anda pusing.',
-                'features' => ['Survei & cek struktur', 'Jadwal kerja jelas', 'Garansi 12 bulan'],
-                'price_from' => 2900000, 'price_unit' => '/m²',
-                'image' => $this->image('images/layanan-renovasi.jpg', 'layanan'),
+                'title' => 'Chemical Peeling',
+                'icon' => 'flask-conical',
+                'summary' => 'Eksfoliasi terkontrol dengan larutan khusus untuk membantu meratakan tekstur dan warna kulit. Konsentrasi ditentukan dokter.',
+                'features' => ['Tes sensitivitas', 'Konsentrasi bertahap', 'Perawatan pasca-peeling'],
+                'price_from' => 550000, 'price_unit' => '/sesi', 'price_note' => '45 menit',
+                'image' => $this->image('images/perawatan-peeling.jpg', 'perawatan'),
             ],
             [
-                'title' => 'Interior Kafe & Ritel',
-                'icon' => 'store',
-                'summary' => 'Ruang usaha yang fotogenik, efisien untuk operasional, dan membuat pelanggan betah kembali.',
-                'features' => ['Alur layanan efisien', 'Signage & identitas ruang', 'Eksekusi cepat'],
-                'price_from' => 450000, 'price_unit' => '/m²', 'price_note' => 'jasa desain',
-                'image' => $this->image('images/layanan-komersial.jpg', 'layanan'),
+                'title' => 'Microneedling',
+                'icon' => 'pipette',
+                'summary' => 'Tindakan dengan jarum mikro steril untuk membantu memperbaiki tampilan bekas jerawat dan pori. Biasanya dilakukan beberapa sesi.',
+                'features' => ['Anestesi topikal', 'Jarum sekali pakai', 'Serum pendamping'],
+                'price_from' => 1100000, 'price_unit' => '/sesi', 'price_note' => '60 menit',
+                'image' => $this->image('images/perawatan-microneedling.jpg', 'perawatan'),
             ],
             [
-                'title' => 'Furnitur Custom',
-                'icon' => 'armchair',
-                'summary' => 'Kitchen set, lemari, dan meja kerja yang pas ukuran ruang, dibuat di workshop kami sendiri.',
-                'features' => ['Multipleks & HPL premium', 'Engsel soft-close', 'Pasang rapi'],
-                'price_from' => 2400000, 'price_unit' => '/m lari',
-                'image' => $this->image('images/layanan-furnitur.jpg', 'layanan'),
+                'title' => 'Laser Rejuvenation',
+                'icon' => 'zap',
+                'summary' => 'Laser energi rendah untuk kulit kusam dan noda, dengan masa pemulihan singkat. Pengaturan alat disesuaikan dengan jenis kulit Anda.',
+                'features' => ['Dikerjakan dokter', 'Pelindung mata', 'Pendinginan pasca-tindakan'],
+                'price_from' => 1250000, 'price_unit' => '/sesi', 'price_note' => '45 menit',
+                'image' => $this->image('images/perawatan-laser.jpg', 'perawatan'),
             ],
             [
-                'title' => 'Gambar Kerja & PBG',
-                'icon' => 'ruler',
-                'summary' => 'Sudah punya tukang langganan? Kami siapkan gambar kerja lengkap dan dokumen perizinan.',
-                'features' => ['Gambar arsitektur & struktur', 'Dokumen PBG/SLF'],
-                'price_from' => 7500000, 'price_unit' => '/paket',
+                'title' => 'Skin Booster',
+                'icon' => 'gem',
+                'summary' => 'Injeksi hidrasi untuk kulit yang terasa kering dan kusam. Dilakukan dokter setelah pemeriksaan dan penjelasan risiko.',
+                'features' => ['Konsultasi & persetujuan tindakan', 'Anestesi topikal', 'Kontrol 2 minggu'],
+                'price_from' => 1800000, 'price_unit' => '/sesi', 'price_note' => '45 menit',
+                'image' => $this->image('images/perawatan-booster.jpg', 'perawatan'),
             ],
         ];
 
@@ -238,11 +243,11 @@ class SiteContentSeeder extends Seeder
         }
 
         $steps = [
-            ['title' => 'Konsultasi gratis', 'duration' => '1 hari', 'description' => 'Ceritakan kebutuhan, gaya hidup, dan anggaran Anda. Kami bantu memetakan apa yang mungkin, tanpa biaya.'],
-            ['title' => 'Survei & konsep', 'duration' => '1–2 minggu', 'description' => 'Tim kami mengukur lokasi, mengecek kondisi bangunan, lalu menyusun konsep dan moodboard untuk Anda setujui.'],
-            ['title' => 'Desain 3D & RAB', 'duration' => '2–3 minggu', 'description' => 'Visual 3D yang realistis dan RAB rinci per item. Revisi sampai Anda yakin sebelum satu bata pun dipasang.'],
-            ['title' => 'Produksi & pembangunan', 'duration' => 'Sesuai skala proyek', 'description' => 'Pengerjaan oleh tukang in-house dengan pengawasan harian dan laporan progres setiap minggu.'],
-            ['title' => 'Serah terima & garansi', 'duration' => 'Garansi 12 bulan', 'description' => 'Pemeriksaan akhir bersama, lalu kunci diserahkan. Kami tetap mendampingi selama masa garansi.'],
+            ['title' => 'Reservasi', 'duration' => '± 1 menit', 'description' => 'Pilih perawatan, tanggal, dan jam di situs ini atau lewat WhatsApp. Admin kami mengonfirmasi jadwal Anda.'],
+            ['title' => 'Analisis kulit & konsultasi', 'duration' => '20–30 menit', 'description' => 'Dokter memeriksa kondisi kulit, menanyakan riwayat dan skincare yang Anda pakai, lalu menjelaskan pilihan yang masuk akal.'],
+            ['title' => 'Rencana & estimasi biaya', 'duration' => 'Sebelum tindakan', 'description' => 'Anda menerima rencana perawatan beserta biayanya. Tindakan hanya dilakukan setelah Anda setuju.'],
+            ['title' => 'Perawatan', 'duration' => '45–90 menit', 'description' => 'Dikerjakan di ruang privat dengan alat steril, oleh dokter atau terapis yang sudah dilatih untuk tindakan tersebut.'],
+            ['title' => 'Kontrol & perawatan di rumah', 'duration' => '1–2 minggu kemudian', 'description' => 'Panduan skincare tertulis dan jadwal kontrol. Anda bisa bertanya lewat WhatsApp bila ada keluhan setelah tindakan.'],
         ];
 
         foreach ($steps as $i => $step) {
@@ -257,26 +262,22 @@ class SiteContentSeeder extends Seeder
         }
 
         $categoryLabels = [
-            'rumah-tinggal' => 'Rumah Tinggal',
-            'komersial' => 'Komersial',
-            'renovasi' => 'Renovasi',
-            'furnitur' => 'Furnitur',
+            'ruang-klinik' => 'Ruang Klinik',
+            'perawatan' => 'Perawatan',
+            'produk' => 'Produk',
         ];
 
-        // GANTI: judul, lokasi, dan tahun proyek asli
+        // GANTI: judul dan keterangan foto asli
         $meta = [
-            'rumah-dago-ruang-keluarga' => ['Ruang Keluarga Rumah Dago', 'Dago, Bandung', '2025'],
-            'rumah-ciumbuleuit-fasad' => ['Fasad Rumah Ciumbuleuit', 'Ciumbuleuit, Bandung', '2024'],
-            'kamar-utama-setiabudi' => ['Kamar Utama Setiabudi', 'Setiabudi, Bandung', '2025'],
-            'tangga-cahaya-lembang' => ['Tangga Cahaya Lembang', 'Lembang, Bandung Barat', '2023'],
-            'kafe-braga' => ['Kafe Senja Braga', 'Braga, Bandung', '2024'],
-            'studio-kerja-riau' => ['Studio Kerja Jl. Riau', 'Citarum, Bandung', '2025'],
-            'butik-cihapit' => ['Butik Cihapit', 'Cihapit, Bandung', '2023'],
-            'dapur-antapani' => ['Dapur Terbuka Antapani', 'Antapani, Bandung', '2025'],
-            'kamar-mandi-buahbatu' => ['Kamar Mandi Terrazzo', 'Buahbatu, Bandung', '2024'],
-            'teras-arcamanik' => ['Teras Belakang Arcamanik', 'Arcamanik, Bandung', '2024'],
-            'meja-kerja-jati' => ['Meja Kerja Jati Solid', 'Workshop Lawang', '2025'],
-            'kitchen-set-sage' => ['Kitchen Set Hijau Sage', 'Sukajadi, Bandung', '2025'],
+            'ruang-tunggu' => ['Ruang Tunggu', 'Lantai 1', '2025'],
+            'ruang-konsultasi' => ['Ruang Konsultasi Dokter', 'Lantai 1', '2025'],
+            'ruang-perawatan-privat' => ['Ruang Perawatan Privat', 'Lantai 2', '2025'],
+            'persiapan-facial' => ['Persiapan Facial', 'Ruang perawatan', '2025'],
+            'alat-laser' => ['Alat Laser', 'Ruang tindakan', '2024'],
+            'baki-steril' => ['Baki Alat Steril', 'Ruang tindakan', '2025'],
+            'rangkaian-serum' => ['Rangkaian Serum', 'Produk klinik', '2025'],
+            'tabir-surya-harian' => ['Tabir Surya Harian', 'Produk klinik', '2025'],
+            'rak-produk' => ['Rak Produk', 'Area kasir', '2024'],
         ];
 
         $folders = collect(File::directories(base_path('assets/gallery')))
@@ -341,13 +342,13 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // GANTI: testimoni asli dari klien (dengan izin mereka)
+        // GANTI: testimoni asli dari pasien (dengan izin tertulis mereka)
         $items = [
-            ['name' => 'Rina Maharani', 'role' => 'Pemilik rumah, Dago', 'project' => 'Interior rumah 2 lantai', 'quote' => 'Yang paling saya hargai: RAB-nya jujur. Sampai serah terima, tagihannya sama persis dengan yang disepakati di awal. Rumahnya sekarang terasa jauh lebih lapang dan terang.'],
-            ['name' => 'Dimas Prasetyo', 'role' => 'Pemilik Kafe Senja, Braga', 'project' => 'Interior kafe 120 m²', 'quote' => 'Kafe kami selesai 5 hari lebih cepat dari jadwal, jadi bisa buka sebelum libur panjang. Banyak tamu datang karena foto interiornya ramai di Instagram.'],
-            ['name' => 'Sari & Bayu', 'role' => 'Pasangan muda, Antapani', 'project' => 'Renovasi dapur & ruang makan', 'quote' => 'Kami kerja di Jakarta, jadi hampir tidak pernah ke lokasi. Laporan foto tiap minggu bikin tenang. Dapurnya sekarang jadi tempat favorit di rumah.'],
-            ['name' => 'Hendra Wijaya', 'role' => 'Direktur, studio arsitek rekanan', 'project' => 'Furnitur custom kantor', 'quote' => 'Detail sambungan kayunya rapi sekali, setara workshop furnitur premium. Tim Lawang juga sangat komunikatif saat ada perubahan ukuran.'],
-            ['name' => 'Laras Putri', 'role' => 'Pemilik butik, Cihapit', 'project' => 'Desain & bangun butik', 'quote' => 'Mereka mendengarkan dulu sebelum menggambar. Hasilnya butik yang benar-benar terasa "saya", bukan template yang sering saya lihat di tempat lain.', 'rating' => 5],
+            ['name' => 'Nadia Kusuma', 'role' => 'Pasien, Tembalang', 'project' => 'Perawatan Jerawat', 'quote' => 'Dokternya tidak langsung menyuruh peeling. Saya diminta berhenti dulu dari dua produk yang ternyata bikin iritasi. Penjelasannya sabar dan masuk akal, jadi saya percaya.'],
+            ['name' => 'Ratna Dewi', 'role' => 'Pasien, Banyumanik', 'project' => 'Facial Signature Seruni', 'quote' => 'Ruangannya tenang dan privat, terapisnya juga tidak menawarkan produk terus-menerus. Facial bulanan di sini jadi waktu istirahat saya.'],
+            ['name' => 'Yoga Pratama', 'role' => 'Pasien, Semarang Barat', 'project' => 'Microneedling', 'quote' => 'Sebelum tindakan saya dijelaskan bahwa bekas jerawat butuh beberapa sesi dan tidak akan hilang total. Justru karena jujur begitu saya jadi lanjut.'],
+            ['name' => 'Melati Anggraini', 'role' => 'Pasien, Candisari', 'project' => 'Chemical Peeling', 'quote' => 'Reservasinya gampang, tinggal pilih jam lalu dikonfirmasi lewat WhatsApp. Setelah tindakan ada catatan perawatan di rumah yang jelas.'],
+            ['name' => 'Sinta Rahayu', 'role' => 'Pasien, Gajahmungkur', 'project' => 'Skin Booster', 'quote' => 'Saya sempat takut jarum. Dokternya menjelaskan langkah demi langkah dan memberi waktu kalau saya mau berhenti. Kontrol dua minggu kemudian juga tidak dipungut biaya.'],
         ];
 
         foreach ($items as $i => $item) {
@@ -361,14 +362,14 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // GANTI: sesuaikan dengan kebijakan usaha
+        // GANTI: sesuaikan dengan kebijakan klinik
         $faqs = [
-            ['Apakah konsultasi pertama benar-benar gratis?', 'Ya. Konsultasi awal (online atau di studio kami di Dago) gratis dan tanpa kewajiban. Biaya baru berlaku setelah Anda menyetujui penawaran desain.'],
-            ['Berapa lama proses desain sampai pembangunan dimulai?', 'Umumnya 3–5 minggu: survei dan konsep 1–2 minggu, lalu desain 3D dan RAB 2–3 minggu. Untuk proyek kecil seperti kitchen set bisa lebih cepat.'],
-            ['Apakah harga di situs sudah termasuk material?', 'Harga "mulai dari" untuk jasa desain belum termasuk material dan pembangunan. Untuk desain & bangun dan renovasi, harga per m² sudah termasuk material standar. Rincian pastinya tertulis di RAB.'],
-            ['Apakah melayani proyek di luar Bandung?', 'Ya. Kami rutin menangani proyek di Bandung Raya dan Jabodetabek. Untuk kota lain, desain bisa dikerjakan jarak jauh dan pembangunan kami diskusikan per proyek.'],
-            ['Bagaimana sistem pembayarannya?', 'Pembayaran bertahap sesuai progres pekerjaan yang tertulis di kontrak, sehingga Anda hanya membayar untuk pekerjaan yang sudah terlihat.'],
-            ['Apa saja yang dicakup garansi 12 bulan?', 'Garansi mencakup pekerjaan struktur, kebocoran, dan finishing akibat pengerjaan. Kerusakan karena pemakaian tidak wajar atau bencana alam tidak termasuk.'],
+            ['Apakah analisis kulit pertama benar-benar gratis?', 'Ya. Analisis kulit dan konsultasi singkat dengan dokter pada kunjungan pertama tidak dipungut biaya, dan Anda tidak wajib mengambil perawatan apa pun setelahnya.'],
+            ['Apakah semua tindakan ditangani dokter?', 'Tindakan medis seperti peeling, microneedling, laser, dan injeksi dikerjakan atau diawasi langsung oleh dokter. Facial dikerjakan terapis terlatih dengan arahan dokter.'],
+            ['Berapa sesi sampai hasilnya terlihat?', 'Berbeda untuk setiap orang dan setiap keluhan. Dokter akan menjelaskan perkiraan jumlah sesi dan hasil yang realistis saat konsultasi, sebelum Anda memutuskan.'],
+            ['Saya sedang hamil atau menyusui, apakah boleh perawatan?', 'Beberapa perawatan seperti facial tertentu masih bisa dilakukan, tetapi sebagian tindakan tidak dianjurkan. Sampaikan kondisi Anda saat reservasi agar dokter bisa menyesuaikan.'],
+            ['Bagaimana jika saya ingin mengubah jadwal?', 'Kabari admin lewat WhatsApp paling lambat 3 jam sebelum jadwal. Kami bantu carikan slot pengganti tanpa biaya tambahan.'],
+            ['Apakah produk yang dijual di klinik terdaftar BPOM?', 'Ya, semua produk yang kami jual dan gunakan terdaftar di BPOM. Dokter hanya menyarankan produk bila memang dibutuhkan, dan Anda bebas memakai produk lain yang cocok.'], // GANTI bila tidak sesuai
         ];
 
         foreach ($faqs as $i => [$question, $answer]) {

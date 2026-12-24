@@ -8,18 +8,17 @@ import {
 } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
 import {
-    Armchair,
-    Building2,
-    DraftingCompass,
-    Hammer,
-    House,
-    Lamp,
-    LayoutGrid,
-    PaintRoller,
-    Ruler,
-    Sofa,
-    Store,
-    Trees,
+    Droplet,
+    FlaskConical,
+    Flower2,
+    Gem,
+    Leaf,
+    Pipette,
+    ScanFace,
+    Sparkles,
+    Stethoscope,
+    SunMedium,
+    Zap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -79,10 +78,10 @@ export function SectionLabel({
                 className,
             )}
         >
-            <span className={cn('font-display text-base tracking-normal normal-case italic', tone === 'dark' ? 'text-clay-500' : 'text-brass-300')}>
+            <span className={cn('font-display text-lg tracking-normal normal-case italic', tone === 'dark' ? 'text-rose-500' : 'text-gold-300')}>
                 {index}
             </span>
-            <span aria-hidden className={cn('h-px w-10', tone === 'dark' ? 'bg-brass-400' : 'bg-brass-400/70')} />
+            <span aria-hidden className={cn('h-px w-10', tone === 'dark' ? 'bg-gold-400' : 'bg-gold-400/70')} />
             {children}
         </p>
     );
@@ -130,7 +129,7 @@ export function WordReveal({
     as = 'h2',
     delay = 0,
     immediate = false,
-    highlightClassName = 'text-clay-500',
+    highlightClassName = 'text-rose-500',
     id,
 }: {
     id?: string;
@@ -146,14 +145,20 @@ export function WordReveal({
     const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
     const show = immediate || inView;
     const words = text.split(/\s+/).filter(Boolean);
-    const hl = highlight?.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    // Sorotan bisa satu kata atau frasa ("dirawat dengan tenang").
+    const clean = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    const hlWords = (highlight ?? '').split(/\s+/).map(clean).filter(Boolean);
+    const hlIndexes = new Set<number>();
+    if (hlWords.length) {
+        const start = words.findIndex((_, i) => hlWords.every((h, j) => clean(words[i + j] ?? '') === h));
+        if (start >= 0) hlWords.forEach((_, j) => hlIndexes.add(start + j));
+    }
     const Tag = as;
 
     return (
         <Tag ref={ref} id={id} className={cn('text-balance', className)} aria-label={text}>
             {words.map((word, i) => {
-                const clean = word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-                const isHl = !!hl && clean === hl;
+                const isHl = hlIndexes.has(i);
                 return (
                     <span key={i} aria-hidden className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                         {immediate ? (
@@ -180,25 +185,25 @@ export function WordReveal({
 }
 
 /* ------------------------------------------------------------------ */
-/* Mask reveal berbentuk lengkung (signature)                          */
+/* Mask reveal kapsul: "mekar" dari tengah (signature)                */
 /* ------------------------------------------------------------------ */
-export function ArchReveal({
+export function PillReveal({
     children,
     className,
     delay = 0,
-    shape = 'arch',
+    shape = 'pill',
 }: {
     children: ReactNode;
     className?: string;
     delay?: number;
-    shape?: 'arch' | 'rect';
+    shape?: 'pill' | 'soft';
 }) {
-    const radius = shape === 'arch' ? 'round 999px 999px 0 0' : 'round 0';
+    const r = shape === 'pill' ? '999px' : '1.5rem';
     return (
         <m.div
-            className={cn('overflow-hidden', shape === 'arch' && 'arch', className)}
-            initial={{ clipPath: `inset(100% 0% 0% 0% ${radius})` }}
-            whileInView={{ clipPath: `inset(0% 0% 0% 0% ${radius})` }}
+            className={cn('overflow-hidden', shape === 'pill' ? 'rounded-full' : 'rounded-3xl', className)}
+            initial={{ clipPath: `inset(28% 28% round ${r})` }}
+            whileInView={{ clipPath: `inset(0% 0% round ${r})` }}
             viewport={{ once: true, margin: '0px 0px -15% 0px' }}
             transition={{ duration: 1.1, ease: EASE, delay }}
         >
@@ -283,22 +288,21 @@ export function Counter({ value, decimals = 0, className }: { value: number; dec
 /* Ikon layanan (subset lucide agar bundel kecil)                      */
 /* ------------------------------------------------------------------ */
 const SERVICE_ICONS: Record<string, LucideIcon> = {
-    sofa: Sofa,
-    house: House,
-    hammer: Hammer,
-    store: Store,
-    armchair: Armchair,
-    ruler: Ruler,
-    'drafting-compass': DraftingCompass,
-    'paint-roller': PaintRoller,
-    lamp: Lamp,
-    'building-2': Building2,
-    trees: Trees,
-    'layout-grid': LayoutGrid,
+    sparkles: Sparkles,
+    droplet: Droplet,
+    zap: Zap,
+    'scan-face': ScanFace,
+    'flask-conical': FlaskConical,
+    pipette: Pipette,
+    'sun-medium': SunMedium,
+    leaf: Leaf,
+    gem: Gem,
+    stethoscope: Stethoscope,
+    'flower-2': Flower2,
 };
 
 export function ServiceIcon({ name, className }: { name: string | null; className?: string }) {
-    const Icon = (name && SERVICE_ICONS[name]) || LayoutGrid;
+    const Icon = (name && SERVICE_ICONS[name]) || Sparkles;
     return <Icon className={className} strokeWidth={1.4} aria-hidden />;
 }
 
@@ -345,11 +349,14 @@ export function SocialIcon({ name, className }: { name: string; className?: stri
 /* ------------------------------------------------------------------ */
 /* Logo                                                                */
 /* ------------------------------------------------------------------ */
-export function ArchMark({ className }: { className?: string }) {
+/** Tanda merek: bunga seruni, delapan kelopak mengelilingi satu titik. */
+export function SeruniMark({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 32 40" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth="2.4">
-            <path d="M3 39V16C3 8.8 8.8 3 16 3s13 5.8 13 13v23" />
-            <path d="M10 39V19a6 6 0 0 1 12 0v20" opacity=".55" />
+        <svg viewBox="0 0 40 40" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth="2">
+            {Array.from({ length: 8 }, (_, i) => (
+                <ellipse key={i} cx="20" cy="10.5" rx="4.2" ry="8" transform={`rotate(${i * 45} 20 20)`} opacity={i % 2 ? 0.55 : 1} />
+            ))}
+            <circle cx="20" cy="20" r="3.2" fill="currentColor" stroke="none" />
         </svg>
     );
 }
@@ -370,8 +377,8 @@ export function Logo({
     }
     return (
         <span className={cn('inline-flex items-center gap-2.5', tone === 'dark' ? 'text-stone-900' : 'text-stone-50', className)}>
-            <ArchMark className={cn('h-7 w-[1.4rem]', tone === 'dark' ? 'text-clay-500' : 'text-brass-300')} />
-            <span className="font-display text-[1.35rem] leading-none font-[450] tracking-[-0.01em]">{name}</span>
+            <SeruniMark className={cn('size-8', tone === 'dark' ? 'text-rose-500' : 'text-gold-300')} />
+            <span className="font-display text-[1.4rem] leading-none font-medium tracking-[-0.01em]">{name}</span>
         </span>
     );
 }
@@ -383,7 +390,7 @@ export function Stars({ value, className }: { value: number; className?: string 
     return (
         <span className={cn('inline-flex gap-0.5', className)} role="img" aria-label={`Rating ${value} dari 5`}>
             {Array.from({ length: 5 }, (_, i) => (
-                <svg key={i} viewBox="0 0 20 20" className={cn('size-4', i < Math.round(value) ? 'text-brass-400' : 'text-stone-300')} fill="currentColor" aria-hidden>
+                <svg key={i} viewBox="0 0 20 20" className={cn('size-4', i < Math.round(value) ? 'text-gold-400' : 'text-stone-300')} fill="currentColor" aria-hidden>
                     <path d="m10 1.6 2.6 5.3 5.8.85-4.2 4.1 1 5.8L10 14.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85L10 1.6Z" />
                 </svg>
             ))}

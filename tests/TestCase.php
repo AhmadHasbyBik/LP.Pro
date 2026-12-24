@@ -20,28 +20,28 @@ abstract class TestCase extends BaseTestCase
     protected function seedMinimalContent(): void
     {
         SiteSetting::query()->create([
-            'site_name' => 'Lawang Studio',
-            'tagline' => 'Ruang yang tenang',
-            'whatsapp' => '0812 2000 1717',
+            'site_name' => 'Seruni Skin Clinic',
+            'tagline' => 'Kulit sehat, dirawat dengan tenang.',
+            'whatsapp' => '0812 2600 1616',
             'email' => 'halo@contoh.test',
             'notification_email' => 'notif@contoh.test',
             'address' => 'Jl. Contoh No. 1',
-            'city' => 'Bandung',
-            'seo_title' => 'Lawang Studio — Arsitek Bandung',
+            'city' => 'Semarang',
+            'seo_title' => 'Seruni Skin Clinic — Klinik Kulit Semarang',
             'seo_description' => 'Deskripsi SEO contoh untuk pengujian.',
             'rating_value' => 4.9,
             'rating_count' => 100,
-            'about_title' => 'Tentang kami',
+            'about_title' => 'Tentang klinik',
             'about_body' => 'Cerita singkat.',
-            'about_values' => [['title' => 'RAB transparan', 'description' => 'Rinci']],
+            'about_values' => [['title' => 'Analisis dulu', 'description' => 'Baru tindakan']],
         ]);
-        Hero::query()->create(['title' => 'Ruang yang tenang, dibangun dengan teliti.', 'highlight' => 'tenang']);
-        Stat::query()->create(['value' => 240, 'suffix' => '+', 'label' => 'Proyek selesai']);
-        Service::query()->create(['title' => 'Desain Interior', 'summary' => 'Ringkas', 'price_from' => 350000, 'price_unit' => '/m²', 'is_featured' => true]);
-        Service::query()->create(['title' => 'Layanan Tersembunyi', 'summary' => 'x', 'is_active' => false]);
-        ProcessStep::query()->create(['title' => 'Konsultasi', 'description' => 'Gratis']);
-        PortfolioItem::query()->create(['title' => 'Dapur', 'category' => 'Renovasi', 'image' => 'galeri/tidak-ada.jpg']);
-        Testimonial::query()->create(['name' => 'Rina', 'quote' => 'Mantap sekali hasilnya.', 'rating' => 5]);
-        Faq::query()->create(['question' => 'Apakah konsultasi gratis?', 'answer' => 'Ya, gratis.']);
+        Hero::query()->create(['title' => 'Kulit sehat, dirawat dengan tenang.', 'highlight' => 'dirawat dengan tenang.']);
+        Stat::query()->create(['value' => 12000, 'suffix' => '+', 'label' => 'Kunjungan pasien']);
+        Service::query()->create(['title' => 'Facial Signature', 'summary' => 'Ringkas', 'price_from' => 350000, 'price_unit' => '/sesi', 'price_note' => '75 menit', 'is_featured' => true]);
+        Service::query()->create(['title' => 'Perawatan Tersembunyi', 'summary' => 'x', 'is_active' => false]);
+        ProcessStep::query()->create(['title' => 'Analisis kulit', 'description' => 'Gratis']);
+        PortfolioItem::query()->create(['title' => 'Ruang Tunggu', 'category' => 'Ruang Klinik', 'image' => 'galeri/tidak-ada.jpg']);
+        Testimonial::query()->create(['name' => 'Rina', 'quote' => 'Dokternya sabar menjelaskan.', 'rating' => 5]);
+        Faq::query()->create(['question' => 'Apakah analisis kulit gratis?', 'answer' => 'Ya, untuk kunjungan pertama.']);
     }
 }

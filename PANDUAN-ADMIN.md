@@ -21,7 +21,7 @@ Lupa password? Klik *Lupa kata sandi?* di halaman login. Tautan reset akan dikir
 
 Setelah masuk, Anda melihat:
 
-- **Ringkasan**: jumlah pesan baru, layanan, foto portofolio, dan testimoni yang tampil.
+- **Ringkasan**: jumlah pesan baru, perawatan, foto galeri, dan testimoni yang tampil.
 - **Pesan terbaru** dari formulir kontak.
 
 Tombol **Lihat Situs** di kanan atas membuka website di tab baru, berguna untuk
@@ -49,11 +49,11 @@ Semua isi halaman ada di grup menu **Konten Halaman**:
 | Menu | Bagian di website |
 | --- | --- |
 | **Hero** | Banner paling atas: judul besar, foto, dan tombol |
-| **Angka Pencapaian** | Deretan angka (tahun berkarya, jumlah proyek, dst.) |
-| **Layanan** | Kartu layanan beserta harga mulai |
-| **Proses Kerja** | Langkah-langkah kerja dari konsultasi sampai serah terima |
-| **Galeri Portofolio** | Foto-foto proyek, bisa difilter per kategori |
-| **Testimoni** | Ulasan dari klien |
+| **Angka Pencapaian** | Deretan angka (tahun melayani, kunjungan pasien, dst.) |
+| **Perawatan** | Daftar perawatan beserta harga mulai dan durasi; juga menjadi pilihan di bagian Reservasi |
+| **Alur Perawatan** | Langkah dari reservasi sampai kontrol |
+| **Galeri Klinik** | Foto ruang klinik, perawatan, dan produk, bisa difilter per kategori |
+| **Testimoni Pasien** | Ulasan dari pasien |
 | **FAQ** | Pertanyaan yang sering ditanyakan |
 
 ### Menambah
@@ -90,12 +90,14 @@ mengecilkannya sendiri.
 
 **Tips foto yang bagus:**
 
-- Pakai foto proyek asli dengan cahaya alami. Hindari foto stok internet.
-- Foto mendatar (landscape) untuk banner, tegak (portrait) untuk portofolio dan "Tentang".
+- Pakai foto klinik asli dengan cahaya alami. Hindari foto stok internet.
+- Foto tegak (portrait) untuk banner dan "Tentang"; foto persegi untuk perawatan.
+- Jangan menampilkan wajah pasien atau foto sebelum–sesudah tanpa izin tertulis, dan
+  pastikan sesuai aturan promosi layanan kesehatan.
 - Lebar minimal 1600 piksel agar tetap tajam di layar besar.
 - Untuk foto banner (Hero), isi kolom **Deskripsi foto** dengan kalimat singkat (contoh:
-  *Ruang keluarga dengan jendela lengkung dan lantai kayu*). Ini membantu Google dan pengunjung
-  tunanetra. Untuk foto portofolio, judul proyek otomatis dipakai sebagai deskripsinya,
+  *Ruang perawatan dengan kursi facial dan lampu lembut*). Ini membantu Google dan pengunjung
+  tunanetra. Untuk foto galeri, judul foto otomatis dipakai sebagai deskripsinya,
   jadi buat judul yang jelas.
 
 ---
@@ -107,10 +109,10 @@ Klik tab sesuai kebutuhan, ubah, lalu klik **Simpan pengaturan**.
 
 | Tab | Isi |
 | --- | --- |
-| **Identitas** | Nama usaha, tagline, logo, tahun berdiri, area layanan |
-| **Kontak & Lokasi** | Nomor WhatsApp, email, telepon, alamat, jam buka, peta Google, email penerima notifikasi |
+| **Identitas** | Nama klinik, tagline, logo, tahun berdiri, area layanan |
+| **Kontak & Lokasi** | Nomor WhatsApp, email, telepon, alamat, jam praktik, peta Google, email penerima notifikasi |
 | **Media Sosial** | Tautan Instagram, TikTok, Facebook, YouTube, LinkedIn, Pinterest (kosongkan bila tidak punya) |
-| **Tentang Kami** | Cerita singkat, nilai/keunggulan, dua foto |
+| **Tentang Klinik** | Cerita singkat, nilai/keunggulan, dua foto |
 | **Ajakan & Footer** | Kalimat ajakan besar sebelum formulir kontak, teks di bagian bawah |
 | **SEO & Analitik** | Judul dan deskripsi yang muncul di Google, gambar saat link dibagikan, rating Google, ID Google Analytics |
 
@@ -126,7 +128,11 @@ salin kodenya → tempel ke kolom *Link sematan peta*.
 
 - Ganti semua contoh (nama, alamat, testimoni, foto) dengan data asli sebelum website
   dipromosikan.
-- Gunakan testimoni asli dan minta izin klien sebelum menampilkan nama mereka.
+- Gunakan testimoni asli dan minta izin pasien sebelum menampilkan nama mereka.
+- **Jam praktik** di Pengaturan Situs hanya teks. Slot jam di bagian Reservasi diatur
+  oleh pengembang; kabari pengembang bila jam praktik berubah.
+- Reservasi dari situs masuk sebagai pesan WhatsApp. Balas untuk mengonfirmasi jadwal,
+  karena slot belum terkunci sebelum dikonfirmasi admin.
 - Jangan bagikan password admin. Bila ada staf lain yang perlu akses, hubungi pengembang
   untuk dibuatkan akun terpisah.
 - Butuh bantuan? Hubungi pengembang website Anda.

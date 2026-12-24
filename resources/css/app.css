@@ -4,58 +4,56 @@
 @source '../views';
 
 /* =========================================================
-   Lawang Studio: design tokens
-   Mood: hangat · tenang · presisi
+   Seruni Skin Clinic: design tokens
+   Mood: lembut · bersih · tepercaya
    ========================================================= */
 @theme {
-    --font-sans: 'Instrument Sans Variable', 'Instrument Fallback', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Fraunces Variable', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Manrope Variable', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display Variable', 'Playfair Fallback', Georgia, 'Times New Roman', serif;
 
-    /* Primer: terakota / tanah liat */
-    --color-clay-50: #fbf1ec;
-    --color-clay-100: #f5dccf;
-    --color-clay-200: #ebb9a1;
-    --color-clay-300: #e39a7c;
-    --color-clay-400: #cf6d4b;
-    --color-clay-500: #a9482a;
-    --color-clay-600: #8f3a21;
-    --color-clay-700: #722e1b;
-    --color-clay-800: #552315;
-    --color-clay-900: #3a180e;
+    /* Primer: rose (kelopak seruni) */
+    --color-rose-50: #fbf1f2;
+    --color-rose-100: #f6dde1;
+    --color-rose-200: #edbcc4;
+    --color-rose-300: #e095a2;
+    --color-rose-400: #cf6c7f;
+    --color-rose-500: #b34a61;
+    --color-rose-600: #963a50;
+    --color-rose-700: #7a2f42;
+    --color-rose-800: #5f2534;
+    --color-rose-900: #461b27;
 
-    /* Sekunder: hijau tinta */
-    --color-ink-50: #eef2ef;
-    --color-ink-100: #d5dfd8;
-    --color-ink-300: #8ba595;
-    --color-ink-500: #3f6b4e;
-    --color-ink-700: #2c3a31;
-    --color-ink-800: #243029;
-    --color-ink-900: #1e2a23;
-    --color-ink-950: #141a16;
+    /* Gelap: plum */
+    --color-plum-700: #3d2230;
+    --color-plum-800: #2e1824;
+    --color-plum-900: #22121b;
+    --color-plum-950: #180c13;
 
-    /* Aksen: kuningan */
-    --color-brass-200: #ecdcbb;
-    --color-brass-300: #dcc18e;
-    --color-brass-400: #c9a15b;
-    --color-brass-500: #a98440;
-    --color-brass-600: #8a6a30;
+    /* Aksen: champagne */
+    --color-gold-100: #f7ecdc;
+    --color-gold-200: #eed8b6;
+    --color-gold-300: #e2bf8b;
+    --color-gold-400: #cfa265;
+    --color-gold-500: #b3854a;
+    --color-gold-600: #8f6936;
+    --color-gold-700: #6f5129;
 
-    /* Netral hangat (stone) 50–900 */
-    --color-stone-50: #faf7f2;
-    --color-stone-100: #f3eee6;
-    --color-stone-200: #e7dfd3;
-    --color-stone-300: #d3c8b8;
-    --color-stone-400: #b3a692;
-    --color-stone-500: #716656;
-    --color-stone-600: #6b6153;
-    --color-stone-700: #4d463c;
-    --color-stone-800: #332e28;
-    --color-stone-900: #1c1a17;
+    /* Netral porselen (stone) 50–900 */
+    --color-stone-50: #fcf9f8;
+    --color-stone-100: #f6f1ef;
+    --color-stone-200: #ebe3e0;
+    --color-stone-300: #d9ccc8;
+    --color-stone-400: #b7a7a2;
+    --color-stone-500: #756763;
+    --color-stone-600: #6a5d59;
+    --color-stone-700: #4c423f;
+    --color-stone-800: #322b29;
+    --color-stone-900: #1d1817;
 
     /* Tipografi fluida */
-    --text-display-xl: clamp(3rem, 1.6rem + 6.2vw, 7.75rem);
-    --text-display-xl--line-height: 0.95;
-    --text-display-xl--letter-spacing: -0.035em;
+    --text-display-xl: clamp(2.9rem, 1.5rem + 5.8vw, 7.25rem);
+    --text-display-xl--line-height: 0.98;
+    --text-display-xl--letter-spacing: -0.03em;
     --text-display-lg: clamp(2.4rem, 1.5rem + 3.9vw, 5.25rem);
     --text-display-lg--line-height: 1;
     --text-display-lg--letter-spacing: -0.03em;
@@ -76,7 +74,7 @@
             transform: translateX(-50%);
         }
     }
-    --animate-spin-slow: spin 24s linear infinite;
+    --animate-spin-slow: spin 40s linear infinite;
 }
 
 @layer base {
@@ -90,15 +88,15 @@
     body {
         @apply bg-stone-50 text-stone-800;
         overflow-x: clip;
-        font-feature-settings: 'ss01', 'kern';
+        font-feature-settings: 'kern';
     }
 
     ::selection {
-        @apply bg-clay-500 text-stone-50;
+        @apply bg-rose-500 text-stone-50;
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-clay-500);
+        outline: 2px solid var(--color-rose-500);
         outline-offset: 3px;
         border-radius: 4px;
     }
@@ -141,8 +139,8 @@
 .intro-pop {
     animation: intro-pop 0.9s var(--ease-soft) both;
 }
-.intro-arch {
-    animation: intro-arch 1.2s var(--ease-soft) both;
+.intro-pill {
+    animation: intro-pill 1.2s var(--ease-soft) both;
 }
 @keyframes intro-rise {
     from { transform: translateY(110%); }
@@ -168,23 +166,25 @@
     from { opacity: 0; transform: scale(0.9); }
     to { opacity: 1; transform: none; }
 }
-@keyframes intro-arch {
-    from { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); }
-    to { clip-path: inset(0% 0 0 0 round 999px 999px 0 0); }
+/* Kapsul "mekar" dari tengah */
+@keyframes intro-pill {
+    from { clip-path: inset(30% 30% round 999px); }
+    to { clip-path: inset(0% 0% round 999px); }
 }
 
 @utility font-display {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-weight: 380;
+    font-weight: 450;
 }
 
-/* Signature: bentuk "lawang" (pintu melengkung) */
-@utility arch {
-    border-radius: 999px 999px 0 0;
+/* Signature: kapsul lembut (bingkai foto & kartu) */
+@utility pill {
+    border-radius: 999px;
 }
-@utility arch-sm {
-    border-radius: 12rem 12rem 0 0;
+
+/* Riak konsentris: motif "tetes serum di permukaan air" */
+@utility ripple {
+    background-image: repeating-radial-gradient(circle at center, transparent 0 34px, color-mix(in oklab, currentColor 28%, transparent) 34px 35px);
 }
 
 @utility container-x {
@@ -208,14 +208,14 @@
         inset: 0;
         pointer-events: none;
         z-index: 1;
-        opacity: 0.09;
+        opacity: 0.06;
         mix-blend-mode: multiply;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 }
 
 @utility hairline {
-    background-image: linear-gradient(to right, transparent, var(--color-stone-300) 12%, var(--color-stone-300) 88%, transparent);
+    background-image: linear-gradient(to right, transparent, var(--color-gold-300) 12%, var(--color-gold-300) 88%, transparent);
     height: 1px;
 }
 
