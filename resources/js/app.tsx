@@ -7,11 +7,13 @@ const loadMotionFeatures = () =>
         .then(() => import('./lib/motion-features'))
         .then((mod) => mod.default);
 
-const appName = import.meta.env.VITE_APP_NAME || 'Seruni Skin Clinic';
+// Judul tab dirender server dari Pengaturan Situs (bisa diubah di admin). Jangan ditimpa
+// nama dari .env saat build: nama itu ikut terkunci di JS dan bisa milik tema/klien lain.
+const serverTitle = document.title;
 
 void createInertiaApp({
     // Judul & meta dirender server di app.blade.php; JS tidak menimpanya.
-    title: (title) => (title ? `${title} — ${appName}` : appName),
+    title: (title) => title || serverTitle,
     layout: () => null,
     strictMode: true,
     withApp(app) {
@@ -25,7 +27,7 @@ void createInertiaApp({
         );
     },
     progress: {
-        color: '#A9482A',
+        color: '#B34A61',
         showSpinner: false,
     },
 });
