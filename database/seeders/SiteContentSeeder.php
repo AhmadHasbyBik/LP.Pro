@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * Konten contoh untuk klien fiktif "Lawang Studio".
+ * Konten contoh untuk pengembang perumahan fiktif "Taman Rasamala".
  *
  * Semua baris bertanda "GANTI:" adalah contoh dan WAJIB diganti dengan data asli
  * (bisa langsung lewat panel admin /admin, tidak perlu mengubah file ini).
@@ -68,60 +68,60 @@ class SiteContentSeeder extends Seeder
 
         SiteSetting::query()->create([
             // GANTI: identitas usaha
-            'site_name' => 'Lawang Studio',
-            'tagline' => 'Ruang yang tenang, dibangun dengan teliti.',
-            'business_type' => 'Studio arsitektur & interior desain-bangun',
-            'service_area' => 'Bandung Raya & Jabodetabek',
-            'founded_year' => '2017',
+            'site_name' => 'Taman Rasamala',
+            'tagline' => 'Rumah teduh untuk pulang setiap hari.',
+            'business_type' => 'Perumahan & pengembang properti',
+            'service_area' => 'Ciomas, Kabupaten Bogor',
+            'founded_year' => '2019',
 
             // GANTI: kontak (nomor & alamat di bawah fiktif)
-            'whatsapp' => '0812 2000 1717',
-            'whatsapp_message' => 'Halo Lawang Studio, saya ingin konsultasi tentang rencana proyek saya.',
-            'email' => 'halo@lawangstudio.id',
-            'notification_email' => 'halo@lawangstudio.id',
-            'phone' => '(022) 2050 1717',
-            'address' => 'Jl. Ir. H. Juanda No. 128, Dago, Coblong',
-            'city' => 'Bandung',
+            'whatsapp' => '0812 3000 1919',
+            'whatsapp_message' => 'Halo Taman Rasamala, saya ingin info unit dan jadwal survei.',
+            'email' => 'pemasaran@tamanrasamala.id',
+            'notification_email' => 'pemasaran@tamanrasamala.id',
+            'phone' => '(0251) 830 1919',
+            'address' => 'Jl. Raya Rasamala No. 1, Ciomas',
+            'city' => 'Bogor',
             'province' => 'Jawa Barat',
-            'postal_code' => '40135',
-            'opening_hours' => 'Senin–Sabtu, 09.00–17.00 WIB',
-            'maps_url' => 'https://maps.google.com/?q=Dago,+Bandung',
-            'maps_embed_url' => 'https://www.google.com/maps?q=Dago%2C%20Bandung&z=15&output=embed',
-            'latitude' => -6.8848,
-            'longitude' => 107.6131,
+            'postal_code' => '16610',
+            'opening_hours' => 'Setiap hari, 08.00–17.00 WIB',
+            'maps_url' => 'https://maps.google.com/?q=Ciomas,+Bogor',
+            'maps_embed_url' => 'https://www.google.com/maps?q=Ciomas%2C%20Bogor&z=14&output=embed',
+            'latitude' => -6.6063,
+            'longitude' => 106.7637,
 
             // GANTI: media sosial
-            'instagram' => 'https://instagram.com/lawangstudio',
-            'pinterest' => 'https://pinterest.com/lawangstudio',
-            'tiktok' => 'https://tiktok.com/@lawangstudio',
+            'instagram' => 'https://instagram.com/tamanrasamala',
+            'tiktok' => 'https://tiktok.com/@tamanrasamala',
+            'youtube' => 'https://youtube.com/@tamanrasamala',
 
-            // GANTI: cerita & nilai perusahaan
-            'about_eyebrow' => 'Tentang Lawang',
-            'about_title' => 'Lawang berarti pintu. Setiap proyek kami dimulai dengan mendengarkan.',
-            'about_body' => "Lawang Studio lahir di Bandung pada 2017 dari meja gambar dua arsitek yang lelah melihat rumah dibangun asal jadi. Kami percaya ruang yang baik tidak harus mahal: cukup dirancang jujur, dihitung teliti, dan dikerjakan oleh orang yang peduli.\n\nHari ini kami adalah tim 28 orang (arsitek, desainer interior, drafter, dan tukang) yang bekerja di bawah satu atap. Dari gambar pertama sampai kunci diserahkan, Anda cukup bicara dengan satu tim.",
+            // GANTI: cerita & keunggulan kawasan
+            'about_eyebrow' => 'Tentang kawasan',
+            'about_title' => 'Perumahan hijau di kaki Gunung Salak, dirancang untuk tumbuh bersama keluarga.',
+            'about_body' => "Taman Rasamala adalah kawasan hunian 18 hektare di Ciomas, Bogor, yang dinamai dari pohon rasamala yang tumbuh tinggi di lereng Gunung Salak. Sejak 2019 kami membangun rumah dengan satu prinsip: jalan yang lebar, pepohonan yang rapat, dan udara yang tetap sejuk sampai sore.\n\nSepertiga lahan kami sisihkan untuk taman, jogging track, dan danau resapan. Sekolah, pasar, rumah sakit, dan gerbang tol bisa dicapai dalam 5–15 menit, sehingga Anda tetap dekat ke kota tanpa kehilangan suasana tenang di rumah.",
             'about_image' => $this->image('images/tentang-kami.jpg', 'tentang'),
             'about_image_secondary' => $this->image('images/tentang-detail.jpg', 'tentang'),
             'about_values' => [
-                ['title' => 'RAB transparan', 'description' => 'Rincian biaya per item sejak awal. Tidak ada biaya siluman di tengah jalan.'],
-                ['title' => 'Satu tim, satu tanggung jawab', 'description' => 'Desainer, drafter, dan tukang in-house, sehingga tidak ada lempar tanggung jawab.'],
-                ['title' => 'Progres tiap minggu', 'description' => 'Laporan foto & video rutin lewat WhatsApp, termasuk saat Anda di luar kota.'],
-                ['title' => 'Garansi 12 bulan', 'description' => 'Perbaikan tanpa biaya untuk pekerjaan struktur dan finishing setelah serah terima.'],
+                ['title' => 'SHM per unit', 'description' => 'Sertifikat Hak Milik sudah dipecah per kavling dan bisa dicek di BPN sebelum akad.'],
+                ['title' => 'One gate system', 'description' => 'Satu pintu masuk dengan petugas keamanan 24 jam dan CCTV di setiap cluster.'],
+                ['title' => 'Bebas banjir', 'description' => 'Kontur lahan tinggi, saluran air terencana, dan danau resapan di tengah kawasan.'],
+                ['title' => 'Garansi bangunan', 'description' => 'Perbaikan tanpa biaya untuk kebocoran dan finishing selama 100 hari setelah serah terima.'],
             ],
 
-            'cta_title' => 'Punya rencana ruang yang ingin diwujudkan?',
-            'cta_body' => 'Ceritakan kebutuhan Anda. Konsultasi pertama gratis, tanpa kewajiban apa pun. Kami balas di hari yang sama.',
-            'cta_button_label' => 'Konsultasi Gratis via WhatsApp',
-            'footer_note' => 'Studio arsitektur & interior desain-bangun. Merancang dan membangun ruang yang tenang sejak 2017.',
+            'cta_title' => 'Siap pulang ke rumah baru tahun ini?',
+            'cta_body' => 'Lihat rumah contohnya langsung dan hitung KPR bersama marketing kami. Survei gratis, termasuk antar-jemput dari Stasiun Bogor.',
+            'cta_button_label' => 'Jadwalkan Survei via WhatsApp',
+            'footer_note' => 'Kawasan hunian hijau 18 hektare di kaki Gunung Salak. Dibangun dengan sertifikat SHM sejak 2019.',
 
             // GANTI: SEO
-            'seo_title' => 'Lawang Studio — Arsitek & Desain Interior Bandung',
-            'seo_description' => 'Studio arsitektur & interior desain-bangun di Bandung. Desain interior, bangun & renovasi rumah, kafe, dan furnitur custom dengan RAB transparan dan garansi 12 bulan.',
-            'seo_keywords' => 'desain interior bandung, arsitek bandung, renovasi rumah bandung, jasa bangun rumah, kitchen set custom',
+            'seo_title' => 'Taman Rasamala — Perumahan Asri di Bogor, Mulai Rp489 Juta',
+            'seo_description' => 'Perumahan hijau di Ciomas, Bogor. Rumah 1 & 2 lantai mulai Rp489 juta, SHM, one gate system, bebas banjir. Hitung simulasi KPR dan jadwalkan survei gratis.',
+            'seo_keywords' => 'perumahan bogor, rumah dijual bogor, perumahan ciomas, rumah KPR bogor, cluster bogor, rumah subsidi bogor',
             'og_image' => $this->image('images/og-default.jpg', 'seo'),
             'ga4_id' => null, // GANTI: isi G-XXXXXXX bila memakai Google Analytics 4
             'price_range' => '$$',
-            'rating_value' => 4.9,
-            'rating_count' => 186,
+            'rating_value' => 4.8,
+            'rating_count' => 212,
         ]);
     }
 
@@ -132,19 +132,19 @@ class SiteContentSeeder extends Seeder
         }
 
         Hero::query()->create([
-            'eyebrow' => 'Studio arsitektur & interior · Bandung',
-            'title' => 'Ruang yang tenang, dibangun dengan teliti.',
-            'highlight' => 'tenang',
-            'subtitle' => 'Kami merancang dan membangun rumah, kafe, dan ruang kerja yang hangat untuk ditinggali. RAB transparan, satu tim dari gambar pertama sampai kunci diserahkan.',
-            'primary_cta_label' => 'Jadwalkan Konsultasi',
+            'eyebrow' => 'Ciomas, Kabupaten Bogor',
+            'title' => 'Rumah teduh untuk pulang setiap hari.',
+            'highlight' => 'pulang',
+            'subtitle' => 'Rumah 1 dan 2 lantai di kawasan hijau 18 hektare, 10 menit dari pusat Kota Bogor. SHM, one gate system, dan KPR dibantu sampai akad.',
+            'primary_cta_label' => 'Jadwalkan Survei',
             'primary_cta_url' => '#kontak',
-            'secondary_cta_label' => 'Lihat Karya Kami',
-            'secondary_cta_url' => '#portofolio',
+            'secondary_cta_label' => 'Lihat Tipe Unit',
+            'secondary_cta_url' => '#tipe-unit',
             'image' => $this->image('images/hero-utama.jpg', 'hero'),
             'image_secondary' => $this->image('images/hero-detail.jpg', 'hero'),
-            'image_alt' => 'Ruang tamu dengan jendela lengkung dan cahaya pagi yang jatuh ke lantai',
-            'trust_value' => '4,9/5',
-            'trust_label' => 'dari 186 ulasan Google', // GANTI
+            'image_alt' => 'Rumah dua lantai beratap pelana dengan aksen kayu, berlatar Gunung Salak',
+            'trust_value' => '4,8/5',
+            'trust_label' => 'dari 212 ulasan Google', // GANTI
             'is_active' => true,
         ]);
     }
@@ -155,12 +155,12 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // GANTI: angka pencapaian asli
+        // GANTI: angka kawasan asli
         $stats = [
-            ['value' => 9, 'suffix' => '', 'label' => 'Tahun berkarya', 'description' => 'Sejak 2017 di Bandung'],
-            ['value' => 240, 'suffix' => '+', 'label' => 'Proyek selesai', 'description' => 'Rumah, kafe, dan kantor'],
-            ['value' => 4.9, 'suffix' => '/5', 'label' => 'Rating Google', 'description' => 'Dari 186 ulasan klien'],
-            ['value' => 96, 'suffix' => '%', 'label' => 'Tepat waktu', 'description' => 'Sesuai jadwal kontrak'],
+            ['value' => 18, 'suffix' => ' ha', 'label' => 'Luas kawasan', 'description' => '35% untuk taman & ruang hijau'],
+            ['value' => 420, 'suffix' => '+', 'label' => 'Keluarga tinggal', 'description' => 'Di 6 cluster yang sudah huni'],
+            ['value' => 7, 'suffix' => ' mnt', 'label' => 'Ke gerbang tol', 'description' => 'Ke Jakarta ±60 menit'],
+            ['value' => 4.8, 'suffix' => '/5', 'label' => 'Rating Google', 'description' => 'Dari 212 ulasan penghuni'],
         ];
 
         foreach ($stats as $i => $stat) {
@@ -174,55 +174,41 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // GANTI: layanan & harga mulai
+        // GANTI: tipe unit & harga mulai.
+        // Satuan kosong = harga per unit (ikut simulasi KPR); isi "/m²" untuk kavling.
         $services = [
             [
-                'title' => 'Desain Interior',
-                'icon' => 'sofa',
-                'summary' => 'Tata ruang, material, dan pencahayaan yang dirancang sesuai cara Anda hidup, bukan sekadar mengikuti tren.',
-                'features' => ['Konsep & moodboard', 'Visual 3D fotorealistis', 'Gambar kerja detail', 'RAB per item'],
-                'price_from' => 350000, 'price_unit' => '/m²', 'price_note' => 'jasa desain',
-                'image' => $this->image('images/layanan-interior.jpg', 'layanan'),
+                'title' => 'Tipe Kenari 36/72',
+                'icon' => 'house',
+                'summary' => 'Rumah pertama yang ringkas dan mudah dirawat, cocok untuk pasangan muda.',
+                'features' => ['LT 72 m²', 'LB 36 m²', '2 KT · 1 KM', 'Carport 1 mobil'],
+                'price_from' => 489000000, 'price_unit' => null, 'price_note' => 'harga cash keras, belum termasuk biaya KPR',
+                'image' => $this->image('images/unit-kenari.jpg', 'unit'),
+            ],
+            [
+                'title' => 'Tipe Jati 45/90',
+                'icon' => 'key-round',
+                'summary' => 'Satu lantai dengan halaman belakang dan carport samping. Ruang keluarga menyatu dengan dapur, terang sepanjang hari.',
+                'features' => ['LT 90 m²', 'LB 45 m²', '2 KT · 1 KM', 'Carport + taman belakang', 'Bisa tumbuh 2 lantai'],
+                'price_from' => 649000000, 'price_unit' => null, 'price_note' => 'harga cash keras, belum termasuk biaya KPR',
+                'image' => $this->image('images/unit-jati.jpg', 'unit'),
                 'is_featured' => true,
             ],
             [
-                'title' => 'Desain & Bangun Rumah',
-                'icon' => 'house',
-                'summary' => 'Dari lahan kosong sampai rumah siap huni, ditangani satu tim dengan satu kontrak.',
-                'features' => ['Desain arsitektur', 'Pengurusan PBG', 'Pengawasan harian'],
-                'price_from' => 4800000, 'price_unit' => '/m²', 'price_note' => 'termasuk material standar',
-                'image' => $this->image('images/layanan-bangun.jpg', 'layanan'),
+                'title' => 'Tipe Mahoni 70/105',
+                'icon' => 'house-plus',
+                'summary' => 'Dua lantai dengan kamar utama di atas dan balkon menghadap taman cluster.',
+                'features' => ['LT 105 m²', 'LB 70 m²', '3 KT · 2 KM', 'Balkon'],
+                'price_from' => 925000000, 'price_unit' => null, 'price_note' => 'harga cash keras',
+                'image' => $this->image('images/unit-mahoni.jpg', 'unit'),
             ],
             [
-                'title' => 'Renovasi Rumah',
-                'icon' => 'hammer',
-                'summary' => 'Dapur sempit, kamar lembap, atau fasad yang lelah: kami perbaiki tanpa membuat Anda pusing.',
-                'features' => ['Survei & cek struktur', 'Jadwal kerja jelas', 'Garansi 12 bulan'],
-                'price_from' => 2900000, 'price_unit' => '/m²',
-                'image' => $this->image('images/layanan-renovasi.jpg', 'layanan'),
-            ],
-            [
-                'title' => 'Interior Kafe & Ritel',
-                'icon' => 'store',
-                'summary' => 'Ruang usaha yang fotogenik, efisien untuk operasional, dan membuat pelanggan betah kembali.',
-                'features' => ['Alur layanan efisien', 'Signage & identitas ruang', 'Eksekusi cepat'],
-                'price_from' => 450000, 'price_unit' => '/m²', 'price_note' => 'jasa desain',
-                'image' => $this->image('images/layanan-komersial.jpg', 'layanan'),
-            ],
-            [
-                'title' => 'Furnitur Custom',
-                'icon' => 'armchair',
-                'summary' => 'Kitchen set, lemari, dan meja kerja yang pas ukuran ruang, dibuat di workshop kami sendiri.',
-                'features' => ['Multipleks & HPL premium', 'Engsel soft-close', 'Pasang rapi'],
-                'price_from' => 2400000, 'price_unit' => '/m lari',
-                'image' => $this->image('images/layanan-furnitur.jpg', 'layanan'),
-            ],
-            [
-                'title' => 'Gambar Kerja & PBG',
-                'icon' => 'ruler',
-                'summary' => 'Sudah punya tukang langganan? Kami siapkan gambar kerja lengkap dan dokumen perizinan.',
-                'features' => ['Gambar arsitektur & struktur', 'Dokumen PBG/SLF'],
-                'price_from' => 7500000, 'price_unit' => '/paket',
+                'title' => 'Tipe Rasamala 110/144',
+                'icon' => 'trees',
+                'summary' => 'Hunian terluas di posisi hook, dengan carport dua mobil dan ruang kerja di lantai atas.',
+                'features' => ['LT 144 m²', 'LB 110 m²', '4 KT · 3 KM', 'Carport 2 mobil'],
+                'price_from' => 1390000000, 'price_unit' => null, 'price_note' => 'unit terbatas, posisi hook',
+                'image' => $this->image('images/unit-rasamala.jpg', 'unit'),
             ],
         ];
 
@@ -238,11 +224,11 @@ class SiteContentSeeder extends Seeder
         }
 
         $steps = [
-            ['title' => 'Konsultasi gratis', 'duration' => '1 hari', 'description' => 'Ceritakan kebutuhan, gaya hidup, dan anggaran Anda. Kami bantu memetakan apa yang mungkin, tanpa biaya.'],
-            ['title' => 'Survei & konsep', 'duration' => '1–2 minggu', 'description' => 'Tim kami mengukur lokasi, mengecek kondisi bangunan, lalu menyusun konsep dan moodboard untuk Anda setujui.'],
-            ['title' => 'Desain 3D & RAB', 'duration' => '2–3 minggu', 'description' => 'Visual 3D yang realistis dan RAB rinci per item. Revisi sampai Anda yakin sebelum satu bata pun dipasang.'],
-            ['title' => 'Produksi & pembangunan', 'duration' => 'Sesuai skala proyek', 'description' => 'Pengerjaan oleh tukang in-house dengan pengawasan harian dan laporan progres setiap minggu.'],
-            ['title' => 'Serah terima & garansi', 'duration' => 'Garansi 12 bulan', 'description' => 'Pemeriksaan akhir bersama, lalu kunci diserahkan. Kami tetap mendampingi selama masa garansi.'],
+            ['title' => 'Survei & lihat rumah contoh', 'duration' => 'Setiap hari', 'description' => 'Datang ke kantor pemasaran, lihat rumah contoh, lalu keliling kawasan dengan mobil kami. Gratis antar-jemput dari Stasiun Bogor.'],
+            ['title' => 'Pilih unit & booking fee', 'duration' => 'Rp5 juta', 'description' => 'Kunci unit pilihan Anda. Booking fee dikembalikan penuh bila pengajuan KPR tidak disetujui bank.'],
+            ['title' => 'Pengajuan KPR', 'duration' => '1–3 minggu', 'description' => 'Kami bantu siapkan berkas dan ajukan ke beberapa bank rekanan sekaligus, supaya Anda dapat bunga dan tenor terbaik.'],
+            ['title' => 'Akad kredit & PPJB', 'duration' => '1 hari', 'description' => 'Tanda tangan di hadapan notaris dan pihak bank. Semua biaya sudah tertulis di rincian sejak awal.'],
+            ['title' => 'Pembangunan & serah terima kunci', 'duration' => 'Garansi 100 hari', 'description' => 'Unit ready stock bisa langsung dihuni; unit indent selesai 8–10 bulan dengan laporan progres tiap bulan.'],
         ];
 
         foreach ($steps as $i => $step) {
@@ -257,26 +243,26 @@ class SiteContentSeeder extends Seeder
         }
 
         $categoryLabels = [
-            'rumah-tinggal' => 'Rumah Tinggal',
-            'komersial' => 'Komersial',
-            'renovasi' => 'Renovasi',
-            'furnitur' => 'Furnitur',
+            'rumah-contoh' => 'Rumah Contoh',
+            'kawasan' => 'Kawasan',
+            'fasilitas' => 'Fasilitas',
+            'progres' => 'Progres Pembangunan',
         ];
 
-        // GANTI: judul, lokasi, dan tahun proyek asli
+        // GANTI: judul, lokasi, dan tahun foto asli
         $meta = [
-            'rumah-dago-ruang-keluarga' => ['Ruang Keluarga Rumah Dago', 'Dago, Bandung', '2025'],
-            'rumah-ciumbuleuit-fasad' => ['Fasad Rumah Ciumbuleuit', 'Ciumbuleuit, Bandung', '2024'],
-            'kamar-utama-setiabudi' => ['Kamar Utama Setiabudi', 'Setiabudi, Bandung', '2025'],
-            'tangga-cahaya-lembang' => ['Tangga Cahaya Lembang', 'Lembang, Bandung Barat', '2023'],
-            'kafe-braga' => ['Kafe Senja Braga', 'Braga, Bandung', '2024'],
-            'studio-kerja-riau' => ['Studio Kerja Jl. Riau', 'Citarum, Bandung', '2025'],
-            'butik-cihapit' => ['Butik Cihapit', 'Cihapit, Bandung', '2023'],
-            'dapur-antapani' => ['Dapur Terbuka Antapani', 'Antapani, Bandung', '2025'],
-            'kamar-mandi-buahbatu' => ['Kamar Mandi Terrazzo', 'Buahbatu, Bandung', '2024'],
-            'teras-arcamanik' => ['Teras Belakang Arcamanik', 'Arcamanik, Bandung', '2024'],
-            'meja-kerja-jati' => ['Meja Kerja Jati Solid', 'Workshop Lawang', '2025'],
-            'kitchen-set-sage' => ['Kitchen Set Hijau Sage', 'Sukajadi, Bandung', '2025'],
+            'ruang-keluarga-tipe-jati' => ['Ruang Keluarga Tipe Jati', 'Rumah contoh, Cluster Jati', '2025'],
+            'dapur-tipe-mahoni' => ['Dapur Tipe Mahoni', 'Rumah contoh, Cluster Mahoni', '2025'],
+            'kamar-utama-tipe-rasamala' => ['Kamar Utama Tipe Rasamala', 'Rumah contoh, Cluster Rasamala', '2026'],
+            'gerbang-utama' => ['Gerbang Utama', 'One gate system 24 jam', '2024'],
+            'boulevard-utama' => ['Boulevard Utama', 'Jalan utama 12 meter', '2024'],
+            'cluster-kenari-senja' => ['Cluster Kenari Saat Senja', 'Cluster Kenari', '2025'],
+            'clubhouse-kolam-renang' => ['Clubhouse & Kolam Renang', 'Area fasilitas', '2025'],
+            'taman-bermain' => ['Taman Bermain Anak', 'Taman tengah', '2024'],
+            'jogging-track-danau' => ['Jogging Track & Danau', 'Danau resapan 1,2 ha', '2024'],
+            'pembangunan-cluster-mahoni' => ['Pembangunan Cluster Mahoni', 'Cluster Mahoni', '2026'],
+            'pemasangan-rangka-atap' => ['Pemasangan Rangka Atap', 'Cluster Rasamala', '2026'],
+            'serah-terima-kunci' => ['Serah Terima Kunci', 'Cluster Kenari', '2026'],
         ];
 
         $folders = collect(File::directories(base_path('assets/gallery')))
@@ -341,13 +327,13 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // GANTI: testimoni asli dari klien (dengan izin mereka)
+        // GANTI: testimoni asli dari penghuni (dengan izin mereka)
         $items = [
-            ['name' => 'Rina Maharani', 'role' => 'Pemilik rumah, Dago', 'project' => 'Interior rumah 2 lantai', 'quote' => 'Yang paling saya hargai: RAB-nya jujur. Sampai serah terima, tagihannya sama persis dengan yang disepakati di awal. Rumahnya sekarang terasa jauh lebih lapang dan terang.'],
-            ['name' => 'Dimas Prasetyo', 'role' => 'Pemilik Kafe Senja, Braga', 'project' => 'Interior kafe 120 m²', 'quote' => 'Kafe kami selesai 5 hari lebih cepat dari jadwal, jadi bisa buka sebelum libur panjang. Banyak tamu datang karena foto interiornya ramai di Instagram.'],
-            ['name' => 'Sari & Bayu', 'role' => 'Pasangan muda, Antapani', 'project' => 'Renovasi dapur & ruang makan', 'quote' => 'Kami kerja di Jakarta, jadi hampir tidak pernah ke lokasi. Laporan foto tiap minggu bikin tenang. Dapurnya sekarang jadi tempat favorit di rumah.'],
-            ['name' => 'Hendra Wijaya', 'role' => 'Direktur, studio arsitek rekanan', 'project' => 'Furnitur custom kantor', 'quote' => 'Detail sambungan kayunya rapi sekali, setara workshop furnitur premium. Tim Lawang juga sangat komunikatif saat ada perubahan ukuran.'],
-            ['name' => 'Laras Putri', 'role' => 'Pemilik butik, Cihapit', 'project' => 'Desain & bangun butik', 'quote' => 'Mereka mendengarkan dulu sebelum menggambar. Hasilnya butik yang benar-benar terasa "saya", bukan template yang sering saya lihat di tempat lain.', 'rating' => 5],
+            ['name' => 'Rizky & Anisa', 'role' => 'Penghuni Cluster Kenari sejak 2024', 'project' => 'Tipe Kenari 36/72', 'quote' => 'Rumah pertama kami. Yang paling membantu: marketing-nya mendampingi pengajuan KPR sampai akad, jadi kami yang awam tidak bingung soal berkas.'],
+            ['name' => 'Bambang Sutrisno', 'role' => 'Penghuni Cluster Jati', 'project' => 'Tipe Jati 45/90', 'quote' => 'Pagi masih bisa lihat Gunung Salak dari teras. Jalan ke tol cepat, jadi saya tetap bisa kerja di Jakarta tanpa harus kos.'],
+            ['name' => 'Dewi Lestari', 'role' => 'Ibu dua anak, Cluster Mahoni', 'project' => 'Tipe Mahoni 70/105', 'quote' => 'Anak-anak main sepeda di dalam cluster dengan tenang karena satu pintu masuk. Sore hari kami jalan-jalan ke danau.'],
+            ['name' => 'Hendra Gunawan', 'role' => 'Pembeli untuk orang tua', 'project' => 'Tipe Kenari 36/72', 'quote' => 'Saya beli dari Surabaya tanpa sempat datang berkali-kali. Laporan progres pembangunan dikirim tiap bulan lengkap dengan foto.'],
+            ['name' => 'Yuni & Arif', 'role' => 'Penghuni Cluster Rasamala', 'project' => 'Tipe Rasamala 110/144', 'quote' => 'Serah terima tepat jadwal dan ada dua catatan kecil yang langsung diperbaiki di masa garansi. Lingkungannya hijau sekali.'],
         ];
 
         foreach ($items as $i => $item) {
@@ -361,14 +347,14 @@ class SiteContentSeeder extends Seeder
             return;
         }
 
-        // GANTI: sesuaikan dengan kebijakan usaha
+        // GANTI: sesuaikan dengan kebijakan pemasaran
         $faqs = [
-            ['Apakah konsultasi pertama benar-benar gratis?', 'Ya. Konsultasi awal (online atau di studio kami di Dago) gratis dan tanpa kewajiban. Biaya baru berlaku setelah Anda menyetujui penawaran desain.'],
-            ['Berapa lama proses desain sampai pembangunan dimulai?', 'Umumnya 3–5 minggu: survei dan konsep 1–2 minggu, lalu desain 3D dan RAB 2–3 minggu. Untuk proyek kecil seperti kitchen set bisa lebih cepat.'],
-            ['Apakah harga di situs sudah termasuk material?', 'Harga "mulai dari" untuk jasa desain belum termasuk material dan pembangunan. Untuk desain & bangun dan renovasi, harga per m² sudah termasuk material standar. Rincian pastinya tertulis di RAB.'],
-            ['Apakah melayani proyek di luar Bandung?', 'Ya. Kami rutin menangani proyek di Bandung Raya dan Jabodetabek. Untuk kota lain, desain bisa dikerjakan jarak jauh dan pembangunan kami diskusikan per proyek.'],
-            ['Bagaimana sistem pembayarannya?', 'Pembayaran bertahap sesuai progres pekerjaan yang tertulis di kontrak, sehingga Anda hanya membayar untuk pekerjaan yang sudah terlihat.'],
-            ['Apa saja yang dicakup garansi 12 bulan?', 'Garansi mencakup pekerjaan struktur, kebocoran, dan finishing akibat pengerjaan. Kerusakan karena pemakaian tidak wajar atau bencana alam tidak termasuk.'],
+            ['Berapa uang muka (DP) minimal untuk KPR?', 'DP mulai 10% dari harga unit, tergantung bank dan profil penghasilan. Untuk promo tertentu kami bisa bantu cicil DP hingga 12 kali tanpa bunga.'],
+            ['Apa saja biaya selain harga rumah?', 'Biaya KPR (provisi, appraisal, asuransi), notaris/akta, dan BPHTB. Kami berikan rincian tertulis sebelum booking, sehingga tidak ada biaya mendadak saat akad.'],
+            ['Sertifikatnya apa? Bisa dicek dulu?', 'Semua unit bersertifikat SHM yang sudah dipecah per kavling. Salinan sertifikat dan PBG bisa Anda lihat di kantor pemasaran dan dicek ke BPN.'],
+            ['Apakah bisa beli secara tunai bertahap?', 'Bisa. Tersedia skema tunai keras dan tunai bertahap 12–24 kali. Detail dan potongan harga untuk masing-masing skema kami jelaskan saat survei.'],
+            ['Berapa lama sampai rumah bisa dihuni?', 'Unit ready stock bisa langsung dihuni setelah akad. Unit indent selesai dibangun 8–10 bulan setelah akad, dengan laporan progres tiap bulan.'],
+            ['Bagaimana kalau KPR saya tidak disetujui?', 'Kami ajukan ke beberapa bank sekaligus untuk memperbesar peluang. Jika semuanya menolak, booking fee dikembalikan penuh sesuai ketentuan di formulir pemesanan.'],
         ];
 
         foreach ($faqs as $i => [$question, $answer]) {

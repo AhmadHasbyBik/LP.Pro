@@ -37,7 +37,7 @@ class TestimonialResource extends Resource
 
     protected static ?string $modelLabel = 'testimoni';
 
-    protected static ?string $pluralModelLabel = 'Testimoni';
+    protected static ?string $pluralModelLabel = 'Testimoni Penghuni';
 
     protected static ?string $navigationLabel = 'Testimoni';
 
@@ -49,9 +49,9 @@ class TestimonialResource extends Resource
             Section::make('Ulasan')->columnSpan(2)->schema([
                 Textarea::make('quote')->label('Isi testimoni')->required()->rows(5)->maxLength(600),
                 Grid::make(2)->schema([
-                    TextInput::make('name')->label('Nama klien')->required()->maxLength(80),
-                    TextInput::make('role')->label('Keterangan')->placeholder('Pemilik rumah, Dago')->maxLength(100),
-                    TextInput::make('project')->label('Proyek')->placeholder('Renovasi dapur')->maxLength(100),
+                    TextInput::make('name')->label('Nama penghuni')->required()->maxLength(80),
+                    TextInput::make('role')->label('Keterangan')->placeholder('Penghuni Cluster Kenari')->maxLength(100),
+                    TextInput::make('project')->label('Unit')->placeholder('Tipe Kenari 36/72')->maxLength(100),
                     Select::make('rating')->label('Rating')->options([5 => '★★★★★ (5)', 4 => '★★★★ (4)', 3 => '★★★ (3)'])->default(5)->required()->native(false),
                 ]),
             ]),

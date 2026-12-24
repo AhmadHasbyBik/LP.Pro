@@ -62,8 +62,8 @@ class SiteSettings extends Page
                             Grid::make(2)->schema([
                                 TextInput::make('site_name')->label('Nama usaha')->required()->maxLength(80),
                                 TextInput::make('tagline')->label('Tagline')->maxLength(140),
-                                TextInput::make('business_type')->label('Bidang usaha')->placeholder('Studio arsitektur & interior'),
-                                TextInput::make('service_area')->label('Area layanan')->placeholder('Bandung Raya & Jabodetabek'),
+                                TextInput::make('business_type')->label('Bidang usaha')->placeholder('Pengembang perumahan'),
+                                TextInput::make('service_area')->label('Lokasi / area')->placeholder('Ciomas, Kabupaten Bogor'),
                                 TextInput::make('founded_year')->label('Tahun berdiri')->numeric()->minValue(1900)->maxValue(2100),
                             ]),
                             Grid::make(2)->schema([
@@ -112,14 +112,14 @@ class SiteSettings extends Page
                                 TextInput::make('pinterest')->label('Pinterest')->url(),
                             ]),
                         ]),
-                        Tab::make('Tentang Kami')->icon(Heroicon::OutlinedBookOpen)->schema([
-                            TextInput::make('about_eyebrow')->label('Label kecil')->placeholder('Tentang kami'),
+                        Tab::make('Tentang Kawasan')->icon(Heroicon::OutlinedBookOpen)->schema([
+                            TextInput::make('about_eyebrow')->label('Label kecil')->placeholder('Tentang kawasan'),
                             TextInput::make('about_title')->label('Judul')->maxLength(160),
                             Textarea::make('about_body')->label('Cerita singkat')->rows(6)
                                 ->helperText('2–3 paragraf pendek. Pisahkan paragraf dengan baris kosong.'),
                             Grid::make(2)->schema([
-                                Fields::image('about_image', 'tentang', ['3:4' => '3:4', '4:5' => '4:5', 'Bebas' => null])->label('Foto utama'),
-                                Fields::image('about_image_secondary', 'tentang', ['1:1' => '1:1', '4:5' => '4:5', 'Bebas' => null])->label('Foto kecil'),
+                                Fields::image('about_image', 'tentang', ['4:5' => '4:5', '3:4' => '3:4', 'Bebas' => null])->label('Foto utama'),
+                                Fields::image('about_image_secondary', 'tentang', ['4:3' => '4:3', '1:1' => '1:1', 'Bebas' => null])->label('Foto kecil'),
                             ]),
                             Repeater::make('about_values')->label('Nilai / keunggulan')
                                 ->schema([
@@ -137,7 +137,7 @@ class SiteSettings extends Page
                         Tab::make('Ajakan & Footer')->icon(Heroicon::OutlinedMegaphone)->schema([
                             TextInput::make('cta_title')->label('Judul ajakan besar')->maxLength(140),
                             Textarea::make('cta_body')->label('Teks ajakan')->rows(3),
-                            TextInput::make('cta_button_label')->label('Teks tombol')->placeholder('Konsultasi Gratis'),
+                            TextInput::make('cta_button_label')->label('Teks tombol')->placeholder('Jadwalkan Survei via WhatsApp'),
                             Textarea::make('footer_note')->label('Teks singkat di footer')->rows(2),
                         ]),
                         Tab::make('SEO & Analitik')->icon(Heroicon::OutlinedMagnifyingGlass)->schema([

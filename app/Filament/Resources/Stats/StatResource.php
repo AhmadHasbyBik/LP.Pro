@@ -51,7 +51,7 @@ class StatResource extends Resource
                 TextInput::make('value')->label('Angka')->numeric()->required()->step(0.1)
                     ->helperText('Hanya angka. Contoh: 240 atau 4.9'),
                 TextInput::make('suffix')->label('Akhiran')->placeholder('+ / % / th')->maxLength(20),
-                TextInput::make('label')->label('Keterangan')->required()->maxLength(80)->columnSpan(2)->placeholder('Proyek selesai'),
+                TextInput::make('label')->label('Keterangan')->required()->maxLength(80)->columnSpan(2)->placeholder('Unit terjual'),
                 Fields::visible(),
                 TextInput::make('description')->label('Penjelasan singkat (opsional)')->maxLength(160)->columnSpanFull(),
             ]),

@@ -37,9 +37,9 @@ class ProcessStepResource extends Resource
 
     protected static ?string $modelLabel = 'langkah';
 
-    protected static ?string $pluralModelLabel = 'Proses Kerja';
+    protected static ?string $pluralModelLabel = 'Cara Membeli';
 
-    protected static ?string $navigationLabel = 'Proses Kerja';
+    protected static ?string $navigationLabel = 'Cara Membeli';
 
     protected static ?string $recordTitleAttribute = 'title';
 

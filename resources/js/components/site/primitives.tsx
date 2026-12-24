@@ -8,18 +8,16 @@ import {
 } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
 import {
-    Armchair,
     Building2,
-    DraftingCompass,
-    Hammer,
     House,
-    Lamp,
+    HousePlus,
+    KeyRound,
+    LandPlot,
     LayoutGrid,
-    PaintRoller,
-    Ruler,
-    Sofa,
     Store,
+    TreePine,
     Trees,
+    Warehouse,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -58,7 +56,7 @@ export function Img({ image, sizes, priority = false, className, alt, ...rest }:
 }
 
 /* ------------------------------------------------------------------ */
-/* Label section bernomor: "02 — Layanan"                              */
+/* Label section bernomor: "02 · Tipe Unit"                            */
 /* ------------------------------------------------------------------ */
 export function SectionLabel({
     index,
@@ -74,15 +72,19 @@ export function SectionLabel({
     return (
         <p
             className={cn(
-                'flex items-center gap-3 text-[0.8rem] font-medium tracking-[0.18em] uppercase',
+                'flex items-center gap-3 text-[0.78rem] font-semibold tracking-[0.16em] uppercase',
                 tone === 'dark' ? 'text-stone-600' : 'text-stone-300',
                 className,
             )}
         >
-            <span className={cn('font-display text-base tracking-normal normal-case italic', tone === 'dark' ? 'text-clay-500' : 'text-brass-300')}>
+            <span
+                className={cn(
+                    'grid h-6 min-w-9 place-items-center rounded-full px-2 text-[0.72rem] tracking-normal tabular-nums',
+                    tone === 'dark' ? 'bg-pine-600 text-stone-50' : 'bg-sun-400 text-night-950',
+                )}
+            >
                 {index}
             </span>
-            <span aria-hidden className={cn('h-px w-10', tone === 'dark' ? 'bg-brass-400' : 'bg-brass-400/70')} />
             {children}
         </p>
     );
@@ -121,7 +123,7 @@ export function Reveal({
 }
 
 /* ------------------------------------------------------------------ */
-/* Judul dengan reveal per kata + kata penekanan miring                */
+/* Judul dengan reveal per kata + kata penekanan berwarna             */
 /* ------------------------------------------------------------------ */
 export function WordReveal({
     text,
@@ -130,7 +132,7 @@ export function WordReveal({
     as = 'h2',
     delay = 0,
     immediate = false,
-    highlightClassName = 'text-clay-500',
+    highlightClassName = 'text-pine-600',
     id,
 }: {
     id?: string;
@@ -158,12 +160,12 @@ export function WordReveal({
                     <span key={i} aria-hidden className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                         {immediate ? (
                             // Di atas lipatan (hero): animasi CSS, langsung jalan saat tergambar.
-                            <span className={cn('intro-rise inline-block', isHl && cn('italic', highlightClassName))} style={{ animationDelay: `${delay + i * 0.06}s` }}>
+                            <span className={cn('intro-rise inline-block', isHl && highlightClassName)} style={{ animationDelay: `${delay + i * 0.06}s` }}>
                                 {word}
                             </span>
                         ) : (
                             <m.span
-                                className={cn('inline-block will-change-transform', isHl && cn('italic', highlightClassName))}
+                                className={cn('inline-block will-change-transform', isHl && highlightClassName)}
                                 initial={{ y: '110%' }}
                                 animate={show ? { y: '0%' } : undefined}
                                 transition={{ duration: 0.75, ease: EASE, delay: delay + i * 0.06 }}
@@ -180,31 +182,36 @@ export function WordReveal({
 }
 
 /* ------------------------------------------------------------------ */
-/* Mask reveal berbentuk lengkung (signature)                          */
+/* Mask reveal berbentuk atap pelana (signature)                      */
 /* ------------------------------------------------------------------ */
-export function ArchReveal({
+const GABLE_FROM = 'polygon(0% 100%, 50% 100%, 100% 100%, 100% 100%, 0% 100%)';
+const GABLE_TO = 'polygon(0% 16%, 50% 0%, 100% 16%, 100% 100%, 0% 100%)';
+const RECT_FROM = 'polygon(0% 100%, 50% 100%, 100% 100%, 100% 100%, 0% 100%)';
+const RECT_TO = 'polygon(0% 0%, 50% 0%, 100% 0%, 100% 100%, 0% 100%)';
+
+export function GableReveal({
     children,
     className,
     delay = 0,
-    shape = 'arch',
+    shape = 'gable',
 }: {
     children: ReactNode;
     className?: string;
     delay?: number;
-    shape?: 'arch' | 'rect';
+    shape?: 'gable' | 'rect';
 }) {
-    const radius = shape === 'arch' ? 'round 999px 999px 0 0' : 'round 0';
+    const [from, to] = shape === 'gable' ? [GABLE_FROM, GABLE_TO] : [RECT_FROM, RECT_TO];
     return (
         <m.div
-            className={cn('overflow-hidden', shape === 'arch' && 'arch', className)}
-            initial={{ clipPath: `inset(100% 0% 0% 0% ${radius})` }}
-            whileInView={{ clipPath: `inset(0% 0% 0% 0% ${radius})` }}
+            className={cn('overflow-hidden', className)}
+            initial={{ clipPath: from }}
+            whileInView={{ clipPath: to }}
             viewport={{ once: true, margin: '0px 0px -15% 0px' }}
             transition={{ duration: 1.1, ease: EASE, delay }}
         >
             <m.div
                 className="h-full w-full"
-                initial={{ scale: 1.15 }}
+                initial={{ scale: 1.12 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true, margin: '0px 0px -15% 0px' }}
                 transition={{ duration: 1.4, ease: EASE, delay }}
@@ -283,23 +290,21 @@ export function Counter({ value, decimals = 0, className }: { value: number; dec
 /* Ikon layanan (subset lucide agar bundel kecil)                      */
 /* ------------------------------------------------------------------ */
 const SERVICE_ICONS: Record<string, LucideIcon> = {
-    sofa: Sofa,
     house: House,
-    hammer: Hammer,
-    store: Store,
-    armchair: Armchair,
-    ruler: Ruler,
-    'drafting-compass': DraftingCompass,
-    'paint-roller': PaintRoller,
-    lamp: Lamp,
+    'house-plus': HousePlus,
     'building-2': Building2,
+    store: Store,
+    warehouse: Warehouse,
+    'land-plot': LandPlot,
+    'key-round': KeyRound,
     trees: Trees,
+    'tree-pine': TreePine,
     'layout-grid': LayoutGrid,
 };
 
 export function ServiceIcon({ name, className }: { name: string | null; className?: string }) {
-    const Icon = (name && SERVICE_ICONS[name]) || LayoutGrid;
-    return <Icon className={className} strokeWidth={1.4} aria-hidden />;
+    const Icon = (name && SERVICE_ICONS[name]) || House;
+    return <Icon className={className} strokeWidth={1.6} aria-hidden />;
 }
 
 /* ------------------------------------------------------------------ */
@@ -345,11 +350,13 @@ export function SocialIcon({ name, className }: { name: string; className?: stri
 /* ------------------------------------------------------------------ */
 /* Logo                                                                */
 /* ------------------------------------------------------------------ */
-export function ArchMark({ className }: { className?: string }) {
+/** Tanda merek: atap pelana di atas tiga pohon/kavling (rumah di tengah hijau). */
+export function RoofMark({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 32 40" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth="2.4">
-            <path d="M3 39V16C3 8.8 8.8 3 16 3s13 5.8 13 13v23" />
-            <path d="M10 39V19a6 6 0 0 1 12 0v20" opacity=".55" />
+        <svg viewBox="0 0 40 36" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M3 17 20 3l17 14" />
+            <path d="M9 13v20h22V13" />
+            <path d="M16.5 33v-8.5h7V33" opacity=".6" />
         </svg>
     );
 }
@@ -370,8 +377,10 @@ export function Logo({
     }
     return (
         <span className={cn('inline-flex items-center gap-2.5', tone === 'dark' ? 'text-stone-900' : 'text-stone-50', className)}>
-            <ArchMark className={cn('h-7 w-[1.4rem]', tone === 'dark' ? 'text-clay-500' : 'text-brass-300')} />
-            <span className="font-display text-[1.35rem] leading-none font-[450] tracking-[-0.01em]">{name}</span>
+            <span className={cn('grid size-9 place-items-center rounded-[0.7rem]', tone === 'dark' ? 'bg-pine-600 text-stone-50' : 'bg-sun-400 text-night-950')}>
+                <RoofMark className="h-[1.15rem] w-[1.3rem]" />
+            </span>
+            <span className="text-[1.2rem] leading-none font-bold tracking-[-0.03em]">{name}</span>
         </span>
     );
 }
@@ -383,7 +392,7 @@ export function Stars({ value, className }: { value: number; className?: string 
     return (
         <span className={cn('inline-flex gap-0.5', className)} role="img" aria-label={`Rating ${value} dari 5`}>
             {Array.from({ length: 5 }, (_, i) => (
-                <svg key={i} viewBox="0 0 20 20" className={cn('size-4', i < Math.round(value) ? 'text-brass-400' : 'text-stone-300')} fill="currentColor" aria-hidden>
+                <svg key={i} viewBox="0 0 20 20" className={cn('size-4', i < Math.round(value) ? 'text-sun-400' : 'text-stone-300')} fill="currentColor" aria-hidden>
                     <path d="m10 1.6 2.6 5.3 5.8.85-4.2 4.1 1 5.8L10 14.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85L10 1.6Z" />
                 </svg>
             ))}

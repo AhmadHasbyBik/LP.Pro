@@ -19,12 +19,12 @@ function Item({ faq, open, onToggle, index }: { faq: FaqItem; open: boolean; onT
                     onClick={onToggle}
                     className="group flex w-full items-start gap-5 py-6 text-left"
                 >
-                    <span className="mt-1 font-display text-sm text-clay-500 italic">{String(index + 1).padStart(2, '0')}</span>
-                    <span className={cn('flex-1 text-lg font-medium tracking-tight transition-colors sm:text-xl', open ? 'text-stone-900' : 'text-stone-800 group-hover:text-clay-600')}>
+                    <span className="mt-1 text-sm font-bold text-pine-600 tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+                    <span className={cn('flex-1 text-lg font-semibold tracking-[-0.02em] transition-colors sm:text-xl', open ? 'text-stone-900' : 'text-stone-800 group-hover:text-pine-700')}>
                         {faq.question}
                     </span>
-                    <span className={cn('mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border transition-all duration-500 ease-soft', open ? 'rotate-45 border-clay-500 bg-clay-500 text-stone-50' : 'border-stone-300 text-stone-700')}>
-                        <Plus className="size-4" aria-hidden />
+                    <span className={cn('mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border transition-colors duration-500 ease-soft', open ? 'border-pine-600 bg-pine-600 text-stone-50' : 'border-stone-300 text-stone-700')}>
+                        <Plus className={cn('size-4 transition-transform duration-500 ease-soft', open && 'rotate-45')} aria-hidden />
                     </span>
                 </button>
             </h3>
@@ -58,13 +58,13 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
             <div className="container-x grid gap-14 lg:grid-cols-12">
                 <div className="lg:col-span-4">
                     <div className="lg:sticky lg:top-32">
-                        <SectionLabel index="06">FAQ</SectionLabel>
-                        <WordReveal id="faq-title" text="Yang sering ditanyakan sebelum mulai." highlight="sebelum" className="mt-6 font-display text-display-md text-stone-900" />
-                        <Reveal delay={0.1} className="mt-8 rounded-[1.25rem] bg-stone-100 p-6 ring-1 ring-stone-200">
+                        <SectionLabel index="07">FAQ</SectionLabel>
+                        <WordReveal id="faq-title" text="Yang sering ditanyakan sebelum booking." highlight="booking." className="mt-6 font-display text-display-md text-stone-900" />
+                        <Reveal delay={0.1} className="mt-8 rounded-2xl bg-pine-50 p-6 ring-1 ring-pine-100">
                             <p className="font-medium text-stone-900">Pertanyaan Anda tidak ada di sini?</p>
-                            <p className="mt-1 text-sm text-stone-600">Tim kami membalas di jam kerja, biasanya kurang dari 1 jam.</p>
+                            <p className="mt-1 text-sm text-stone-600">Marketing kami membalas setiap hari, termasuk akhir pekan, biasanya kurang dari 1 jam.</p>
                             {wa && (
-                                <a href={wa} target="_blank" rel="noopener" onClick={() => trackWhatsapp('faq')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-clay-600 hover:text-clay-700">
+                                <a href={wa} target="_blank" rel="noopener" onClick={() => trackWhatsapp('faq')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-pine-700 hover:text-pine-600">
                                     <WhatsappIcon className="size-4" /> Tanya langsung via WhatsApp
                                 </a>
                             )}

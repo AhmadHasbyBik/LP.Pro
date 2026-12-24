@@ -28,7 +28,7 @@ class LatestMessages extends TableWidget
                     ->trueIcon('heroicon-o-envelope-open')->falseIcon('heroicon-s-envelope')
                     ->trueColor('gray')->falseColor('primary'),
                 TextColumn::make('name')->label('Nama')->weight('medium')->description(fn (ContactMessage $r) => $r->whatsapp),
-                TextColumn::make('service')->label('Layanan')->badge()->placeholder('—'),
+                TextColumn::make('service')->label('Tipe unit')->badge()->placeholder('—'),
                 TextColumn::make('message')->label('Pesan')->limit(70),
                 TextColumn::make('created_at')->label('Masuk')->since(),
             ])

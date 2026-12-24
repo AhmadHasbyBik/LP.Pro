@@ -26,7 +26,7 @@ export default function Home({ site, hero, ...content }: HomeProps) {
         <>
             <Navbar site={site} sectionsReady={sectionsReady} />
             <main id="konten">
-                {hero && <Hero hero={hero} site={site} />}
+                {hero && <Hero hero={hero} site={site} services={content.services} />}
                 {/* Placeholder setinggi layar selama chunk dimuat */}
                 <Suspense fallback={placeholder}>
                     {showRest ? <BelowFold site={site} {...content} onReady={() => setSectionsReady(true)} /> : placeholder}

@@ -50,17 +50,17 @@ class HeroResource extends Resource
                 ->description('Bagian pertama yang dilihat pengunjung. Hanya hero teratas yang tampil yang dipakai.')
                 ->columnSpan(2)
                 ->schema([
-                    TextInput::make('eyebrow')->label('Label kecil di atas judul')->placeholder('Studio Arsitektur & Interior — Bandung')->maxLength(120),
+                    TextInput::make('eyebrow')->label('Label kecil di atas judul')->placeholder('Perumahan asri · Bogor')->maxLength(120),
                     TextInput::make('title')->label('Judul besar')->required()->maxLength(160)
-                        ->helperText('Tulis singkat, 4–9 kata. Kata yang sama dengan "Kata penekanan" akan dicetak miring berwarna.'),
-                    TextInput::make('highlight')->label('Kata penekanan')->maxLength(60)->placeholder('tenang'),
+                        ->helperText('Tulis singkat, 4–9 kata. Kata yang sama dengan "Kata penekanan" akan dicetak berwarna hijau.'),
+                    TextInput::make('highlight')->label('Kata penekanan')->maxLength(60)->placeholder('pulang'),
                     Textarea::make('subtitle')->label('Kalimat pendukung')->rows(3)->maxLength(320),
                     Grid::make(2)->schema([
-                        TextInput::make('primary_cta_label')->label('Tombol utama: teks')->placeholder('Konsultasi Gratis'),
+                        TextInput::make('primary_cta_label')->label('Tombol utama: teks')->placeholder('Jadwalkan Survei'),
                         TextInput::make('primary_cta_url')->label('Tombol utama: tautan')->placeholder('#kontak')
                             ->helperText('Kosongkan untuk membuka WhatsApp.'),
-                        TextInput::make('secondary_cta_label')->label('Tombol kedua: teks')->placeholder('Lihat Portofolio'),
-                        TextInput::make('secondary_cta_url')->label('Tombol kedua: tautan')->placeholder('#portofolio'),
+                        TextInput::make('secondary_cta_label')->label('Tombol kedua: teks')->placeholder('Lihat Tipe Unit'),
+                        TextInput::make('secondary_cta_url')->label('Tombol kedua: tautan')->placeholder('#tipe-unit'),
                     ]),
                     Grid::make(2)->schema([
                         TextInput::make('trust_value')->label('Badge kepercayaan: angka')->placeholder('4,9/5'),

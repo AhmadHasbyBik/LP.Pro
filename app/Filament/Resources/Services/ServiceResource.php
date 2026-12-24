@@ -35,50 +35,49 @@ class ServiceResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
-    protected static ?string $modelLabel = 'layanan';
+    protected static ?string $modelLabel = 'tipe unit';
 
-    protected static ?string $pluralModelLabel = 'Layanan';
+    protected static ?string $pluralModelLabel = 'Tipe Unit';
 
-    protected static ?string $navigationLabel = 'Layanan';
+    protected static ?string $navigationLabel = 'Tipe Unit';
 
     protected static ?string $recordTitleAttribute = 'title';
 
     /** Ikon yang tersedia di halaman publik (lucide). */
     public const ICONS = [
-        'sofa' => 'Sofa (interior)',
-        'house' => 'Rumah',
-        'hammer' => 'Palu (renovasi)',
-        'store' => 'Toko / kafe',
-        'armchair' => 'Kursi (furnitur)',
-        'ruler' => 'Penggaris (gambar kerja)',
-        'drafting-compass' => 'Jangka (desain)',
-        'paint-roller' => 'Roll cat',
-        'lamp' => 'Lampu',
-        'building-2' => 'Gedung',
-        'trees' => 'Taman / lanskap',
-        'layout-grid' => 'Tata ruang',
+        'house' => 'Rumah 1 lantai',
+        'house-plus' => 'Rumah 2 lantai / tumbuh',
+        'building-2' => 'Ruko / gedung',
+        'store' => 'Kios / komersial',
+        'warehouse' => 'Gudang',
+        'land-plot' => 'Kavling siap bangun',
+        'key-round' => 'Unit siap huni',
+        'trees' => 'Cluster taman',
+        'tree-pine' => 'Cluster hutan pinus',
+        'layout-grid' => 'Siteplan',
     ];
 
     public static function form(Schema $schema): Schema
     {
         return $schema->columns(3)->components([
-            Section::make('Informasi layanan')->columnSpan(2)->schema([
-                TextInput::make('title')->label('Nama layanan')->required()->maxLength(80),
+            Section::make('Informasi tipe unit')->columnSpan(2)->schema([
+                TextInput::make('title')->label('Nama tipe')->required()->maxLength(80),
                 Textarea::make('summary')->label('Ringkasan (1–2 kalimat)')->rows(2)->maxLength(300)->required(),
-                TagsInput::make('features')->label('Poin yang didapat')
+                TagsInput::make('features')->label('Spesifikasi singkat')
                     ->placeholder('Ketik lalu tekan Enter')
-                    ->helperText('3–4 poin singkat, mis. "Gambar 3D", "RAB detail".'),
+                    ->helperText('Tampil sebagai label kecil, mis. "LT 72 m²", "LB 36 m²", "2 KT · 1 KM", "Carport".'),
                 Grid::make(3)->schema([
                     TextInput::make('price_from')->label('Harga mulai (Rp)')->numeric()->prefix('Rp')
                         ->helperText('Kosongkan bila "Hubungi kami".'),
-                    TextInput::make('price_unit')->label('Satuan')->placeholder('/m²')->maxLength(40),
-                    TextInput::make('price_note')->label('Catatan harga')->placeholder('belum termasuk furnitur'),
+                    TextInput::make('price_unit')->label('Satuan')->placeholder('kosongkan = per unit')->maxLength(40)
+                        ->helperText('Kosong atau "/unit" ikut simulasi KPR. Isi "/m²" untuk kavling.'),
+                    TextInput::make('price_note')->label('Catatan harga')->placeholder('harga cash keras'),
                 ]),
             ]),
             Section::make('Tampilan')->columnSpan(1)->schema([
                 Select::make('icon')->label('Ikon')->options(self::ICONS)->native(false)->searchable(),
-                Fields::image('image', 'layanan', ['4:3' => '4:3', '16:9' => '16:9', '1:1' => '1:1', 'Bebas' => null])->label('Foto (opsional)'),
-                Toggle::make('is_featured')->label('Jadikan kartu besar (unggulan)')->helperText('Disarankan hanya satu layanan.'),
+                Fields::image('image', 'unit', ['4:3' => '4:3', '16:9' => '16:9', '1:1' => '1:1', 'Bebas' => null])->label('Foto (opsional)'),
+                Toggle::make('is_featured')->label('Jadikan kartu besar (unggulan)')->helperText('Disarankan hanya satu tipe (paling diminati).'),
                 Fields::visible(),
             ]),
         ]);
@@ -89,7 +88,7 @@ class ServiceResource extends Resource
         return Fields::sortableTable($table)
             ->columns([
                 ImageColumn::make('image')->label('Foto')->disk('public')->height(48),
-                TextColumn::make('title')->label('Layanan')->searchable()->weight('medium')
+                TextColumn::make('title')->label('Tipe unit')->searchable()->weight('medium')
                     ->description(fn (Service $record) => \Illuminate\Support\Str::limit($record->summary, 70)),
                 TextColumn::make('price_from')->label('Mulai dari')
                     ->formatStateUsing(fn ($state, Service $record) => 'Rp'.number_format((int) $state, 0, ',', '.').($record->price_unit ? ' '.$record->price_unit : ''))

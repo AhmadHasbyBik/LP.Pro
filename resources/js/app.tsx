@@ -7,7 +7,7 @@ const loadMotionFeatures = () =>
         .then(() => import('./lib/motion-features'))
         .then((mod) => mod.default);
 
-const appName = import.meta.env.VITE_APP_NAME || 'Lawang Studio';
+const appName = import.meta.env.VITE_APP_NAME || 'Taman Rasamala';
 
 void createInertiaApp({
     // Judul & meta dirender server di app.blade.php; JS tidak menimpanya.

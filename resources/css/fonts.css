@@ -1,39 +1,18 @@
-/* Font self-host (lisensi OFL, lihat public/fonts). Disubset ke Latin (+Latin-1, tanda baca)
-   dengan fontTools; Fraunces dikunci di optical size 72 & bobot 300–600 agar ringan
-   (total ±93 KB untuk tiga file). */
+/* Font self-host (lisensi OFL, lihat public/fonts). Plus Jakarta Sans: huruf karya
+   Tokotype (Jakarta), subset Latin dari @fontsource-variable/plus-jakarta-sans.
+   Satu file variabel 200–800 (±27 KB) dipakai untuk judul dan teks. */
 @font-face {
-    font-family: 'Fraunces Variable';
+    font-family: 'Plus Jakarta Sans Variable';
     font-style: normal;
     font-display: swap;
-    font-weight: 300 600;
-    src: url('/fonts/fraunces-latin-normal.woff2') format('woff2-variations');
-}
-@font-face {
-    font-family: 'Fraunces Variable';
-    font-style: italic;
-    font-display: swap;
-    font-weight: 300 600;
-    src: url('/fonts/fraunces-latin-italic.woff2') format('woff2-variations');
-}
-@font-face {
-    font-family: 'Instrument Sans Variable';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 400 700;
-    src: url('/fonts/instrument-sans-latin.woff2') format('woff2-variations');
+    font-weight: 200 800;
+    src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2-variations');
 }
 /* Fallback metrik-mirip untuk menekan layout shift saat font dimuat */
 @font-face {
-    font-family: 'Fraunces Fallback';
-    src: local('Georgia'), local('Times New Roman');
-    size-adjust: 108%;
-    ascent-override: 92%;
-    descent-override: 24%;
-}
-@font-face {
-    font-family: 'Instrument Fallback';
+    font-family: 'Jakarta Fallback';
     src: local('Arial'), local('Helvetica Neue');
-    size-adjust: 96%;
+    size-adjust: 104%;
     ascent-override: 98%;
-    descent-override: 26%;
+    descent-override: 22%;
 }

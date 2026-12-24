@@ -31,8 +31,8 @@ class SiteOverview extends StatsOverviewWidget
                 ->descriptionIcon(Heroicon::OutlinedInbox)
                 ->color($unread > 0 ? 'danger' : 'gray')
                 ->url(ContactMessageResource::getUrl('index', ['filters' => ['is_read' => ['value' => '0']]])),
-            Stat::make('Layanan tampil', Service::query()->where('is_active', true)->count())
-                ->description('dari '.Service::count().' layanan')
+            Stat::make('Tipe unit tampil', Service::query()->where('is_active', true)->count())
+                ->description('dari '.Service::count().' tipe unit')
                 ->descriptionIcon(Heroicon::OutlinedSquares2x2)
                 ->url(ServiceResource::getUrl('index')),
             Stat::make('Foto galeri', PortfolioItem::query()->where('is_active', true)->count())

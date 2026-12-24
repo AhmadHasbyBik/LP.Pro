@@ -4,69 +4,68 @@
 @source '../views';
 
 /* =========================================================
-   Lawang Studio: design tokens
-   Mood: hangat · tenang · presisi
+   Taman Rasamala: design tokens
+   Mood: teduh · lapang · meyakinkan
    ========================================================= */
 @theme {
-    --font-sans: 'Instrument Sans Variable', 'Instrument Fallback', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Fraunces Variable', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans Variable', 'Jakarta Fallback', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans Variable', 'Jakarta Fallback', ui-sans-serif, system-ui, sans-serif;
 
-    /* Primer: terakota / tanah liat */
-    --color-clay-50: #fbf1ec;
-    --color-clay-100: #f5dccf;
-    --color-clay-200: #ebb9a1;
-    --color-clay-300: #e39a7c;
-    --color-clay-400: #cf6d4b;
-    --color-clay-500: #a9482a;
-    --color-clay-600: #8f3a21;
-    --color-clay-700: #722e1b;
-    --color-clay-800: #552315;
-    --color-clay-900: #3a180e;
+    /* Primer: hijau pinus (pepohonan kawasan) */
+    --color-pine-50: #eef5f0;
+    --color-pine-100: #d6e8dc;
+    --color-pine-200: #aed1bb;
+    --color-pine-300: #7fb393;
+    --color-pine-400: #4f9170;
+    --color-pine-500: #2e7553;
+    --color-pine-600: #235e43;
+    --color-pine-700: #1d4b37;
+    --color-pine-800: #183c2d;
+    --color-pine-900: #132f24;
 
-    /* Sekunder: hijau tinta */
-    --color-ink-50: #eef2ef;
-    --color-ink-100: #d5dfd8;
-    --color-ink-300: #8ba595;
-    --color-ink-500: #3f6b4e;
-    --color-ink-700: #2c3a31;
-    --color-ink-800: #243029;
-    --color-ink-900: #1e2a23;
-    --color-ink-950: #141a16;
+    /* Gelap: malam di bawah kanopi */
+    --color-night-700: #1d3329;
+    --color-night-800: #14261f;
+    --color-night-900: #0f1e18;
+    --color-night-950: #0a1510;
 
-    /* Aksen: kuningan */
-    --color-brass-200: #ecdcbb;
-    --color-brass-300: #dcc18e;
-    --color-brass-400: #c9a15b;
-    --color-brass-500: #a98440;
-    --color-brass-600: #8a6a30;
+    /* Aksen: matahari pagi (marigold) */
+    --color-sun-50: #fef8ea;
+    --color-sun-100: #fdf0d2;
+    --color-sun-200: #fadfa0;
+    --color-sun-300: #f5c76a;
+    --color-sun-400: #eeb043;
+    --color-sun-500: #d9942a;
+    --color-sun-600: #a86c17;
+    --color-sun-700: #7f5112;
 
-    /* Netral hangat (stone) 50–900 */
-    --color-stone-50: #faf7f2;
-    --color-stone-100: #f3eee6;
-    --color-stone-200: #e7dfd3;
-    --color-stone-300: #d3c8b8;
-    --color-stone-400: #b3a692;
-    --color-stone-500: #716656;
-    --color-stone-600: #6b6153;
-    --color-stone-700: #4d463c;
-    --color-stone-800: #332e28;
-    --color-stone-900: #1c1a17;
+    /* Netral pasir (stone) 50–900 */
+    --color-stone-50: #f8f7f3;
+    --color-stone-100: #f0eee7;
+    --color-stone-200: #e3e0d6;
+    --color-stone-300: #cdc8bb;
+    --color-stone-400: #a9a395;
+    --color-stone-500: #6b665b;
+    --color-stone-600: #5f5a50;
+    --color-stone-700: #45413a;
+    --color-stone-800: #2c2a25;
+    --color-stone-900: #191815;
 
-    /* Tipografi fluida */
-    --text-display-xl: clamp(3rem, 1.6rem + 6.2vw, 7.75rem);
-    --text-display-xl--line-height: 0.95;
-    --text-display-xl--letter-spacing: -0.035em;
-    --text-display-lg: clamp(2.4rem, 1.5rem + 3.9vw, 5.25rem);
-    --text-display-lg--line-height: 1;
-    --text-display-lg--letter-spacing: -0.03em;
-    --text-display-md: clamp(2rem, 1.4rem + 2.4vw, 3.6rem);
-    --text-display-md--line-height: 1.05;
-    --text-display-md--letter-spacing: -0.025em;
-    --text-display-sm: clamp(1.5rem, 1.2rem + 1.1vw, 2.15rem);
-    --text-display-sm--line-height: 1.15;
-    --text-display-sm--letter-spacing: -0.015em;
-    --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
-    --text-lead--line-height: 1.6;
+    /* Tipografi fluida: sans tegas, jarak huruf rapat di ukuran besar */
+    --text-display-xl: clamp(2.75rem, 1.5rem + 5.4vw, 6.75rem);
+    --text-display-xl--line-height: 0.98;
+    --text-display-xl--letter-spacing: -0.045em;
+    --text-display-lg: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
+    --text-display-lg--line-height: 1.02;
+    --text-display-lg--letter-spacing: -0.04em;
+    --text-display-md: clamp(1.9rem, 1.35rem + 2.2vw, 3.35rem);
+    --text-display-md--line-height: 1.08;
+    --text-display-md--letter-spacing: -0.035em;
+    --text-display-sm: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+    --text-display-sm--line-height: 1.18;
+    --text-display-sm--letter-spacing: -0.025em;
+    --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
+    --text-lead--line-height: 1.62;
 
     --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -76,7 +75,6 @@
             transform: translateX(-50%);
         }
     }
-    --animate-spin-slow: spin 24s linear infinite;
 }
 
 @layer base {
@@ -90,15 +88,15 @@
     body {
         @apply bg-stone-50 text-stone-800;
         overflow-x: clip;
-        font-feature-settings: 'ss01', 'kern';
+        font-feature-settings: 'kern';
     }
 
     ::selection {
-        @apply bg-clay-500 text-stone-50;
+        @apply bg-pine-600 text-stone-50;
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-clay-500);
+        outline: 2px solid var(--color-pine-500);
         outline-offset: 3px;
         border-radius: 4px;
     }
@@ -141,8 +139,8 @@
 .intro-pop {
     animation: intro-pop 0.9s var(--ease-soft) both;
 }
-.intro-arch {
-    animation: intro-arch 1.2s var(--ease-soft) both;
+.intro-gable {
+    animation: intro-gable 1.2s var(--ease-soft) both;
 }
 @keyframes intro-rise {
     from { transform: translateY(110%); }
@@ -168,23 +166,23 @@
     from { opacity: 0; transform: scale(0.9); }
     to { opacity: 1; transform: none; }
 }
-@keyframes intro-arch {
-    from { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); }
-    to { clip-path: inset(0% 0 0 0 round 999px 999px 0 0); }
+/* Atap "tumbuh" dari bawah: titik-titik poligon naik ke bentuk akhir */
+@keyframes intro-gable {
+    from { clip-path: polygon(0 100%, 50% 100%, 100% 100%, 100% 100%, 0 100%); }
+    to { clip-path: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%); }
 }
 
 @utility font-display {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-weight: 380;
+    font-weight: 680;
 }
 
-/* Signature: bentuk "lawang" (pintu melengkung) */
-@utility arch {
-    border-radius: 999px 999px 0 0;
+/* Signature: siluet atap pelana (gable) */
+@utility gable {
+    clip-path: polygon(0 16%, 50% 0, 100% 16%, 100% 100%, 0 100%);
 }
-@utility arch-sm {
-    border-radius: 12rem 12rem 0 0;
+@utility gable-soft {
+    clip-path: polygon(0 10%, 50% 0, 100% 10%, 100% 100%, 0 100%);
 }
 
 @utility container-x {
@@ -195,10 +193,24 @@
 }
 
 @utility section-y {
-    padding-block: clamp(5rem, 3.5rem + 7vw, 10rem);
+    padding-block: clamp(5rem, 3.5rem + 6.5vw, 9.5rem);
 }
 
-/* Grain halus di seluruh halaman: tekstur kertas, bukan gradasi plastik */
+/* Grid tipis ala lembar siteplan */
+@utility siteplan {
+    background-image:
+        linear-gradient(to right, rgb(25 24 21 / 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(25 24 21 / 0.06) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+}
+@utility siteplan-light {
+    background-image:
+        linear-gradient(to right, rgb(248 247 243 / 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(248 247 243 / 0.06) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+}
+
+/* Grain halus: tekstur kertas, bukan gradasi plastik */
 @utility grain {
     position: relative;
     isolation: isolate;
@@ -208,20 +220,45 @@
         inset: 0;
         pointer-events: none;
         z-index: 1;
-        opacity: 0.09;
+        opacity: 0.07;
         mix-blend-mode: multiply;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-}
-
-@utility hairline {
-    background-image: linear-gradient(to right, transparent, var(--color-stone-300) 12%, var(--color-stone-300) 88%, transparent);
-    height: 1px;
 }
 
 @utility scrollbar-none {
     scrollbar-width: none;
     &::-webkit-scrollbar {
         display: none;
+    }
+}
+
+/* Slider simulasi KPR: jalur terisi sesuai nilai (--fill diatur dari React) */
+@utility range-pine {
+    appearance: none;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--color-pine-500) var(--fill, 50%), var(--color-stone-200) var(--fill, 50%));
+    cursor: pointer;
+    &::-webkit-slider-thumb {
+        appearance: none;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 999px;
+        background: var(--color-stone-50);
+        border: 2px solid var(--color-pine-600);
+        box-shadow: 0 6px 16px -6px rgb(19 47 36 / 0.6);
+        transition: transform 0.2s var(--ease-soft);
+    }
+    &::-moz-range-thumb {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 999px;
+        background: var(--color-stone-50);
+        border: 2px solid var(--color-pine-600);
+        box-shadow: 0 6px 16px -6px rgb(19 47 36 / 0.6);
+    }
+    &:active::-webkit-slider-thumb {
+        transform: scale(1.12);
     }
 }

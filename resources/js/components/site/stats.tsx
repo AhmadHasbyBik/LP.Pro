@@ -1,45 +1,41 @@
 import { cn } from '@/lib/utils';
 import type { Site, Stat } from '@/types';
-import { ArchMark, Counter, Reveal } from './primitives';
+import { Counter, Reveal, RoofMark } from './primitives';
 
 /**
- * Strip angka asimetris: kolom pengantar editorial + angka besar sebagai elemen visual.
+ * Strip angka di atas latar siteplan gelap: angka besar sebagai elemen visual,
+ * seperti tabel data kawasan di brosur.
  */
 export function Stats({ stats, site }: { stats: Stat[]; site: Site }) {
     if (!stats.length) return null;
 
     return (
-        <section aria-labelledby="angka-title" className="grain relative overflow-hidden bg-ink-900 text-stone-50">
-            <ArchMark className="pointer-events-none absolute -bottom-24 -left-16 h-[26rem] w-auto text-stone-50/[0.04]" />
-            <div className="container-x relative z-[2] grid gap-y-4 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-24">
+        <section aria-labelledby="angka-title" className="siteplan-light relative overflow-hidden bg-night-900 text-stone-50">
+            <RoofMark className="pointer-events-none absolute -right-10 -bottom-16 h-[22rem] w-auto text-stone-50/[0.04]" />
+            <div className="container-x relative grid gap-y-6 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-24">
                 <Reveal className="lg:col-span-3 lg:pb-2">
-                    <p className="text-[0.75rem] font-medium tracking-[0.18em] text-brass-300 uppercase">Dalam angka</p>
+                    <p className="text-[0.75rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">Kawasan dalam angka</p>
                     <h2 id="angka-title" className="mt-4 font-display text-display-sm text-stone-50">
-                        Jejak yang <span className="text-brass-300 italic">bisa diukur</span>
-                        {site.about.foundedYear ? `, sejak ${site.about.foundedYear}.` : '.'}
+                        Lapang, hijau, dan <span className="text-sun-300">dekat ke mana-mana</span>
+                        {site.about.foundedYear ? `. Dibangun sejak ${site.about.foundedYear}.` : '.'}
                     </h2>
                 </Reveal>
 
-                <dl className="grid grid-cols-2 lg:col-span-9 lg:grid-cols-4">
+                <dl className="grid grid-cols-2 gap-3 lg:col-span-9 lg:grid-cols-4">
                     {stats.map((stat, i) => (
                         <Reveal
                             key={stat.id}
                             delay={0.1 + i * 0.08}
-                            className={cn(
-                                'flex flex-col-reverse border-stone-50/10 pt-8 pb-2 lg:border-l lg:pt-0 lg:pl-8',
-                                i % 2 === 1 && 'border-l pl-6 sm:pl-8',
-                                i < 2 && 'border-b pb-8 lg:border-b-0 lg:pb-2',
-                                i >= 2 && 'lg:pt-0',
-                            )}
+                            className={cn('flex flex-col-reverse rounded-2xl p-5 ring-1 sm:p-6', i === 0 ? 'bg-pine-600 ring-pine-500' : 'bg-night-800/80 ring-stone-50/10')}
                         >
-                            <dt className="mt-4">
-                                <span className="block text-[0.95rem] font-medium tracking-wide text-stone-100">{stat.label}</span>
-                                {stat.description && <span className="mt-1 block text-sm text-stone-400">{stat.description}</span>}
+                            <dt className="mt-3">
+                                <span className="block text-[0.95rem] font-semibold text-stone-50">{stat.label}</span>
+                                {stat.description && <span className={cn('mt-1 block text-sm', i === 0 ? 'text-pine-100' : 'text-stone-400')}>{stat.description}</span>}
                             </dt>
-                            <dd className="font-display text-[clamp(2.9rem,1.8rem+3.6vw,5.5rem)] leading-none font-light tracking-[-0.04em] text-stone-50">
+                            <dd className="text-[clamp(2.4rem,1.6rem+2.8vw,4.25rem)] leading-none font-bold tracking-[-0.05em] text-stone-50">
                                 {stat.prefix}
                                 <Counter value={stat.value} decimals={stat.decimals} />
-                                <span className="text-brass-400 italic">{stat.suffix}</span>
+                                <span className={cn('ml-0.5 text-[0.55em] tracking-[-0.03em]', i === 0 ? 'text-sun-300' : 'text-sun-400')}>{stat.suffix}</span>
                             </dd>
                         </Reveal>
                     ))}

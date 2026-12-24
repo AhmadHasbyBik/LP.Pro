@@ -9,11 +9,14 @@
 @if ($setting?->logo)
     <img src="{{ \App\Support\ResponsiveImage::url($setting->logo) }}" alt="{{ $name }}" style="height: 2.25rem; width: auto;">
 @else
-    <span class="lawang-brand">
-        <svg viewBox="0 0 32 40" aria-hidden="true" class="lawang-brand__mark">
-            <path d="M3 39V16C3 8.8 8.8 3 16 3s13 5.8 13 13v23" fill="none" stroke="currentColor" stroke-width="2.4"/>
-            <path d="M10 39V19a6 6 0 0 1 12 0v20" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".55"/>
-        </svg>
-        <span class="lawang-brand__name">{{ $name }}</span>
+    <span class="brand-logo">
+        <span class="brand-logo__mark">
+            <svg viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M3 17 20 3l17 14"/>
+                <path d="M9 13v20h22V13"/>
+                <path d="M16.5 33v-8.5h7V33" opacity=".6"/>
+            </svg>
+        </span>
+        <span class="brand-logo__name">{{ $name }}</span>
     </span>
 @endif

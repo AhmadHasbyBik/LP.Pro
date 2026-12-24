@@ -31,6 +31,17 @@ export function formatRupiah(value: number): string {
     return `Rp${value.toLocaleString('id-ID')}`;
 }
 
+/** Harga properti: 489.000.000 → "Rp489 jt", 1.390.000.000 → "Rp1,39 M". */
+export function formatHarga(value: number): string {
+    if (value >= 1_000_000_000) {
+        return `Rp${(value / 1_000_000_000).toLocaleString('id-ID', { maximumFractionDigits: 2 })} M`;
+    }
+    if (value >= 1_000_000) {
+        return `Rp${(value / 1_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt`;
+    }
+    return formatRupiah(value);
+}
+
 export function whatsappUrl(number: string | null, message?: string): string | null {
     if (!number) return null;
     return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ''}`;

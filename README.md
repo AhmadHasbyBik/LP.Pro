@@ -1,10 +1,10 @@
-# Lawang Studio: Landing Page + Panel Admin
+# Taman Rasamala: Landing Page Properti + Panel Admin
 
-Landing page satu halaman untuk studio arsitektur & interior, lengkap dengan panel admin
-untuk mengelola semua isinya tanpa menyentuh kode. Dirancang agar bisa dipasang di
+Landing page satu halaman untuk pengembang perumahan (tema `theme/properti`), lengkap dengan
+kalkulator simulasi KPR dan panel admin untuk mengelola semua isinya tanpa menyentuh kode. Dirancang agar bisa dipasang di
 **hosting cPanel biasa** (PHP + MySQL, tanpa Node.js di server).
 
-> Semua konten bawaan (nama "Lawang Studio", alamat, nomor, testimoni, foto) adalah
+> Semua konten bawaan (nama "Taman Rasamala", alamat, nomor, harga, testimoni, ilustrasi) adalah
 > **contoh fiktif**. Ganti sebelum situs dipublikasikan (lihat [Daftar yang harus diganti](#daftar-yang-harus-diganti)).
 
 | Bagian | Teknologi |
@@ -70,7 +70,7 @@ Buka `http://127.0.0.1:8000` (situs) dan `http://127.0.0.1:8000/admin` (admin).
 Pemeriksaan:
 
 ```bash
-php artisan test      # 20 tes: halaman, formulir kontak, gambar, panel admin
+php artisan test      # 22 tes: halaman, formulir kontak, gambar, panel admin, konten contoh
 npm run types:check   # TypeScript
 ```
 
@@ -123,8 +123,8 @@ Pastikan ekstensi berikut aktif (cPanel » Select PHP Version » Extensions):
 
 cPanel » **MySQL® Databases**:
 
-1. *Create New Database*, misalnya `lawang` → nama lengkapnya jadi `cpaneluser_lawang`.
-2. *Add New User*, misalnya `lawang`, dengan password kuat → `cpaneluser_lawang`.
+1. *Create New Database*, misalnya `rasamala` → nama lengkapnya jadi `cpaneluser_rasamala`.
+2. *Add New User*, misalnya `rasamala`, dengan password kuat → `cpaneluser_rasamala`.
 3. *Add User To Database* → centang **ALL PRIVILEGES**.
 
 Catat nama database, user, dan password-nya.
@@ -135,22 +135,22 @@ Kode aplikasi (termasuk `.env`) **tidak boleh** bisa diakses dari internet. Kare
 proyek ditaruh di luar `public_html`, dan hanya isi folder `public/` yang terbuka.
 
 1. cPanel » **File Manager** » buka folder home (`/home/cpaneluser/`).
-2. Unggah zip, lalu **Extract** sehingga menjadi `/home/cpaneluser/lawang/`
+2. Unggah zip, lalu **Extract** sehingga menjadi `/home/cpaneluser/rasamala/`
    (di dalamnya ada `app/`, `bootstrap/`, `public/`, `vendor/`, `artisan`, dst.).
 
 Lalu pilih **salah satu** cara berikut:
 
-#### Cara A (disarankan): arahkan document root ke `lawang/public`
+#### Cara A (disarankan): arahkan document root ke `rasamala/public`
 
 Bisa dipakai untuk *addon domain* / *subdomain*, dan di banyak hosting juga untuk domain utama:
 
-cPanel » **Domains** » klik domain » ubah **Document Root** menjadi `lawang/public` » Simpan.
+cPanel » **Domains** » klik domain » ubah **Document Root** menjadi `rasamala/public` » Simpan.
 
 Selesai, lanjut ke 3.4.
 
 #### Cara B: domain utama tetap memakai `public_html`
 
-1. Salin **seluruh isi** `lawang/public/` (termasuk file tersembunyi `.htaccess`) ke
+1. Salin **seluruh isi** `rasamala/public/` (termasuk file tersembunyi `.htaccess`) ke
    `public_html/`.
 2. Edit `public_html/index.php`, ganti isinya menjadi:
 
@@ -162,14 +162,14 @@ Selesai, lanjut ke 3.4.
 
    define('LARAVEL_START', microtime(true));
 
-   if (file_exists($maintenance = __DIR__.'/../lawang/storage/framework/maintenance.php')) {
+   if (file_exists($maintenance = __DIR__.'/../rasamala/storage/framework/maintenance.php')) {
        require $maintenance;
    }
 
-   require __DIR__.'/../lawang/vendor/autoload.php';
+   require __DIR__.'/../rasamala/vendor/autoload.php';
 
    /** @var Application $app */
-   $app = require_once __DIR__.'/../lawang/bootstrap/app.php';
+   $app = require_once __DIR__.'/../rasamala/bootstrap/app.php';
 
    // Beritahu Laravel bahwa folder publiknya adalah public_html
    $app->usePublicPath(__DIR__);
@@ -181,14 +181,14 @@ Selesai, lanjut ke 3.4.
 
 ### 3.4 Buat file `.env`
 
-Di `/home/cpaneluser/lawang/`, salin `.env.example` menjadi `.env`, lalu isi semua
+Di `/home/cpaneluser/rasamala/`, salin `.env.example` menjadi `.env`, lalu isi semua
 baris bertanda **GANTI**:
 
 ```dotenv
 APP_URL=https://www.domainanda.com
 
-DB_DATABASE=cpaneluser_lawang
-DB_USERNAME=cpaneluser_lawang
+DB_DATABASE=cpaneluser_rasamala
+DB_USERNAME=cpaneluser_rasamala
 DB_PASSWORD=password-database-anda
 
 MAIL_HOST=mail.domainanda.com
@@ -211,7 +211,7 @@ ADMIN_PASSWORD=password-admin-yang-kuat
 cPanel » **Terminal** (atau SSH):
 
 ```bash
-cd ~/lawang
+cd ~/rasamala
 php -v                                   # pastikan 8.3+; kalau tidak, lihat Masalah umum
 php artisan key:generate --force
 php artisan migrate --force              # membuat tabel
@@ -224,7 +224,7 @@ php artisan filament:optimize            # cache komponen panel admin
 **Untuk Cara B**, ganti `storage:link` dengan symlink manual:
 
 ```bash
-ln -s ~/lawang/storage/app/public ~/public_html/storage
+ln -s ~/rasamala/storage/app/public ~/public_html/storage
 ```
 
 > Tidak ada Terminal? Minta hosting mengaktifkan SSH/Terminal, karena perintah di atas
@@ -252,13 +252,13 @@ cPanel » **Cron Jobs** » *Add New Cron Job*:
 - Command:
 
 ```bash
-cd /home/cpaneluser/lawang && php artisan schedule:run >> /dev/null 2>&1
+cd /home/cpaneluser/rasamala && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 Jika `php` di cron masih versi lama, pakai path PHP 8.3 lengkap, misalnya:
 
 ```bash
-cd /home/cpaneluser/lawang && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
+cd /home/cpaneluser/rasamala && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 
 (Path persisnya bisa dilihat di Terminal: `ls /opt/cpanel/ | grep php`. Di hosting
@@ -282,7 +282,7 @@ Untuk perubahan **kode**:
 3. Di Terminal:
 
    ```bash
-   cd ~/lawang
+   cd ~/rasamala
    php artisan migrate --force      # bila ada migrasi baru
    php artisan optimize:clear && php artisan filament:optimize-clear
    php artisan optimize && php artisan filament:optimize
@@ -314,17 +314,17 @@ dan `.env.example`. Cara termudah adalah mengubahnya lewat panel admin setelah i
 
 | Data | Di admin |
 | --- | --- |
-| Nama usaha, tagline, logo, tahun berdiri, area layanan | Pengaturan Situs » Identitas |
+| Nama perumahan, tagline, logo, tahun berdiri, lokasi | Pengaturan Situs » Identitas |
 | WhatsApp, email, telepon, alamat, jam buka, peta, email notifikasi | Pengaturan Situs » Kontak & Lokasi |
 | Instagram, TikTok, Facebook, YouTube, LinkedIn, Pinterest | Pengaturan Situs » Media Sosial |
-| Cerita & nilai perusahaan, foto "Tentang" | Pengaturan Situs » Tentang Kami |
+| Cerita & keunggulan kawasan, foto "Kawasan" | Pengaturan Situs » Tentang Kawasan |
 | Judul ajakan (CTA) & catatan footer | Pengaturan Situs » Ajakan & Footer |
 | Judul/deskripsi SEO, gambar share, ID Google Analytics 4, rating Google | Pengaturan Situs » SEO & Analitik |
 | Judul, foto, tombol, dan "jumlah ulasan" di banner utama | Konten Halaman » Hero |
 | Angka pencapaian | Konten Halaman » Angka Pencapaian |
-| Layanan & harga mulai | Konten Halaman » Layanan |
-| Proses kerja | Konten Halaman » Proses Kerja |
-| Foto proyek (semua foto bawaan adalah **ilustrasi buatan**, bukan foto asli) | Konten Halaman » Galeri Portofolio |
+| Tipe unit, spesifikasi & harga mulai (juga dipakai simulasi KPR) | Konten Halaman » Tipe Unit |
+| Langkah pembelian | Konten Halaman » Cara Membeli |
+| Foto kawasan, rumah contoh, fasilitas, progres (semua gambar bawaan adalah **ilustrasi buatan**, bukan foto asli) | Konten Halaman » Galeri Kawasan |
 | Testimoni (pakai testimoni asli, dengan izin klien) | Konten Halaman » Testimoni |
 | Pertanyaan umum | Konten Halaman » FAQ |
 | Database, SMTP, akun admin awal, domain | file `.env` |
@@ -349,12 +349,13 @@ database/
   seeders/             Akun admin + konten contoh (bertanda GANTI)
 public/
   build/               Hasil `npm run build` (wajib diunggah)
-  fonts/               Font self-host (Fraunces, Instrument Sans, lisensi OFL)
+  fonts/               Font self-host (Plus Jakarta Sans, lisensi OFL)
   .htaccess            Rewrite + kompresi gzip + cache aset
 resources/
   css/app.css          Token desain (warna, tipografi fluid, animasi)
   js/pages/home.tsx    Halaman utama
-  js/components/site/  Section-section halaman (hero, layanan, portofolio, lightbox, dst.)
+  js/components/site/  Section-section halaman (hero, tipe unit, simulasi KPR, galeri, lightbox, dst.)
+  js/lib/kpr.ts        Rumus cicilan KPR (anuitas) & asumsi awal simulasi
   views/app.blade.php  Kerangka HTML: SEO, Open Graph, JSON-LD, GA4
 routes/
   web.php              /, /kontak, /sitemap.xml, /robots.txt
@@ -364,7 +365,8 @@ tests/                 Tes otomatis (PHPUnit)
 
 ### Catatan performa
 
-Hasil Lighthouse 12 pada mode produksi (dengan gzip & OPcache, seperti di hosting):
+Hasil Lighthouse 12 pada mode produksi (dengan gzip & OPcache, seperti di hosting), diukur pada
+tema awal; struktur pemuatan tema ini sama, dengan font yang lebih ringan:
 
 | | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | --- | --- | --- |
@@ -373,6 +375,6 @@ Hasil Lighthouse 12 pada mode produksi (dengan gzip & OPcache, seperti di hostin
 
 Yang menjaga skor ini: hero tampil lebih dulu dan section bawah dimuat sesaat kemudian
 sebagai chunk terpisah; fitur animasi dimuat async; animasi pembuka hero memakai CSS;
-font self-host disubset (±93 KB); gambar WebP responsif dengan `srcset` dan lazy-load;
+font self-host disubset (±27 KB); gambar WebP responsif dengan `srcset` dan lazy-load;
 peta Google dimuat hanya saat discroll. `.htaccess` sudah menyalakan gzip dan cache
 aset. Pastikan hosting Anda mengaktifkan `mod_deflate` & `mod_expires` (umumnya sudah aktif).

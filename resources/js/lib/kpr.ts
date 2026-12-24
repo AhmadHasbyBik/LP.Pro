@@ -1,0 +1,47 @@
+import type { Service } from '@/types';
+
+/**
+ * Asumsi awal simulasi KPR. Angka indikatif untuk brosur; bunga sebenarnya
+ * mengikuti bank & promo yang berlaku saat akad.
+ */
+export const KPR_DEFAULT = {
+    dp: 20, // persen dari harga unit
+    tenor: 15, // tahun
+    bunga: 7.5, // persen per tahun, fixed
+} as const;
+
+/** Event untuk memilih unit di kalkulator KPR dari kartu tipe unit. */
+export const PILIH_UNIT_EVENT = 'kpr:pilih-unit';
+
+export const KPR_LIMIT = {
+    dp: { min: 5, max: 50, step: 5 },
+    tenor: [5, 10, 15, 20, 25] as const,
+    bunga: { min: 3, max: 13, step: 0.25 },
+} as const;
+
+/**
+ * Cicilan KPR per bulan dengan metode anuitas (bunga tetap).
+ * pokok: jumlah pinjaman, bungaTahunan: mis. 7.5 (%), tenorTahun: mis. 15.
+ */
+export function cicilanKpr(pokok: number, bungaTahunan: number, tenorTahun: number): number {
+    const n = Math.max(1, Math.round(tenorTahun * 12));
+    const r = bungaTahunan / 100 / 12;
+    if (pokok <= 0) return 0;
+    if (r === 0) return pokok / n;
+    return (pokok * r) / (1 - Math.pow(1 + r, -n));
+}
+
+/** Unit yang harganya per unit (bukan per m² / per paket) → bisa disimulasikan. */
+export function isUnitPrice(service: Service): boolean {
+    return !!service.priceFrom && (!service.priceUnit || service.priceUnit.trim() === '' || service.priceUnit.trim() === '/unit');
+}
+
+/** Unit termurah → untuk label "mulai dari" di hero. */
+export function cheapestUnit(services: Service[]): Service | null {
+    return services.filter(isUnitPrice).reduce<Service | null>((min, s) => (!min || (s.priceFrom ?? 0) < (min.priceFrom ?? 0) ? s : min), null);
+}
+
+/** Pembulatan tampilan cicilan ke ratusan ribu terdekat. */
+export function roundCicilan(value: number): number {
+    return Math.round(value / 100_000) * 100_000;
+}

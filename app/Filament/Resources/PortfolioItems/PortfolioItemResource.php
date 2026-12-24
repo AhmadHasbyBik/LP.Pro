@@ -37,9 +37,9 @@ class PortfolioItemResource extends Resource
 
     protected static ?string $modelLabel = 'foto galeri';
 
-    protected static ?string $pluralModelLabel = 'Galeri Portofolio';
+    protected static ?string $pluralModelLabel = 'Galeri Kawasan';
 
-    protected static ?string $navigationLabel = 'Galeri Portofolio';
+    protected static ?string $navigationLabel = 'Galeri Kawasan';
 
     protected static ?string $recordTitleAttribute = 'title';
 
@@ -47,18 +47,18 @@ class PortfolioItemResource extends Resource
     {
         return $schema->columns(3)->components([
             Section::make('Foto')->columnSpan(2)->schema([
-                Fields::image('image', 'galeri')->label('Foto proyek')->required()
+                Fields::image('image', 'galeri')->label('Foto')->required()
                     ->helperText('Foto potret, lanskap, maupun persegi akan tersusun rapi otomatis (masonry). Maks. 8 MB.'),
             ]),
             Section::make('Keterangan')->columnSpan(1)->schema([
-                TextInput::make('title')->label('Judul proyek')->required()->maxLength(120),
+                TextInput::make('title')->label('Judul foto')->required()->maxLength(120),
                 Select::make('category')->label('Kategori')->required()
                     ->options(fn () => PortfolioItem::categoryOptions())
                     ->searchable()
                     ->createOptionForm([TextInput::make('category')->label('Kategori baru')->required()])
                     ->createOptionUsing(fn (array $data) => $data['category'])
                     ->helperText('Pilih kategori yang ada atau ketik baru lewat tombol +.'),
-                TextInput::make('location')->label('Lokasi')->placeholder('Dago, Bandung'),
+                TextInput::make('location')->label('Lokasi')->placeholder('Cluster Kenari'),
                 TextInput::make('year')->label('Tahun')->numeric()->minValue(1990)->maxValue(2100),
                 Textarea::make('description')->label('Deskripsi singkat')->rows(3)->maxLength(500),
                 Fields::visible(),

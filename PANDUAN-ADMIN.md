@@ -21,7 +21,7 @@ Lupa password? Klik *Lupa kata sandi?* di halaman login. Tautan reset akan dikir
 
 Setelah masuk, Anda melihat:
 
-- **Ringkasan**: jumlah pesan baru, layanan, foto portofolio, dan testimoni yang tampil.
+- **Ringkasan**: jumlah pesan baru, tipe unit, foto galeri, dan testimoni yang tampil.
 - **Pesan terbaru** dari formulir kontak.
 
 Tombol **Lihat Situs** di kanan atas membuka website di tab baru, berguna untuk
@@ -49,10 +49,10 @@ Semua isi halaman ada di grup menu **Konten Halaman**:
 | Menu | Bagian di website |
 | --- | --- |
 | **Hero** | Banner paling atas: judul besar, foto, dan tombol |
-| **Angka Pencapaian** | Deretan angka (tahun berkarya, jumlah proyek, dst.) |
-| **Layanan** | Kartu layanan beserta harga mulai |
-| **Proses Kerja** | Langkah-langkah kerja dari konsultasi sampai serah terima |
-| **Galeri Portofolio** | Foto-foto proyek, bisa difilter per kategori |
+| **Angka Pencapaian** | Deretan angka kawasan (luas, jumlah keluarga, jarak ke tol, dst.) |
+| **Tipe Unit** | Kartu tipe rumah: spesifikasi singkat (LT, LB, kamar) dan harga mulai. Tipe dengan satuan kosong ikut kalkulator simulasi KPR |
+| **Cara Membeli** | Langkah dari survei, booking, KPR, akad, sampai serah terima kunci |
+| **Galeri Kawasan** | Foto rumah contoh, kawasan, fasilitas, dan progres pembangunan, bisa difilter per kategori |
 | **Testimoni** | Ulasan dari klien |
 | **FAQ** | Pertanyaan yang sering ditanyakan |
 
@@ -91,11 +91,11 @@ mengecilkannya sendiri.
 **Tips foto yang bagus:**
 
 - Pakai foto proyek asli dengan cahaya alami. Hindari foto stok internet.
-- Foto mendatar (landscape) untuk banner, tegak (portrait) untuk portofolio dan "Tentang".
+- Foto tegak (portrait) untuk banner utama dan "Kawasan"; galeri boleh campuran tegak dan mendatar.
 - Lebar minimal 1600 piksel agar tetap tajam di layar besar.
 - Untuk foto banner (Hero), isi kolom **Deskripsi foto** dengan kalimat singkat (contoh:
   *Ruang keluarga dengan jendela lengkung dan lantai kayu*). Ini membantu Google dan pengunjung
-  tunanetra. Untuk foto portofolio, judul proyek otomatis dipakai sebagai deskripsinya,
+  tunanetra. Untuk foto galeri, judul foto otomatis dipakai sebagai deskripsinya,
   jadi buat judul yang jelas.
 
 ---
@@ -107,10 +107,10 @@ Klik tab sesuai kebutuhan, ubah, lalu klik **Simpan pengaturan**.
 
 | Tab | Isi |
 | --- | --- |
-| **Identitas** | Nama usaha, tagline, logo, tahun berdiri, area layanan |
+| **Identitas** | Nama perumahan, tagline, logo, tahun berdiri, lokasi |
 | **Kontak & Lokasi** | Nomor WhatsApp, email, telepon, alamat, jam buka, peta Google, email penerima notifikasi |
 | **Media Sosial** | Tautan Instagram, TikTok, Facebook, YouTube, LinkedIn, Pinterest (kosongkan bila tidak punya) |
-| **Tentang Kami** | Cerita singkat, nilai/keunggulan, dua foto |
+| **Tentang Kawasan** | Cerita singkat, keunggulan kawasan, dua foto |
 | **Ajakan & Footer** | Kalimat ajakan besar sebelum formulir kontak, teks di bagian bawah |
 | **SEO & Analitik** | Judul dan deskripsi yang muncul di Google, gambar saat link dibagikan, rating Google, ID Google Analytics |
 

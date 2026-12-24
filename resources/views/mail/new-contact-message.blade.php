@@ -10,7 +10,7 @@
 @if ($msg->email)
 | Email | {{ $msg->email }} |
 @endif
-| Layanan | {{ $msg->service ?: '—' }} |
+| Tipe unit | {{ $msg->service ?: '—' }} |
 | Waktu | {{ $msg->created_at?->timezone(config('app.timezone'))->format('d M Y, H:i') }} |
 </x-mail::table>
 

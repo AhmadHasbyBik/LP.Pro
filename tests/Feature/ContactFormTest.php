@@ -28,8 +28,8 @@ class ContactFormTest extends TestCase
             'name' => 'Budi Santoso',
             'whatsapp' => '0812-3456-7890',
             'email' => 'budi@contoh.test',
-            'service' => 'Desain Interior',
-            'message' => 'Saya ingin renovasi dapur ukuran 3x4 meter.',
+            'service' => 'Tipe Jati 45/90',
+            'message' => 'Saya ingin survei hari Sabtu, rencana KPR DP 20%.',
             'website' => '',
             'started_at' => now()->subSeconds(30)->getTimestampMs(),
         ], $override);

@@ -24,15 +24,16 @@ class HomePageTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('home')
-                ->where('site.name', 'Lawang Studio')
-                ->where('site.whatsappNumber', '6281220001717')
-                ->where('hero.highlight', 'tenang')
+                ->where('site.name', 'Taman Rasamala')
+                ->where('site.whatsappNumber', '6281230001919')
+                ->where('hero.highlight', 'pulang')
                 ->has('stats', 1)
-                ->has('services', 1) // layanan tersembunyi tidak ikut
-                ->where('services.0.priceFrom', 350000)
+                ->has('services', 1) // tipe tersembunyi tidak ikut
+                ->where('services.0.priceFrom', 649000000)
+                ->where('services.0.features', ['LT 90 m²', 'LB 45 m²'])
                 ->has('process', 1)
                 ->has('portfolio.items', 1)
-                ->where('portfolio.categories', ['Renovasi'])
+                ->where('portfolio.categories', ['Kawasan'])
                 ->has('testimonials', 1)
                 ->has('faqs', 1)
                 ->missing('seo'));
@@ -42,12 +43,12 @@ class HomePageTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertStringContainsString('<title inertia>Lawang Studio — Arsitek Bandung</title>', $html);
+        $this->assertStringContainsString('<title inertia>Taman Rasamala — Perumahan Bogor</title>', $html);
         $this->assertStringContainsString('<meta name="description" content="Deskripsi SEO contoh untuk pengujian.">', $html);
         $this->assertStringContainsString('property="og:title"', $html);
-        $this->assertStringContainsString('"@type":"LocalBusiness"', $html);
+        $this->assertStringContainsString('"@type":"RealEstateAgent"', $html);
         $this->assertStringContainsString('"@type":"FAQPage"', $html);
-        $this->assertStringContainsString('Apakah konsultasi gratis?', $html);
+        $this->assertStringContainsString('Berapa DP minimal?', $html);
         $this->assertStringContainsString('<noscript>', $html);
     }
 
@@ -62,13 +63,13 @@ class HomePageTest extends TestCase
 
     public function test_cache_dibersihkan_otomatis_saat_konten_disimpan(): void
     {
-        $this->assertSame('Desain Interior', SiteContent::get()['services'][0]['title']);
+        $this->assertSame('Tipe Jati 45/90', SiteContent::get()['services'][0]['title']);
 
-        Service::query()->where('title', 'Desain Interior')->first()->update(['title' => 'Desain Interior Premium']);
+        Service::query()->where('title', 'Tipe Jati 45/90')->first()->update(['title' => 'Tipe Jati 45/90 Hook']);
 
-        $this->assertSame('Desain Interior Premium', SiteContent::get()['services'][0]['title']);
+        $this->assertSame('Tipe Jati 45/90 Hook', SiteContent::get()['services'][0]['title']);
 
-        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('services.0.title', 'Desain Interior Premium'));
+        $this->get('/')->assertInertia(fn (Assert $page) => $page->where('services.0.title', 'Tipe Jati 45/90 Hook'));
     }
 
     public function test_sitemap_dan_robots(): void
