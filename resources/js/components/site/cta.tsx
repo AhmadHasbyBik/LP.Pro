@@ -1,0 +1,76 @@
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { useRef } from 'react';
+import { trackWhatsapp } from '@/lib/analytics';
+import { whatsappUrl } from '@/lib/utils';
+import type { Site } from '@/types';
+import { Magnetic, Reveal, WhatsappIcon, WordReveal } from './primitives';
+
+/** Motif lengkung konsentris: latar khas brand */
+function Arches() {
+    return (
+        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full" aria-hidden>
+            {Array.from({ length: 9 }, (_, i) => {
+                const w = 120 + i * 85;
+                const x = 400 - w / 2;
+                const top = 600 - (w * 0.62 + 140);
+                return <path key={i} d={`M${x} 600V${top + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V600`} fill="none" stroke="currentColor" strokeWidth="1" opacity={0.5 - i * 0.04} />;
+            })}
+        </svg>
+    );
+}
+
+export function Cta({ site }: { site: Site }) {
+    const ref = useRef<HTMLElement>(null);
+    const reduce = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+    const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['10%', '-10%']);
+    const wa = whatsappUrl(site.whatsappNumber, site.whatsappMessage);
+
+    return (
+        <section ref={ref} aria-labelledby="cta-title" className="grain relative overflow-hidden bg-clay-500 text-stone-50">
+            <m.div style={{ y }} className="absolute inset-x-0 -inset-y-[10%] text-clay-200">
+                <Arches />
+            </m.div>
+            <div className="container-x relative z-[2] flex flex-col items-start py-24 sm:py-32 lg:items-center lg:py-40 lg:text-center">
+                <Reveal>
+                    <p className="flex items-center gap-3 text-[0.8rem] font-medium tracking-[0.18em] text-clay-100 uppercase">
+                        <span aria-hidden className="h-px w-10 bg-brass-300" /> Konsultasi pertama gratis
+                    </p>
+                </Reveal>
+                <WordReveal
+                    id="cta-title"
+                    text={site.cta.title || 'Siap memulai ruang impian Anda?'}
+                    highlight="ruang"
+                    highlightClassName="text-brass-200"
+                    className="mt-7 max-w-4xl font-display text-display-lg text-stone-50"
+                />
+                {site.cta.body && (
+                    <Reveal delay={0.15}>
+                        <p className="mt-7 max-w-xl text-lead text-clay-50">{site.cta.body}</p>
+                    </Reveal>
+                )}
+                <Reveal delay={0.25} className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-5 lg:justify-center">
+                    <Magnetic>
+                        <a
+                            href={wa ?? '#kontak'}
+                            target={wa ? '_blank' : undefined}
+                            rel="noopener"
+                            onClick={() => wa && trackWhatsapp('cta_banner')}
+                            className="group inline-flex items-center gap-3 rounded-full bg-stone-50 py-3 pr-3 pl-6 text-base font-semibold text-clay-700 shadow-[0_24px_50px_-20px_rgb(58_24_14/0.6)] transition-colors hover:bg-brass-200"
+                        >
+                            <WhatsappIcon className="size-5" />
+                            {site.cta.buttonLabel}
+                            <span className="grid size-9 place-items-center rounded-full bg-clay-500 text-stone-50 transition-transform duration-500 ease-soft group-hover:rotate-45">
+                                <ArrowUpRight className="size-4" aria-hidden />
+                            </span>
+                        </a>
+                    </Magnetic>
+                    <a href="#kontak" className="border-b border-clay-200 pb-1 font-medium text-stone-50 transition-colors hover:border-stone-50">
+                        atau kirim pesan lewat formulir
+                    </a>
+                </Reveal>
+            </div>
+        </section>
+    );
+}

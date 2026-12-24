@@ -1,0 +1,64 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../../fonts.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* ——— Branding Lawang di panel admin ——— */
+:root {
+    --lawang-clay: #a9482a;
+    --lawang-ink: #1e2a23;
+    --lawang-brass: #c9a15b;
+    --lawang-stone: #faf7f2;
+}
+
+.lawang-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--lawang-ink);
+}
+.dark .lawang-brand {
+    color: var(--lawang-stone);
+}
+.lawang-brand__mark {
+    width: 1.45rem;
+    height: 1.8rem;
+    color: var(--lawang-clay);
+}
+.lawang-brand__name {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'opsz' 72;
+}
+
+/* Halaman login: latar hangat dengan lengkung khas */
+.fi-simple-layout {
+    background:
+        radial-gradient(60rem 40rem at 110% -10%, rgb(169 72 42 / 0.14), transparent 60%),
+        radial-gradient(40rem 30rem at -10% 110%, rgb(201 161 91 / 0.16), transparent 60%),
+        var(--lawang-stone);
+}
+.dark .fi-simple-layout {
+    background:
+        radial-gradient(60rem 40rem at 110% -10%, rgb(169 72 42 / 0.22), transparent 60%),
+        #141a16;
+}
+.fi-simple-main {
+    border-radius: 1.25rem;
+    box-shadow: 0 30px 80px -30px rgb(28 26 23 / 0.35);
+}
+.lawang-login-note {
+    margin-top: 0.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgb(107 97 83);
+}
+
+.fi-header-heading {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+}

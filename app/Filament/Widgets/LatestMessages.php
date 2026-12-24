@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Filament\Widgets;
+
+use App\Filament\Resources\ContactMessages\ContactMessageResource;
+use App\Models\ContactMessage;
+use Filament\Actions\Action;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Filament\Widgets\TableWidget;
+
+class LatestMessages extends TableWidget
+{
+    protected static ?int $sort = 2;
+
+    protected int|string|array $columnSpan = 'full';
+
+    protected static ?string $heading = 'Pesan terbaru';
+
+    public function table(Table $table): Table
+    {
+        return $table
+            ->query(ContactMessage::query()->latest()->limit(6))
+            ->paginated(false)
+            ->columns([
+                IconColumn::make('is_read')->label('')->boolean()
+                    ->trueIcon('heroicon-o-envelope-open')->falseIcon('heroicon-s-envelope')
+                    ->trueColor('gray')->falseColor('primary'),
+                TextColumn::make('name')->label('Nama')->weight('medium')->description(fn (ContactMessage $r) => $r->whatsapp),
+                TextColumn::make('service')->label('Layanan')->badge()->placeholder('—'),
+                TextColumn::make('message')->label('Pesan')->limit(70),
+                TextColumn::make('created_at')->label('Masuk')->since(),
+            ])
+            ->recordActions([
+                ContactMessageResource::replyWhatsappAction()->iconButton(),
+            ])
+            ->headerActions([
+                Action::make('all')->label('Lihat semua')->link()->url(ContactMessageResource::getUrl('index')),
+            ])
+            ->emptyStateHeading('Belum ada pesan masuk');
+    }
+}
