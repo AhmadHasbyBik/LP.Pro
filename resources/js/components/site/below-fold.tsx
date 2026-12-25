@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { HomeProps } from '@/types';
 import { About } from './about';
+import { Analisis } from './analisis';
 import { Contact } from './contact';
 import { Cta } from './cta';
 import { Faq } from './faq';
@@ -28,6 +29,7 @@ export default function BelowFold({ site, stats, services, process, portfolio, t
         <>
             <Stats stats={stats} site={site} />
             <About site={site} />
+            <Analisis services={services} />
             <Services services={services} site={site} />
             <Reservasi services={services} site={site} />
             <Portfolio items={portfolio.items} categories={portfolio.categories} />

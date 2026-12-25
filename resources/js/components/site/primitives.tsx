@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { cn, EASE } from '@/lib/utils';
 import type { ResponsiveImage } from '@/types';
 
@@ -217,6 +217,36 @@ export function PillReveal({
                 {children}
             </m.div>
         </m.div>
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* Sorotan kursor: isi --mx/--my untuk utility `spotlight`             */
+/* ------------------------------------------------------------------ */
+export function trackSpotlight(e: ReactPointerEvent<HTMLElement>) {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cahaya aurora di latar: gumpalan warna lembut yang melayang         */
+/* ------------------------------------------------------------------ */
+export function Aurora({ tone = 'light', className }: { tone?: 'light' | 'dark' | 'rose'; className?: string }) {
+    const colors =
+        tone === 'dark'
+            ? ['bg-rose-500/25', 'bg-gold-400/12', 'bg-rose-300/15']
+            : tone === 'rose'
+              ? ['bg-rose-300/45', 'bg-gold-300/30', 'bg-plum-800/40']
+              : ['bg-rose-200/60', 'bg-gold-200/45', 'bg-rose-100/80'];
+    return (
+        <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
+            <span className={cn('aurora top-[-12%] right-[-8%] size-[38rem] max-w-[90vw]', colors[0])} />
+            <span className={cn('aurora bottom-[-18%] left-[-10%] size-[32rem] max-w-[80vw]', colors[1])} style={{ animationDelay: '-7s', animationDuration: '26s' }} />
+            <span className={cn('aurora top-[30%] left-[35%] size-[24rem] max-w-[60vw]', colors[2])} style={{ animationDelay: '-13s', animationDuration: '30s' }} />
+        </div>
     );
 }
 

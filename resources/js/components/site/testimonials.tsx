@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cn, EASE, initials } from '@/lib/utils';
 import type { Site, Testimonial } from '@/types';
-import { Img, Reveal, SectionLabel, Stars, WordReveal } from './primitives';
+import { Aurora, Img, Reveal, SectionLabel, Stars, trackSpotlight, WordReveal } from './primitives';
 
 const AUTOPLAY_MS = 6500;
 
@@ -67,11 +67,12 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
     if (!items.length) return null;
 
     return (
-        <section id="testimoni" aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-stone-100">
-            <div className="container-x">
+        <section id="testimoni" aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-gradient-to-b from-stone-100 via-rose-50 to-stone-100">
+            <Aurora />
+            <div className="container-x relative z-[2]">
                 <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="06">Testimoni pasien</SectionLabel>
+                        <SectionLabel index="07">Testimoni pasien</SectionLabel>
                         <WordReveal id="testimoni-title" text="Cerita pasien, dengan kata-kata mereka sendiri." highlight="mereka sendiri." className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="flex items-end justify-between gap-6 lg:col-span-5 lg:justify-end" delay={0.1}>
@@ -83,10 +84,10 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                             </div>
                         )}
                         <div className="flex gap-2">
-                            <button type="button" onClick={() => go(-1)} aria-label="Testimoni sebelumnya" className="grid size-12 place-items-center rounded-full border border-stone-300 text-stone-900 transition-colors hover:border-plum-900 hover:bg-plum-900 hover:text-stone-50">
+                            <button type="button" onClick={() => go(-1)} aria-label="Testimoni sebelumnya" className="glass grid size-12 place-items-center rounded-full text-stone-900 transition-[color,background-color,transform] duration-300 hover:-translate-x-0.5 hover:bg-plum-900 hover:text-stone-50">
                                 <ArrowLeft className="size-5" aria-hidden />
                             </button>
-                            <button type="button" onClick={() => go(1)} aria-label="Testimoni berikutnya" className="grid size-12 place-items-center rounded-full border border-stone-300 text-stone-900 transition-colors hover:border-plum-900 hover:bg-plum-900 hover:text-stone-50">
+                            <button type="button" onClick={() => go(1)} aria-label="Testimoni berikutnya" className="glass grid size-12 place-items-center rounded-full text-stone-900 transition-[color,background-color,transform] duration-300 hover:translate-x-0.5 hover:bg-plum-900 hover:text-stone-50">
                                 <ArrowRight className="size-5" aria-hidden />
                             </button>
                         </div>
@@ -119,19 +120,20 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                                 aria-roledescription="slide"
                                 aria-label={`${i + 1} dari ${items.length}`}
                                 aria-hidden={i < index || i >= index + perView ? true : undefined}
+                                onPointerMove={trackSpotlight}
                                 className={cn(
-                                    'flex w-[86%] shrink-0 flex-col rounded-[2.25rem] p-8 transition-opacity duration-700 select-none sm:w-[calc(50%-0.625rem)] sm:p-10 lg:w-[calc(33.333%-0.84rem)]',
-                                    (i < index || i >= index + perView) && 'opacity-80',
-                                    i % 3 === 1 ? 'bg-plum-900 text-stone-50' : i % 3 === 2 ? 'bg-rose-50 ring-1 ring-rose-100' : 'bg-stone-50 ring-1 ring-stone-200',
+                                    'spotlight flex w-[86%] shrink-0 flex-col overflow-hidden rounded-[2.25rem] p-8 transition-[opacity,transform] duration-700 ease-soft select-none hover:-translate-y-1 sm:w-[calc(50%-0.625rem)] sm:p-10 lg:w-[calc(33.333%-0.84rem)]',
+                                    (i < index || i >= index + perView) && 'opacity-70',
+                                    i % 3 === 1 ? 'bg-gradient-to-br from-plum-800 to-plum-950 text-stone-50 shadow-[0_40px_80px_-40px_rgb(24_12_19/0.8)]' : 'glass',
                                 )}
                             >
                                 <span aria-hidden className={cn('font-display text-7xl leading-[0.6]', i % 3 === 1 ? 'text-gold-400' : 'text-rose-300')}>
                                     “
                                 </span>
-                                <blockquote className={cn('mt-4 font-display text-[1.3rem] leading-snug', i % 3 === 1 ? 'text-stone-50' : 'text-stone-900')}>
+                                <blockquote className={cn('mt-4 pb-6 font-display text-[1.3rem] leading-snug', i % 3 === 1 ? 'text-stone-50' : 'text-stone-900')}>
                                     {t.quote}
                                 </blockquote>
-                                <footer className={cn('mt-auto flex items-center gap-4 border-t pt-6', i % 3 === 1 ? 'border-stone-50/15' : 'border-stone-200')}>
+                                <footer className={cn('mt-auto flex items-center gap-4 border-t pt-6', i % 3 === 1 ? 'border-stone-50/15' : 'border-rose-200/60')}>
                                     <span className={cn('grid size-12 shrink-0 place-items-center overflow-hidden rounded-full text-sm font-semibold', i % 3 === 1 ? 'bg-gold-400 text-plum-950' : 'bg-rose-100 text-rose-700')}>
                                         {t.avatar ? <Img image={t.avatar} sizes="48px" alt="" /> : initials(t.name)}
                                     </span>
@@ -154,7 +156,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                         <div className="mt-10 flex items-center gap-2" aria-hidden>
                             {Array.from({ length: maxIndex + 1 }, (_, i) => (
                                 <button key={i} type="button" tabIndex={-1} onClick={() => setIndex(i)} className="group py-2">
-                                    <span className={cn('block h-[3px] rounded-full transition-all duration-500', i === index ? 'w-10 bg-rose-500' : 'w-5 bg-stone-300 group-hover:bg-stone-400')} />
+                                    <span className={cn('block h-[3px] rounded-full transition-all duration-500', i === index ? 'w-10 bg-gradient-to-r from-rose-400 to-rose-600' : 'w-5 bg-stone-300 group-hover:bg-stone-400')} />
                                 </button>
                             ))}
                         </div>

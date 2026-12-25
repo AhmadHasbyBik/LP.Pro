@@ -5,7 +5,7 @@ import { trackWhatsapp } from '@/lib/analytics';
 import { pilihPerawatan } from '@/lib/reservasi';
 import { cn, EASE, formatRupiah, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
-import { Img, Reveal, SectionLabel, ServiceIcon, WhatsappIcon, WordReveal } from './primitives';
+import { Aurora, Img, Reveal, SectionLabel, ServiceIcon, trackSpotlight, WhatsappIcon, WordReveal } from './primitives';
 
 function Price({ service, className }: { service: Service; className?: string }) {
     return (
@@ -24,7 +24,7 @@ function Actions({ service, site }: { service: Service; site: Site }) {
             <button
                 type="button"
                 onClick={() => pilihPerawatan(service.slug)}
-                className="group/btn inline-flex items-center gap-2 rounded-full bg-rose-500 py-2.5 pr-2.5 pl-5 text-sm font-semibold text-stone-50 transition-colors hover:bg-rose-600"
+                className="btn-sheen group/btn inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-rose-500 to-rose-600 py-2.5 pr-2.5 pl-5 text-sm font-semibold text-stone-50 shadow-[0_14px_30px_-14px_rgb(179_74_97/0.9)] transition-shadow hover:shadow-[0_18px_36px_-12px_rgb(179_74_97/1)]"
             >
                 <CalendarCheck className="size-4" aria-hidden />
                 Reservasi perawatan ini
@@ -38,7 +38,7 @@ function Actions({ service, site }: { service: Service; site: Site }) {
                     target="_blank"
                     rel="noopener"
                     onClick={() => trackWhatsapp('service_card', { service: service.title })}
-                    className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-stone-700 ring-1 ring-stone-300 transition-colors hover:text-rose-600 hover:ring-rose-300"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2.5 text-sm font-medium text-stone-700 ring-1 ring-stone-300 backdrop-blur-sm transition-colors hover:text-rose-600 hover:ring-rose-300"
                 >
                     <WhatsappIcon className="size-4" />
                     Tanya dulu
@@ -60,11 +60,12 @@ export function Services({ services, site }: { services: Service[]; site: Site }
     const active = services.find((s) => s.id === openId) ?? initial!;
 
     return (
-        <section id="perawatan" aria-labelledby="perawatan-title" className="section-y relative bg-stone-50">
-            <div className="container-x">
+        <section id="perawatan" aria-labelledby="perawatan-title" className="section-y relative overflow-hidden bg-stone-50">
+            <Aurora className="opacity-60" />
+            <div className="container-x relative z-[2]">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="02">Perawatan</SectionLabel>
+                        <SectionLabel index="03">Perawatan</SectionLabel>
                         <WordReveal
                             id="perawatan-title"
                             text="Perawatan yang disesuaikan dengan kulit Anda, bukan dengan tren."
@@ -80,47 +81,68 @@ export function Services({ services, site }: { services: Service[]; site: Site }
                 </div>
 
                 <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-14">
-                    {/* Foto kapsul yang mengikuti pilihan (desktop) */}
+                    {/* Foto organik yang mengikuti pilihan (desktop) */}
                     <div className="hidden lg:col-span-5 lg:block">
                         <div className="sticky top-28">
-                            <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-[999px] bg-rose-100">
-                                <AnimatePresence initial={false}>
-                                    <m.div
-                                        key={active.id}
-                                        className="absolute inset-0"
-                                        initial={{ opacity: 0, scale: 1.06 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        transition={{ duration: 0.7, ease: EASE }}
-                                    >
-                                        <Img image={active.image} sizes="30vw" />
-                                    </m.div>
-                                </AnimatePresence>
-                                <div className="absolute inset-x-0 bottom-0 flex justify-center pb-10">
-                                    <span className="inline-flex items-center gap-2 rounded-full bg-stone-50/90 px-4 py-2 text-sm font-medium text-stone-900 shadow-sm backdrop-blur-sm">
-                                        <ServiceIcon name={active.icon} className="size-4 text-rose-500" />
-                                        {active.title}
-                                    </span>
+                            <div className="relative mx-auto max-w-md">
+                                <div aria-hidden className="blob absolute -inset-5 bg-gradient-to-br from-rose-200/70 via-gold-100/60 to-transparent" style={{ animationDuration: '16s', animationDelay: '-5s' }} />
+                                <div className="blob relative aspect-[4/5] overflow-hidden bg-rose-100 shadow-[0_50px_90px_-50px_rgb(70_27_39/0.6)]">
+                                    <AnimatePresence initial={false}>
+                                        <m.div
+                                            key={active.id}
+                                            className="absolute inset-0"
+                                            initial={{ opacity: 0, scale: 1.12, filter: 'blur(10px)' }}
+                                            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                                            exit={{ opacity: 0, filter: 'blur(6px)' }}
+                                            transition={{ duration: 0.9, ease: EASE }}
+                                        >
+                                            <Img image={active.image} sizes="30vw" />
+                                        </m.div>
+                                    </AnimatePresence>
+                                    <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_0%,rgb(255_255_255/0.3),transparent_55%)]" />
                                 </div>
+                                {/* Kartu kaca: ringkasan perawatan aktif */}
+                                <div className="glass absolute -bottom-6 -left-6 min-w-[15rem] rounded-[1.75rem] p-5">
+                                    <AnimatePresence mode="wait" initial={false}>
+                                        <m.div key={active.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: EASE }}>
+                                            <p className="flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-rose-700 uppercase">
+                                                <ServiceIcon name={active.icon} className="size-3.5" />
+                                                {String(services.indexOf(active) + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+                                            </p>
+                                            <p className="mt-2 font-display text-xl leading-tight text-stone-900">{active.title}</p>
+                                            <Price service={active} className="mt-2 text-lg sm:text-xl" />
+                                        </m.div>
+                                    </AnimatePresence>
+                                </div>
+                                {active.priceNote && (
+                                    <span className="glass float-soft absolute top-10 -right-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-stone-800">
+                                        <Clock4 className="size-3.5 text-rose-500" aria-hidden />
+                                        {active.priceNote}
+                                    </span>
+                                )}
                             </div>
                         </div>
                     </div>
 
-                    <ul className="border-t border-stone-200 lg:col-span-7">
+                    <ul className="lg:col-span-7">
                         {services.map((service, i) => {
                             const open = service.id === openId;
                             const panelId = `perawatan-panel-${service.id}`;
                             return (
-                                <Reveal as="li" key={service.id} delay={(i % 4) * 0.06} className="border-b border-stone-200">
-                                    <h3>
+                                <Reveal as="li" key={service.id} delay={(i % 4) * 0.06} className="relative">
+                                    {/* Sorotan kaca yang meluncur ke perawatan yang dibuka */}
+                                    {open && <m.div layoutId="perawatan-aktif" aria-hidden className="glass absolute inset-0 -mx-3 rounded-[2rem] sm:-mx-5" transition={{ type: 'spring', stiffness: 260, damping: 32 }} />}
+                                    {!open && <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-stone-300 to-transparent" />}
+                                    <h3 className="relative">
                                         <button
                                             type="button"
                                             aria-expanded={open}
                                             aria-controls={panelId}
                                             onClick={() => setOpenId(open ? null : service.id)}
-                                            className="group flex w-full items-center gap-4 py-6 text-left sm:gap-6"
+                                            onPointerMove={trackSpotlight}
+                                            className="spotlight group -mx-3 flex w-[calc(100%+1.5rem)] items-center gap-4 rounded-[2rem] px-3 py-6 text-left sm:-mx-5 sm:w-[calc(100%+2.5rem)] sm:gap-6 sm:px-5"
                                         >
-                                            <span className={cn('grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-300', open ? 'bg-rose-500 text-stone-50' : 'bg-rose-50 text-rose-500 group-hover:bg-rose-100')}>
+                                            <span className={cn('grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-300', open ? 'bg-gradient-to-br from-rose-400 to-rose-600 text-stone-50 shadow-[0_10px_24px_-10px_rgb(179_74_97/0.9)]' : 'bg-rose-50 text-rose-500 group-hover:bg-rose-100')}>
                                                 <ServiceIcon name={service.icon} className="size-5" />
                                             </span>
                                             <span className="min-w-0 flex-1">
@@ -151,7 +173,7 @@ export function Services({ services, site }: { services: Service[]; site: Site }
                                                 animate={{ height: 'auto', opacity: 1 }}
                                                 exit={{ height: 0, opacity: 0 }}
                                                 transition={{ duration: 0.45, ease: EASE }}
-                                                className="overflow-hidden"
+                                                className="relative overflow-hidden"
                                             >
                                                 <div className="pb-8 sm:pl-[4.25rem]">
                                                     {service.image && (
@@ -164,7 +186,7 @@ export function Services({ services, site }: { services: Service[]; site: Site }
                                                     {service.features.length > 0 && (
                                                         <ul className="mt-4 flex flex-wrap gap-2 text-sm text-stone-700">
                                                             {service.features.map((f) => (
-                                                                <li key={f} className="rounded-full bg-rose-50 px-3 py-1 ring-1 ring-rose-100">
+                                                                <li key={f} className="rounded-full bg-white/70 px-3 py-1 ring-1 ring-rose-200/70">
                                                                     {f}
                                                                 </li>
                                                             ))}

@@ -6,14 +6,26 @@ import { track, trackWhatsapp } from '@/lib/analytics';
 import { formatTanggal, hariTersedia, PILIH_PERAWATAN_EVENT, sameDay, slotUntuk } from '@/lib/reservasi';
 import { cn, EASE, formatRupiah, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
-import { Reveal, SeruniMark, ServiceIcon, WhatsappIcon } from './primitives';
+import { Aurora, Reveal, SeruniMark, ServiceIcon, WhatsappIcon } from './primitives';
 
-function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+function Step({ n, title, done, children }: { n: number; title: string; done: boolean; children: ReactNode }) {
     return (
         <fieldset className="min-w-0">
             <legend className="flex items-center gap-3 text-sm font-semibold text-stone-900">
-                <span className="grid size-6 place-items-center rounded-full bg-rose-500 text-[0.7rem] text-stone-50">{n}</span>
+                <span
+                    className={cn(
+                        'grid size-7 place-items-center rounded-full text-[0.72rem] transition-all duration-500 ease-soft',
+                        done ? 'bg-gradient-to-br from-rose-400 to-rose-600 text-stone-50 shadow-[0_8px_18px_-8px_rgb(179_74_97/0.9)]' : 'bg-stone-100 text-stone-600 ring-1 ring-stone-300',
+                    )}
+                >
+                    <AnimatePresence mode="wait" initial={false}>
+                        <m.span key={done ? 'v' : 'n'} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.25 }}>
+                            {done ? <Check className="size-3.5" aria-hidden /> : n}
+                        </m.span>
+                    </AnimatePresence>
+                </span>
                 {title}
+                {done && <span className="sr-only">(sudah dipilih)</span>}
             </legend>
             <div className="mt-4">{children}</div>
         </fieldset>
@@ -67,13 +79,14 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
 
     return (
         <section id="reservasi" aria-labelledby="reservasi-title" className="grain relative overflow-hidden bg-plum-900 text-stone-50 section-y">
+            <Aurora tone="dark" />
             <div aria-hidden className="ripple pointer-events-none absolute -top-40 -left-40 size-[44rem] rounded-full text-gold-300/60 [mask-image:radial-gradient(circle,black_20%,transparent_70%)]" />
             <SeruniMark className="pointer-events-none absolute -right-28 -bottom-28 size-[30rem] text-stone-50/[0.04]" />
 
             <div className="container-x relative z-[2] grid gap-12 lg:grid-cols-12 lg:gap-10">
                 <Reveal className="min-w-0 lg:col-span-4">
                     <p className="flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.18em] text-gold-300 uppercase">
-                        <span className="font-display text-lg tracking-normal normal-case italic">03</span>
+                        <span className="font-display text-lg tracking-normal normal-case italic">04</span>
                         <span aria-hidden className="h-px w-10 bg-gold-400/70" />
                         Reservasi
                     </p>
@@ -104,11 +117,36 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                 <Reveal delay={0.1} className="min-w-0 lg:col-span-8">
                     <form
                         onSubmit={(e) => e.preventDefault()}
-                        className="rounded-[2rem] bg-stone-50 p-6 text-stone-900 shadow-[0_50px_100px_-50px_rgb(0_0_0/0.7)] sm:p-9"
+                        className="rounded-[2.25rem] bg-stone-50 p-6 text-stone-900 shadow-[0_50px_100px_-50px_rgb(0_0_0/0.7),0_0_0_1px_rgb(255_255_255/0.6),0_0_80px_-20px_rgb(179_74_97/0.35)] sm:p-9"
                         aria-describedby="reservasi-catatan"
                     >
+                        {/* Indikator langkah: tiap ruas terisi lembut saat pilihannya selesai */}
+                        <ol className="mb-9 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Kemajuan reservasi">
+                            {[
+                                { label: 'Perawatan', done: !!service },
+                                { label: 'Tanggal', done: !!day },
+                                { label: 'Jam', done: !!jam },
+                            ].map((st) => (
+                                <li key={st.label}>
+                                    <div className="relative h-1.5 overflow-hidden rounded-full bg-stone-200/80">
+                                        <m.div
+                                            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-rose-300 via-rose-500 to-gold-400"
+                                            initial={false}
+                                            animate={{ width: st.done ? '100%' : '0%' }}
+                                            transition={{ type: 'spring', stiffness: 110, damping: 22 }}
+                                        />
+                                    </div>
+                                    <p className={cn('mt-2.5 flex items-center gap-1.5 text-[0.68rem] font-semibold tracking-[0.14em] uppercase transition-colors duration-500', st.done ? 'text-rose-700' : 'text-stone-600')}>
+                                        {st.done && <Check className="size-3" aria-hidden />}
+                                        {st.label}
+                                        <span className="sr-only">{st.done ? ': sudah dipilih' : ': belum dipilih'}</span>
+                                    </p>
+                                </li>
+                            ))}
+                        </ol>
+
                         <div className="space-y-9">
-                            <Step n={1} title="Pilih perawatan">
+                            <Step n={1} title="Pilih perawatan" done={!!service}>
                                 <div className="flex flex-wrap gap-2">
                                     {services.map((s) => {
                                         const on = s.slug === slug;
@@ -119,22 +157,23 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                                 aria-pressed={on}
                                                 onClick={() => setSlug(s.slug)}
                                                 className={cn(
-                                                    'inline-flex items-center gap-2 rounded-full py-2 pr-4 pl-2.5 text-sm transition-colors duration-200',
-                                                    on ? 'bg-plum-900 text-stone-50' : 'bg-stone-100 text-stone-700 ring-1 ring-stone-200 hover:ring-rose-300',
+                                                    'relative inline-flex items-center gap-2 rounded-full py-2 pr-4 pl-2.5 text-sm transition-[color,box-shadow,transform] duration-300 active:scale-[0.97]',
+                                                    on ? 'text-stone-50' : 'bg-stone-100 text-stone-700 ring-1 ring-stone-200 hover:-translate-y-px hover:ring-rose-300',
                                                 )}
                                             >
-                                                <span className={cn('grid size-6 place-items-center rounded-full', on ? 'bg-rose-500' : 'bg-stone-50')}>
+                                                {on && <m.span layoutId="res-perawatan" className="absolute inset-0 rounded-full bg-gradient-to-br from-plum-800 to-plum-950 shadow-[0_12px_24px_-12px_rgb(24_12_19/0.8)]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                                                <span className={cn('relative grid size-6 place-items-center rounded-full transition-colors', on ? 'bg-rose-500' : 'bg-stone-50')}>
                                                     {on ? <Check className="size-3.5" aria-hidden /> : <ServiceIcon name={s.icon} className="size-3.5 text-rose-500" />}
                                                 </span>
-                                                {s.title}
+                                                <span className="relative">{s.title}</span>
                                             </button>
                                         );
                                     })}
                                 </div>
                             </Step>
 
-                            <Step n={2} title="Pilih tanggal">
-                                <div className="scrollbar-none -mx-6 flex snap-x gap-2 overflow-x-auto px-6 pb-1 sm:-mx-9 sm:px-9">
+                            <Step n={2} title="Pilih tanggal" done={!!day}>
+                                <div className="scrollbar-none -mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 py-2 sm:-mx-9 sm:scroll-px-9 sm:px-9">
                                     {days.map((d) => {
                                         const on = !!day && sameDay(d, day);
                                         return (
@@ -145,22 +184,23 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                                 aria-label={formatTanggal(d)}
                                                 onClick={() => setDay(d)}
                                                 className={cn(
-                                                    'flex w-[4.25rem] shrink-0 snap-start flex-col items-center rounded-full py-3 transition-colors duration-200',
-                                                    on ? 'bg-rose-500 text-stone-50' : 'bg-stone-100 text-stone-700 ring-1 ring-stone-200 hover:ring-rose-300',
+                                                    'relative flex w-[4.25rem] shrink-0 snap-start flex-col items-center rounded-full py-3 transition-[color,transform] duration-300 active:scale-[0.96]',
+                                                    on ? 'text-stone-50' : 'bg-stone-100 text-stone-700 ring-1 ring-stone-200 hover:-translate-y-0.5 hover:ring-rose-300',
                                                 )}
                                             >
-                                                <span className={cn('text-[0.68rem] font-semibold tracking-wide uppercase', on ? 'text-rose-100' : 'text-stone-500')}>
+                                                {on && <m.span layoutId="res-tanggal" className="absolute inset-0 rounded-full bg-gradient-to-b from-rose-400 to-rose-600 shadow-[0_8px_16px_-8px_rgb(179_74_97/0.9)]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                                                <span className={cn('relative text-[0.68rem] font-semibold tracking-wide uppercase', on ? 'text-rose-50' : 'text-stone-600')}>
                                                     {sameDay(d, now) ? 'Hari ini' : formatTanggal(d, { weekday: 'short' })}
                                                 </span>
-                                                <span className="mt-1 font-display text-2xl leading-none">{d.getDate()}</span>
-                                                <span className={cn('mt-1 text-[0.68rem]', on ? 'text-rose-100' : 'text-stone-500')}>{formatTanggal(d, { month: 'short' })}</span>
+                                                <span className="relative mt-1 font-display text-2xl leading-none">{d.getDate()}</span>
+                                                <span className={cn('relative mt-1 text-[0.68rem]', on ? 'text-rose-50' : 'text-stone-600')}>{formatTanggal(d, { month: 'short' })}</span>
                                             </button>
                                         );
                                     })}
                                 </div>
                             </Step>
 
-                            <Step n={3} title="Pilih jam">
+                            <Step n={3} title="Pilih jam" done={!!jam}>
                                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
                                     {slots.map((s) => {
                                         const on = s.label === jam;
@@ -172,13 +212,14 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                                 aria-pressed={on}
                                                 onClick={() => setJam(s.label)}
                                                 className={cn(
-                                                    'rounded-full py-2.5 text-sm tabular-nums transition-colors duration-200',
-                                                    on && 'bg-rose-500 font-semibold text-stone-50',
-                                                    !on && s.tersedia && 'bg-stone-100 text-stone-700 ring-1 ring-stone-200 hover:ring-rose-300',
-                                                    !s.tersedia && 'cursor-not-allowed text-stone-300 line-through',
+                                                    'relative rounded-full py-2.5 text-sm tabular-nums transition-[color,transform] duration-300',
+                                                    on && 'font-semibold text-stone-50',
+                                                    !on && s.tersedia && 'bg-stone-100 text-stone-700 ring-1 ring-stone-200 hover:-translate-y-px hover:ring-rose-300 active:scale-[0.96]',
+                                                    !s.tersedia && 'cursor-not-allowed text-stone-400 line-through',
                                                 )}
                                             >
-                                                {s.label}
+                                                {on && <m.span layoutId="res-jam" className="absolute inset-0 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 shadow-[0_10px_22px_-10px_rgb(179_74_97/0.95)]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+                                                <span className="relative">{s.label}</span>
                                             </button>
                                         );
                                     })}
@@ -202,7 +243,16 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                         </div>
 
                         {/* Ringkasan */}
-                        <div className="mt-9 flex flex-col gap-5 rounded-3xl bg-rose-50 p-5 ring-1 ring-rose-100 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                        <div
+                            className={cn(
+                                'relative mt-10 flex flex-col gap-5 overflow-hidden rounded-[1.75rem] p-5 transition-[background-color,box-shadow] duration-700 ease-soft sm:flex-row sm:items-center sm:justify-between sm:p-6',
+                                ready ? 'bg-gradient-to-br from-plum-800 to-plum-950 text-stone-50 shadow-[0_30px_60px_-30px_rgb(24_12_19/0.9)]' : 'bg-rose-50 ring-1 ring-rose-100',
+                            )}
+                        >
+                            {/* Sobekan tiket: dua lekuk di sisi kiri & kanan */}
+                            <span aria-hidden className="absolute top-1/2 -left-3 size-6 -translate-y-1/2 rounded-full bg-stone-50" />
+                            <span aria-hidden className="absolute top-1/2 -right-3 size-6 -translate-y-1/2 rounded-full bg-stone-50" />
+                            {ready && <span aria-hidden className="aurora -top-16 -right-10 size-48 bg-rose-500/40" />}
                             <AnimatePresence mode="wait" initial={false}>
                                 <m.div
                                     key={`${slug}-${day?.toDateString()}-${jam}`}
@@ -210,20 +260,21 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -6 }}
                                     transition={{ duration: 0.25, ease: EASE }}
-                                    className="min-w-0"
+                                    className="relative min-w-0"
                                     aria-live="polite"
                                 >
-                                    <p className="font-display text-lg leading-snug text-stone-900">{service ? service.title : 'Belum memilih perawatan'}</p>
-                                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
+                                    <p className={cn('text-[0.66rem] font-semibold tracking-[0.16em] uppercase', ready ? 'text-gold-300' : 'text-rose-700')}>{ready ? 'Siap dikirim' : 'Ringkasan reservasi'}</p>
+                                    <p className={cn('mt-1 font-display text-lg leading-snug sm:text-xl', ready ? 'text-stone-50' : 'text-stone-900')}>{service ? service.title : 'Belum memilih perawatan'}</p>
+                                    <p className={cn('mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm', ready ? 'text-stone-300' : 'text-stone-600')}>
                                         <span className="inline-flex items-center gap-1.5">
-                                            <CalendarDays className="size-3.5 text-rose-500" aria-hidden />
+                                            <CalendarDays className={cn('size-3.5', ready ? 'text-rose-300' : 'text-rose-500')} aria-hidden />
                                             {day ? formatTanggal(day) : 'Tanggal'}
                                         </span>
                                         <span className="inline-flex items-center gap-1.5">
-                                            <Clock4 className="size-3.5 text-rose-500" aria-hidden />
+                                            <Clock4 className={cn('size-3.5', ready ? 'text-rose-300' : 'text-rose-500')} aria-hidden />
                                             {jam ? `${jam} WIB` : 'Jam belum dipilih'}
                                         </span>
-                                        {service?.priceFrom && <span className="text-stone-500">· mulai {formatRupiah(service.priceFrom)}</span>}
+                                        {service?.priceFrom && <span className={ready ? 'text-gold-200' : 'text-stone-600'}>· mulai {formatRupiah(service.priceFrom)}</span>}
                                     </p>
                                 </m.div>
                             </AnimatePresence>
@@ -236,7 +287,7 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                         trackWhatsapp('reservasi', { service: service?.title });
                                         track('reservasi_kirim', { service: service?.title, jam });
                                     }}
-                                    className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-rose-500 py-3 pr-3 pl-6 font-semibold text-stone-50 transition-colors hover:bg-rose-600"
+                                    className="btn-sheen group relative inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 py-3 pr-3 pl-6 font-semibold text-stone-50 shadow-[0_16px_34px_-14px_rgb(207_108_127/0.95)] transition-shadow hover:shadow-[0_20px_40px_-12px_rgb(207_108_127/1)]"
                                 >
                                     <WhatsappIcon className="size-4" />
                                     Kirim reservasi
@@ -245,7 +296,7 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                     </span>
                                 </a>
                             ) : (
-                                <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-stone-200 px-6 py-3.5 text-sm font-medium text-stone-500" aria-disabled="true">
+                                <span className="relative inline-flex shrink-0 items-center justify-center rounded-full bg-stone-200/80 px-6 py-3.5 text-sm font-medium text-stone-600" aria-disabled="true">
                                     {!service ? 'Pilih perawatan dulu' : !jam ? 'Pilih jam dulu' : 'WhatsApp belum diatur'}
                                 </span>
                             )}

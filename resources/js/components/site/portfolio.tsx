@@ -3,7 +3,7 @@ import { Expand } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { cn, EASE } from '@/lib/utils';
 import type { PortfolioItem } from '@/types';
-import { Img, Reveal, SectionLabel, WordReveal } from './primitives';
+import { Aurora, Img, Reveal, SectionLabel, WordReveal } from './primitives';
 
 // Lightbox baru dimuat saat dibutuhkan (code-splitting).
 const Lightbox = lazy(() => import('./lightbox'));
@@ -45,15 +45,16 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
     const tabs = ['Semua', ...categories];
 
     return (
-        <section id="galeri" aria-labelledby="galeri-title" className="section-y relative bg-stone-50">
-            <div className="container-x">
+        <section id="galeri" aria-labelledby="galeri-title" className="section-y relative overflow-hidden bg-stone-50">
+            <Aurora className="opacity-50" />
+            <div className="container-x relative z-[2]">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="min-w-0 lg:col-span-6">
-                        <SectionLabel index="04">Galeri klinik</SectionLabel>
+                        <SectionLabel index="05">Galeri klinik</SectionLabel>
                         <WordReveal id="galeri-title" text="Ruang yang tenang, alat yang terawat, tangan yang terlatih." highlight="tenang," className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="min-w-0 lg:col-span-6 lg:flex lg:justify-end" delay={0.1}>
-                        <div role="group" aria-label="Filter kategori" className="scrollbar-none -mx-5 flex gap-1 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+                        <div role="group" aria-label="Filter kategori" className="scrollbar-none -mx-5 flex gap-1 overflow-x-auto px-5 pb-1 sm:glass sm:mx-0 sm:flex-wrap sm:rounded-full sm:p-1.5">
                             {tabs.map((tab) => {
                                 const active = filter === tab;
                                 const count = tab === 'Semua' ? items.length : items.filter((i) => i.category === tab).length;
@@ -65,7 +66,7 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
                                         aria-pressed={active}
                                         className={cn('relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300', active ? 'text-stone-50' : 'text-stone-600 hover:text-stone-900')}
                                     >
-                                        {active && <m.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-plum-900" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
+                                        {active && <m.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-gradient-to-br from-plum-800 to-plum-950 shadow-[0_10px_24px_-12px_rgb(24_12_19/0.8)]" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}
                                         <span className="relative">
                                             {tab}
                                             <sup className={cn('ml-1 text-[0.65rem]', active ? 'text-gold-300' : 'text-stone-400')}>{count}</sup>
@@ -97,7 +98,7 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
                                                 animate={{ opacity: 1, scale: 1 }}
                                                 exit={{ opacity: 0, scale: 0.96 }}
                                                 transition={{ duration: 0.5, ease: EASE }}
-                                                className="group relative overflow-hidden rounded-2xl bg-rose-100 sm:rounded-[1.75rem]"
+                                                className="group relative overflow-hidden rounded-2xl bg-rose-100 shadow-[0_30px_60px_-40px_rgb(70_27_39/0.55)] transition-[border-radius,box-shadow] duration-700 ease-soft hover:rounded-[2.5rem] hover:shadow-[0_40px_70px_-36px_rgb(70_27_39/0.65)] sm:rounded-[1.75rem]"
                                             >
                                                 <button
                                                     type="button"
@@ -119,7 +120,7 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
                                                                 <span className="mt-0.5 hidden text-sm text-stone-300 sm:block">{[item.location, item.year].filter(Boolean).join(' · ')}</span>
                                                             )}
                                                         </span>
-                                                        <span className="hidden size-10 shrink-0 place-items-center rounded-full bg-stone-50/15 backdrop-blur-sm sm:grid">
+                                                        <span className="glass-dark hidden size-10 shrink-0 place-items-center rounded-full transition-transform duration-500 ease-soft group-hover:scale-110 sm:grid">
                                                             <Expand className="size-4" aria-hidden />
                                                         </span>
                                                     </figcaption>

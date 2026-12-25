@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
 import { whatsappUrl } from '@/lib/utils';
 import type { Site } from '@/types';
-import { Magnetic, Reveal, WhatsappIcon, WordReveal } from './primitives';
+import { Aurora, Magnetic, Reveal, WhatsappIcon, WordReveal } from './primitives';
 
 /** Motif riak konsentris (tetes serum di permukaan air): latar khas brand */
 function Ripples() {
@@ -26,9 +26,18 @@ export function Cta({ site }: { site: Site }) {
 
     return (
         <section ref={ref} aria-labelledby="cta-title" className="grain relative overflow-hidden bg-rose-600 text-stone-50">
+            <Aurora tone="rose" />
             <m.div style={{ y }} className="absolute inset-x-0 -inset-y-[10%] text-rose-200">
                 <Ripples />
             </m.div>
+            {/* Riak yang berdenyut dari tengah: tetes serum */}
+            <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 size-[40rem] -translate-x-1/2 -translate-y-1/2">
+                {[0, 2, 4].map((d) => (
+                    <span key={d} className="ripple-breathe absolute inset-0 rounded-full border border-rose-100/40" style={{ animationDelay: `${d}s` }} />
+                ))}
+            </div>
+            <div aria-hidden className="blob pointer-events-none absolute -top-24 -right-24 size-[26rem] bg-gradient-to-br from-rose-400/50 to-transparent blur-2xl" />
+            <div aria-hidden className="blob pointer-events-none absolute -bottom-32 -left-20 size-[22rem] bg-gradient-to-tr from-gold-300/25 to-transparent blur-2xl" style={{ animationDelay: '-8s' }} />
             <div className="container-x relative z-[2] flex flex-col items-start py-24 sm:py-32 lg:items-center lg:py-40 lg:text-center">
                 <Reveal>
                     <p className="flex items-center gap-3 text-[0.8rem] font-medium tracking-[0.18em] text-rose-100 uppercase">
@@ -54,7 +63,7 @@ export function Cta({ site }: { site: Site }) {
                             target={wa ? '_blank' : undefined}
                             rel="noopener"
                             onClick={() => wa && trackWhatsapp('cta_banner')}
-                            className="group inline-flex items-center gap-3 rounded-full bg-stone-50 py-3 pr-3 pl-6 text-base font-semibold text-rose-700 shadow-[0_24px_50px_-20px_rgb(70_27_39/0.6)] transition-colors hover:bg-gold-200"
+                            className="btn-sheen group inline-flex items-center gap-3 rounded-full bg-stone-50 py-3 pr-3 pl-6 text-base font-semibold text-rose-700 shadow-[0_24px_50px_-20px_rgb(70_27_39/0.6)] transition-colors hover:bg-gold-200"
                         >
                             <WhatsappIcon className="size-5" />
                             {site.cta.buttonLabel}
