@@ -21,8 +21,13 @@ Lupa password? Klik *Lupa kata sandi?* di halaman login. Tautan reset akan dikir
 
 Setelah masuk, Anda melihat:
 
-- **Ringkasan**: jumlah pesan baru, layanan, foto portofolio, dan testimoni yang tampil.
-- **Pesan terbaru** dari formulir kontak.
+- **Sapaan** berisi jumlah pesan yang belum dibaca, dengan tombol cepat **Buka pesan**,
+  **Tambah karya**, dan **Ubah hero**.
+- **Angka ringkas**: jumlah pesan baru, layanan, foto portofolio, dan testimoni yang tampil.
+- **Pesan masuk**: grafik jumlah pesan per hari selama 14 hari terakhir.
+- **Layanan paling diminati**: dihitung dari pilihan pengunjung di formulir, 90 hari terakhir.
+- **Pesan terbaru** dari formulir kontak. Klik ikon hijau untuk membalas lewat WhatsApp.
+- **Kelengkapan situs**: isian penting yang belum diisi. Klik **Lengkapi** untuk membukanya.
 
 Tombol **Lihat Situs** di kanan atas membuka website di tab baru, berguna untuk
 mengecek hasil perubahan.

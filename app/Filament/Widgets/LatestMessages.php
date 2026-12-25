@@ -12,25 +12,25 @@ use Filament\Widgets\TableWidget;
 
 class LatestMessages extends TableWidget
 {
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 4;
 
-    protected int|string|array $columnSpan = 'full';
+    protected int|string|array $columnSpan = ['default' => 'full', 'lg' => 2];
 
     protected static ?string $heading = 'Pesan terbaru';
 
     public function table(Table $table): Table
     {
         return $table
-            ->query(ContactMessage::query()->latest()->limit(6))
+            ->query(ContactMessage::query()->latest()->limit(5))
             ->paginated(false)
             ->columns([
-                IconColumn::make('is_read')->label('')->boolean()
+                IconColumn::make('is_read')->label('')->boolean()->visibleFrom('sm')
                     ->trueIcon('heroicon-o-envelope-open')->falseIcon('heroicon-s-envelope')
                     ->trueColor('gray')->falseColor('primary'),
                 TextColumn::make('name')->label('Nama')->weight('medium')->description(fn (ContactMessage $r) => $r->whatsapp),
-                TextColumn::make('service')->label('Layanan')->badge()->placeholder('—'),
-                TextColumn::make('message')->label('Pesan')->limit(70),
-                TextColumn::make('created_at')->label('Masuk')->since(),
+                TextColumn::make('service')->label('Layanan')->badge()->placeholder('—')->visibleFrom('sm'),
+                TextColumn::make('message')->label('Pesan')->limit(60)->lineClamp(2)->wrap()->visibleFrom('md'),
+                TextColumn::make('created_at')->label('Masuk')->since()->color('gray')->grow(false),
             ])
             ->recordActions([
                 ContactMessageResource::replyWhatsappAction()->iconButton(),

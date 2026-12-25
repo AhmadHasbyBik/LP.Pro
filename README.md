@@ -60,6 +60,7 @@ Lalu:
 php artisan key:generate
 touch database/database.sqlite
 php artisan migrate --seed       # tabel + akun admin + konten contoh
+                                 # (APP_ENV=local juga mengisi pesan contoh di Kotak Masuk)
 php artisan storage:link
 npm run build                    # atau `npm run dev` saat mengembangkan
 php artisan serve

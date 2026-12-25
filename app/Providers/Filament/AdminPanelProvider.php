@@ -2,8 +2,13 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard;
 use App\Filament\Widgets\LatestMessages;
+use App\Filament\Widgets\MessagesChart;
+use App\Filament\Widgets\PopularServices;
+use App\Filament\Widgets\SiteChecklist;
 use App\Filament\Widgets\SiteOverview;
+use App\Filament\Widgets\WelcomeBanner;
 use App\Models\SiteSetting;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
@@ -11,13 +16,11 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Width;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -40,7 +43,19 @@ class AdminPanelProvider extends PanelProvider
             ->passwordReset()
             ->colors([
                 // Terakota brand Lawang
-                'primary' => Color::hex('#A9482A'),
+                'primary' => [
+                    50 => '#fbf1ec',
+                    100 => '#f5dccf',
+                    200 => '#ebb9a1',
+                    300 => '#e39a7c',
+                    400 => '#cf6d4b',
+                    500 => '#a9482a',
+                    600 => '#8f3a21',
+                    700 => '#722e1b',
+                    800 => '#552315',
+                    900 => '#3a180e',
+                    950 => '#260f08',
+                ],
                 'gray' => Color::Stone,
                 'success' => Color::hex('#3F6B4E'),
                 'warning' => Color::hex('#C9A15B'),
@@ -78,9 +93,12 @@ class AdminPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->widgets([
-                AccountWidget::class,
+                WelcomeBanner::class,
                 SiteOverview::class,
+                MessagesChart::class,
+                PopularServices::class,
                 LatestMessages::class,
+                SiteChecklist::class,
             ])
             ->middleware([
                 DisableBladeIconComponents::class,
