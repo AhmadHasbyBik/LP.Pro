@@ -17,7 +17,7 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
             <div className="container-x grid gap-14 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                     <div className="lg:sticky lg:top-32">
-                        <SectionLabel index="05">Cara membeli</SectionLabel>
+                        <SectionLabel index="06">Cara membeli</SectionLabel>
                         <WordReveal
                             id="cara-membeli-title"
                             text="Dari survei sampai terima kunci, didampingi di setiap langkah."

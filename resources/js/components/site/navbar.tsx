@@ -1,4 +1,4 @@
-import { AnimatePresence, m } from 'framer-motion';
+import { AnimatePresence, m, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useActiveSection } from '@/hooks/use-active-section';
@@ -10,6 +10,7 @@ import { Logo, RoofMark, SocialIcon } from './primitives';
 
 export const NAV_ITEMS = [
     { id: 'kawasan', label: 'Kawasan' },
+    { id: 'peta-kawasan', label: 'Siteplan' },
     { id: 'tipe-unit', label: 'Tipe Unit' },
     { id: 'simulasi', label: 'Simulasi KPR' },
     { id: 'galeri', label: 'Galeri' },
@@ -26,6 +27,8 @@ export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsRea
     const toggleRef = useRef<HTMLButtonElement>(null);
     const firstLinkRef = useRef<HTMLAnchorElement>(null);
     useScrollLock(open);
+    const { scrollYProgress } = useScroll();
+    const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 24);
@@ -128,6 +131,12 @@ export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsRea
                         </button>
                     </div>
                 </nav>
+                {/* Penanda progres gulir halaman */}
+                <m.span
+                    aria-hidden
+                    style={{ scaleX: progress }}
+                    className={cn('absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-pine-600 via-pine-400 to-sun-400 transition-opacity duration-500', scrolled && !open ? 'opacity-100' : 'opacity-0')}
+                />
             </header>
 
             <AnimatePresence>

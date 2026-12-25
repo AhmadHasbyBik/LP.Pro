@@ -238,27 +238,68 @@
     appearance: none;
     height: 0.5rem;
     border-radius: 999px;
-    background: linear-gradient(to right, var(--color-pine-500) var(--fill, 50%), var(--color-stone-200) var(--fill, 50%));
+    background:
+        linear-gradient(to right, var(--color-pine-600), var(--color-pine-400) var(--fill, 50%), var(--color-stone-200) var(--fill, 50%));
     cursor: pointer;
     &::-webkit-slider-thumb {
         appearance: none;
-        width: 1.5rem;
-        height: 1.5rem;
+        width: 1.7rem;
+        height: 1.7rem;
         border-radius: 999px;
-        background: var(--color-stone-50);
+        background: radial-gradient(circle, var(--color-sun-400) 0 28%, var(--color-stone-50) 31%);
         border: 2px solid var(--color-pine-600);
-        box-shadow: 0 6px 16px -6px rgb(19 47 36 / 0.6);
-        transition: transform 0.2s var(--ease-soft);
+        box-shadow: 0 8px 18px -6px rgb(19 47 36 / 0.6), 0 0 0 0 rgb(245 199 106 / 0.45);
+        transition: transform 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
     }
     &::-moz-range-thumb {
-        width: 1.5rem;
-        height: 1.5rem;
+        width: 1.7rem;
+        height: 1.7rem;
         border-radius: 999px;
-        background: var(--color-stone-50);
+        background: radial-gradient(circle, var(--color-sun-400) 0 28%, var(--color-stone-50) 31%);
         border: 2px solid var(--color-pine-600);
-        box-shadow: 0 6px 16px -6px rgb(19 47 36 / 0.6);
+        box-shadow: 0 8px 18px -6px rgb(19 47 36 / 0.6);
+    }
+    &:hover::-webkit-slider-thumb {
+        box-shadow: 0 8px 18px -6px rgb(19 47 36 / 0.6), 0 0 0 7px rgb(245 199 106 / 0.3);
     }
     &:active::-webkit-slider-thumb {
         transform: scale(1.12);
+    }
+    &:focus-visible {
+        outline-offset: 8px;
+    }
+}
+
+/* Chip melayang di hero: naik-turun pelan */
+.float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+}
+@keyframes float-slow {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Pita tipe unit di kaki hero */
+.marquee-track {
+    animation: hero-marquee 46s linear infinite;
+}
+@keyframes hero-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+.marquee-pause:hover .marquee-track,
+.marquee-pause:focus-within .marquee-track {
+    animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .float-slow {
+        animation: none !important;
     }
 }

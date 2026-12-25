@@ -287,6 +287,39 @@ export function Counter({ value, decimals = 0, className }: { value: number; dec
 }
 
 /* ------------------------------------------------------------------ */
+/* Angka yang "bergulir" halus ke nilai baru (kalkulator)              */
+/* ------------------------------------------------------------------ */
+export function AnimatedNumber({ value, format, className }: { value: number; format: (n: number) => string; className?: string }) {
+    const reduce = useReducedMotion();
+    const [display, setDisplay] = useState(value);
+    const current = useRef(value);
+
+    useEffect(() => {
+        if (reduce) {
+            current.current = value;
+            setDisplay(value);
+            return;
+        }
+        const controls = animate(current.current, value, {
+            duration: 0.7,
+            ease: EASE,
+            onUpdate: (v) => {
+                current.current = v;
+                setDisplay(v);
+            },
+        });
+        return () => controls.stop();
+    }, [value, reduce]);
+
+    return (
+        <span className={cn('tabular-nums', className)}>
+            <span className="sr-only">{format(value)}</span>
+            <span aria-hidden>{format(display)}</span>
+        </span>
+    );
+}
+
+/* ------------------------------------------------------------------ */
 /* Ikon layanan (subset lucide agar bundel kecil)                      */
 /* ------------------------------------------------------------------ */
 const SERVICE_ICONS: Record<string, LucideIcon> = {

@@ -136,6 +136,26 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
                 <p className="text-xs font-semibold tracking-[0.14em] text-sun-300 uppercase">{item.category}</p>
                 <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em]">{item.title}</h2>
                 {(item.location || item.year) && <p className="mt-1 text-sm text-stone-400">{[item.location, item.year].filter(Boolean).join(' · ')}</p>}
+                {items.length > 1 && (
+                    <ul className="scrollbar-none mx-auto mt-4 flex max-w-full gap-2 overflow-x-auto px-1 py-1 sm:justify-center" aria-label="Pilih foto">
+                        {items.map((it, i) => (
+                            <li key={it.id} className="shrink-0">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setDirection(i > index ? 1 : -1);
+                                        onIndexChange(i);
+                                    }}
+                                    aria-label={`Foto ${i + 1}: ${it.title}`}
+                                    aria-current={i === index ? 'true' : undefined}
+                                    className={`block h-12 w-16 overflow-hidden rounded-lg ring-2 transition-[opacity,box-shadow] duration-300 sm:h-14 sm:w-20 ${i === index ? 'opacity-100 ring-sun-400' : 'opacity-50 ring-transparent hover:opacity-90'}`}
+                                >
+                                    {it.image && <img src={it.image.src} srcSet={it.image.srcset ?? undefined} sizes="80px" alt="" loading="lazy" className="h-full w-full object-cover" />}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                )}
                 <p className="mt-3 hidden text-xs text-stone-500 sm:block">Gunakan ← → untuk berpindah, Esc untuk menutup</p>
             </div>
         </m.div>

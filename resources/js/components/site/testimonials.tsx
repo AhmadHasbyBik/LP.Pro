@@ -71,7 +71,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
             <div className="container-x">
                 <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="06">Kata penghuni</SectionLabel>
+                        <SectionLabel index="07">Kata penghuni</SectionLabel>
                         <WordReveal id="testimoni-title" text="Cerita keluarga yang sudah pulang ke rumah barunya." highlight="pulang" className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="flex items-end justify-between gap-6 lg:col-span-5 lg:justify-end" delay={0.1}>

@@ -1,21 +1,21 @@
 {
-  "_observers-CFsFHyJZ.js": {
-    "file": "assets/observers-CFsFHyJZ.js",
+  "_observers-BdSWdxq3.js": {
+    "file": "assets/observers-BdSWdxq3.js",
     "name": "observers",
     "imports": [
       "resources/js/app.tsx"
     ]
   },
-  "_use-scroll-lock-C8q5mRUb.js": {
-    "file": "assets/use-scroll-lock-C8q5mRUb.js",
+  "_use-scroll-lock-DTu43uso.js": {
+    "file": "assets/use-scroll-lock-DTu43uso.js",
     "name": "use-scroll-lock",
     "imports": [
-      "_observers-CFsFHyJZ.js",
+      "_observers-BdSWdxq3.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-D3bw5URs.css",
+    "file": "assets/app-BvzhvNLe.css",
     "name": "app",
     "names": [
       "app.css"
@@ -33,7 +33,7 @@
     "isEntry": true
   },
   "resources/js/app.tsx": {
-    "file": "assets/app-CP2Q5mY_.js",
+    "file": "assets/app-DwcHgEtL.js",
     "name": "app",
     "src": "resources/js/app.tsx",
     "isEntry": true,
@@ -43,49 +43,50 @@
     ]
   },
   "resources/js/components/site/below-fold.tsx": {
-    "file": "assets/below-fold-BxOd7bTW.js",
+    "file": "assets/below-fold-RkOBZX2n.js",
     "name": "below-fold",
     "src": "resources/js/components/site/below-fold.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_use-scroll-lock-C8q5mRUb.js",
+      "_use-scroll-lock-DTu43uso.js",
       "resources/js/app.tsx",
       "resources/js/pages/home.tsx",
-      "_observers-CFsFHyJZ.js"
+      "_observers-BdSWdxq3.js"
     ],
     "dynamicImports": [
       "resources/js/components/site/lightbox.tsx"
     ]
   },
   "resources/js/components/site/lightbox.tsx": {
-    "file": "assets/lightbox-Cv3Y4oZe.js",
+    "file": "assets/lightbox-BOHOZd6s.js",
     "name": "lightbox",
     "src": "resources/js/components/site/lightbox.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_use-scroll-lock-C8q5mRUb.js",
+      "_use-scroll-lock-DTu43uso.js",
+      "resources/js/components/site/below-fold.tsx",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/lib/motion-features.ts": {
-    "file": "assets/motion-features-CWYNA3gX.js",
+    "file": "assets/motion-features-OiwQnL9s.js",
     "name": "motion-features",
     "src": "resources/js/lib/motion-features.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_observers-CFsFHyJZ.js",
+      "_observers-BdSWdxq3.js",
       "resources/js/app.tsx"
     ]
   },
   "resources/js/pages/home.tsx": {
-    "file": "assets/home-BvKsdnTp.js",
+    "file": "assets/home-Cpueyjfi.js",
     "name": "home",
     "src": "resources/js/pages/home.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_use-scroll-lock-C8q5mRUb.js",
+      "_use-scroll-lock-DTu43uso.js",
       "resources/js/app.tsx",
-      "_observers-CFsFHyJZ.js"
+      "_observers-BdSWdxq3.js"
     ],
     "dynamicImports": [
       "resources/js/components/site/below-fold.tsx"

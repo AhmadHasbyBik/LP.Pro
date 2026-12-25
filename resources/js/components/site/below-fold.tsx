@@ -8,6 +8,7 @@ import { Kpr } from './kpr';
 import { Portfolio } from './portfolio';
 import { Process } from './process';
 import { Services } from './services';
+import { SitePlan } from './siteplan';
 import { Stats } from './stats';
 import { Testimonials } from './testimonials';
 
@@ -28,6 +29,7 @@ export default function BelowFold({ site, stats, services, process, portfolio, t
         <>
             <Stats stats={stats} site={site} />
             <About site={site} />
+            <SitePlan services={services} portfolio={portfolio.items} site={site} />
             <Services services={services} site={site} />
             <Kpr services={services} site={site} />
             <Portfolio items={portfolio.items} categories={portfolio.categories} />

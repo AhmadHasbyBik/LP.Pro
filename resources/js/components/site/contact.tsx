@@ -115,7 +115,7 @@ export function Contact({ site, services }: { site: Site; services: Service[] })
         <section id="kontak" aria-labelledby="kontak-title" className="section-y relative bg-stone-100">
             <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-5">
-                    <SectionLabel index="08">Kunjungi kami</SectionLabel>
+                    <SectionLabel index="09">Kunjungi kami</SectionLabel>
                     <WordReveal id="kontak-title" text="Lihat rumah contohnya langsung, kami temani." highlight="langsung," className="mt-6 font-display text-display-md text-stone-900" />
                     <Reveal delay={0.1}>
                         <p className="mt-6 max-w-md text-stone-600">Pilih tipe unit dan jadwal yang Anda mau. Marketing kami konfirmasi lewat WhatsApp di hari yang sama, termasuk untuk kunjungan akhir pekan.</p>

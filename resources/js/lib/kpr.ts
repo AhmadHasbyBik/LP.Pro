@@ -45,3 +45,24 @@ export function cheapestUnit(services: Service[]): Service | null {
 export function roundCicilan(value: number): number {
     return Math.round(value / 100_000) * 100_000;
 }
+
+/** Rincian pembayaran per tahun (anuitas): porsi pokok vs bunga. */
+export function jadwalTahunan(pokok: number, bungaTahunan: number, tenorTahun: number): { tahun: number; pokok: number; bunga: number }[] {
+    const r = bungaTahunan / 100 / 12;
+    const cicilan = cicilanKpr(pokok, bungaTahunan, tenorTahun);
+    let sisa = pokok;
+    const out: { tahun: number; pokok: number; bunga: number }[] = [];
+    for (let tahun = 1; tahun <= tenorTahun; tahun++) {
+        let p = 0;
+        let b = 0;
+        for (let bulan = 0; bulan < 12; bulan++) {
+            const bungaBulan = sisa * r;
+            const pokokBulan = Math.min(sisa, cicilan - bungaBulan);
+            b += bungaBulan;
+            p += pokokBulan;
+            sisa -= pokokBulan;
+        }
+        out.push({ tahun, pokok: p, bunga: b });
+    }
+    return out;
+}

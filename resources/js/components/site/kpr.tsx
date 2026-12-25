@@ -3,10 +3,10 @@ import { ArrowUpRight, Info } from 'lucide-react';
 import { useEffect, useId, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { track, trackWhatsapp } from '@/lib/analytics';
-import { cicilanKpr, isUnitPrice, KPR_DEFAULT, KPR_LIMIT, PILIH_UNIT_EVENT } from '@/lib/kpr';
+import { cicilanKpr, isUnitPrice, jadwalTahunan, KPR_DEFAULT, KPR_LIMIT, PILIH_UNIT_EVENT } from '@/lib/kpr';
 import { cn, EASE, formatHarga, formatRupiah, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
-import { Reveal, SectionLabel, WhatsappIcon, WordReveal } from './primitives';
+import { AnimatedNumber, Reveal, SectionLabel, WhatsappIcon, WordReveal } from './primitives';
 
 /** Batas cicilan yang umum dipakai bank: sekitar 1/3 penghasilan bersih. */
 const RASIO_CICILAN = 1 / 3;
@@ -25,12 +25,133 @@ function Control({ label, value, children, htmlFor }: { label: string; value: Re
     );
 }
 
-function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+function Row({ label, value, format = formatRupiah, prefix = '', suffix = '', strong = false }: { label: string; value: number; format?: (n: number) => string; prefix?: string; suffix?: string; strong?: boolean }) {
     return (
         <div className="flex items-baseline justify-between gap-4 py-2.5">
             <dt className="text-sm text-stone-400">{label}</dt>
-            <dd className={cn('text-right tabular-nums', strong ? 'font-bold text-stone-50' : 'font-medium text-stone-200')}>{value}</dd>
+            <dd className={cn('text-right tabular-nums', strong ? 'font-bold text-stone-50' : 'font-medium text-stone-200')}>
+                {prefix}
+                <AnimatedNumber value={value} format={format} />
+                {suffix}
+            </dd>
         </div>
+    );
+}
+
+/** Total yang dibayar selama masa KPR: uang muka + pokok + bunga. */
+function TotalCost({ uangMuka, pokok, bunga }: { uangMuka: number; pokok: number; bunga: number }) {
+    const total = uangMuka + pokok + bunga || 1;
+    const parts = [
+        { key: 'dp', label: 'Uang muka', value: uangMuka, color: '#45413a' },
+        { key: 'pokok', label: 'Pokok', value: pokok, color: SERI.pokok },
+        { key: 'bunga', label: 'Bunga', value: bunga, color: SERI.bunga },
+    ];
+    return (
+        <div className="mt-10 rounded-2xl bg-stone-100 p-5 ring-1 ring-stone-200 lg:mt-auto">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="text-sm font-semibold text-stone-800">Total yang dibayar sampai lunas</p>
+                <p className="text-xl font-bold tracking-[-0.03em] text-stone-900">
+                    <AnimatedNumber value={total} format={formatHarga} />
+                </p>
+            </div>
+            <div className="mt-4 flex h-3 gap-[2px] overflow-hidden rounded-full" aria-hidden>
+                {parts.map((p) => (
+                    <m.span key={p.key} className="block h-full first:rounded-l-full last:rounded-r-full" style={{ backgroundColor: p.color }} initial={false} animate={{ width: `${(p.value / total) * 100}%` }} transition={{ duration: 0.6, ease: EASE }} />
+                ))}
+            </div>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-stone-600">
+                {parts.map((p) => (
+                    <li key={p.key} className="flex items-center gap-1.5">
+                        <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: p.color }} aria-hidden />
+                        {p.label} <strong className="font-semibold text-stone-900 tabular-nums">{formatHarga(Math.round(p.value / 100_000) * 100_000)}</strong>
+                        <span className="text-stone-500 tabular-nums">({Math.round((p.value / total) * 100)}%)</span>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+/** Warna seri grafik (lolos uji beda warna & buta warna di latar gelap). */
+const SERI = { pokok: '#258a55', bunga: '#cf8f2a' };
+
+/**
+ * Grafik batang bertumpuk: berapa bagian cicilan tiap tahun yang membayar
+ * pokok vs bunga. Arahkan kursor / ketuk batang untuk melihat angkanya.
+ */
+function YearlyChart({ pokok, bunga, tenor }: { pokok: number; bunga: number; tenor: number }) {
+    const data = useMemo(() => jadwalTahunan(pokok, bunga, tenor), [pokok, bunga, tenor]);
+    const [hover, setHover] = useState<number | null>(null);
+    const shown = data[Math.min(hover ?? 0, data.length - 1)];
+    if (!data.length || !shown) return null;
+    const total = shown.pokok + shown.bunga || 1;
+    const rp = (n: number) => formatHarga(Math.round(n / 100_000) * 100_000);
+
+    return (
+        <figure className="mt-8">
+            <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <span className="text-xs font-semibold tracking-[0.14em] text-stone-400 uppercase">Porsi cicilan per tahun</span>
+                <span className="text-xs text-stone-300 tabular-nums" aria-live="polite">
+                    Tahun {shown.tahun}: pokok <strong className="font-semibold text-stone-50">{Math.round((shown.pokok / total) * 100)}%</strong> · bunga{' '}
+                    <strong className="font-semibold text-stone-50">{Math.round((shown.bunga / total) * 100)}%</strong>
+                </span>
+            </figcaption>
+            <div className="mt-3 flex h-28 items-stretch gap-[2px]" onPointerLeave={() => setHover(null)} aria-hidden>
+                {data.map((d, i) => {
+                    const pBunga = (d.bunga / (d.pokok + d.bunga || 1)) * 100;
+                    const active = (hover ?? 0) === i;
+                    return (
+                        <div
+                            key={d.tahun}
+                            onPointerEnter={() => setHover(i)}
+                            onPointerDown={() => setHover(i)}
+                            className={cn('flex flex-1 cursor-crosshair flex-col gap-[2px] transition-opacity duration-200', hover !== null && !active && 'opacity-45')}
+                        >
+                            <m.span
+                                className="block rounded-t-[4px]"
+                                style={{ backgroundColor: SERI.bunga }}
+                                initial={false}
+                                animate={{ height: `${pBunga}%` }}
+                                transition={{ duration: 0.6, ease: EASE, delay: i * 0.012 }}
+                            />
+                            <span className="block flex-1" style={{ backgroundColor: SERI.pokok }} />
+                        </div>
+                    );
+                })}
+            </div>
+            <div className="mt-2 flex justify-between text-[0.7rem] text-stone-500 tabular-nums" aria-hidden>
+                <span>Tahun 1</span>
+                <span>Tahun {tenor}</span>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-stone-300">
+                <span className="flex items-center gap-1.5">
+                    <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: SERI.pokok }} aria-hidden /> Pokok {rp(shown.pokok)} di tahun {shown.tahun}
+                </span>
+                <span className="flex items-center gap-1.5">
+                    <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: SERI.bunga }} aria-hidden /> Bunga {rp(shown.bunga)}
+                </span>
+            </div>
+            {/* Versi tabel untuk pembaca layar */}
+            <table className="sr-only">
+                <caption>Rincian pembayaran per tahun</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Tahun</th>
+                        <th scope="col">Pokok</th>
+                        <th scope="col">Bunga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {data.map((d) => (
+                        <tr key={d.tahun}>
+                            <th scope="row">{d.tahun}</th>
+                            <td>{formatRupiah(Math.round(d.pokok))}</td>
+                            <td>{formatRupiah(Math.round(d.bunga))}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </figure>
     );
 }
 
@@ -62,7 +183,6 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
     const totalBayar = cicilan * tenor * 12;
     const totalBunga = Math.max(0, totalBayar - pokok);
     const penghasilan = cicilan / RASIO_CICILAN;
-    const porsiPokok = totalBayar > 0 ? (pokok / totalBayar) * 100 : 100;
     const bulat = (n: number) => formatRupiah(Math.round(n / 1000) * 1000);
 
     const pesan = [
@@ -79,7 +199,7 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
             <div className="container-x">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="03">Simulasi KPR</SectionLabel>
+                        <SectionLabel index="04">Simulasi KPR</SectionLabel>
                         <WordReveal id="simulasi-title" text="Hitung cicilannya dulu, baru putuskan dengan tenang." highlight="tenang." className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
@@ -89,7 +209,7 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
 
                 <div className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-12">
                     {/* Masukan */}
-                    <Reveal className="rounded-[1.75rem] bg-stone-50 p-6 ring-1 ring-stone-200 sm:p-9 lg:col-span-7">
+                    <Reveal className="flex flex-col rounded-[1.75rem] bg-stone-50 p-6 ring-1 ring-stone-200 sm:p-9 lg:col-span-7">
                         <fieldset>
                             <legend className="text-sm font-semibold text-stone-800">Tipe unit</legend>
                             <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -170,40 +290,28 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
                                 </div>
                             </Control>
                         </div>
+                        <TotalCost uangMuka={uangMuka} pokok={pokok} bunga={totalBunga} />
                     </Reveal>
 
                     {/* Hasil */}
                     <Reveal delay={0.1} className="siteplan-light flex flex-col rounded-[1.75rem] bg-night-900 p-6 text-stone-50 sm:p-9 lg:col-span-5">
                         <p className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">Perkiraan cicilan</p>
                         <p className="mt-3 text-[clamp(2.5rem,1.8rem+2.6vw,3.75rem)] leading-none font-bold tracking-[-0.05em] tabular-nums" aria-live="polite">
-                            {bulat(cicilan)}
+                            <AnimatedNumber value={Math.round(cicilan / 1000) * 1000} format={formatRupiah} />
                             <span className="ml-1 text-base font-medium tracking-normal text-stone-400">/bulan</span>
                         </p>
                         <p className="mt-2 text-sm text-stone-400">
                             selama {tenor} tahun · {unit.title}
                         </p>
 
-                        {/* Komposisi total pembayaran: pokok vs bunga */}
-                        <div className="mt-8">
-                            <div className="flex h-2.5 overflow-hidden rounded-full bg-stone-50/10" aria-hidden>
-                                <m.span className="h-full bg-pine-400" animate={{ width: `${porsiPokok}%` }} transition={{ duration: 0.6, ease: EASE }} />
-                                <span className="h-full flex-1 bg-sun-400" />
-                            </div>
-                            <div className="mt-2.5 flex justify-between text-xs text-stone-400">
-                                <span className="flex items-center gap-1.5">
-                                    <span className="size-2 rounded-full bg-pine-400" aria-hidden /> Pokok {formatHarga(pokok)}
-                                </span>
-                                <span className="flex items-center gap-1.5">
-                                    <span className="size-2 rounded-full bg-sun-400" aria-hidden /> Bunga {formatHarga(totalBunga)}
-                                </span>
-                            </div>
-                        </div>
+                        <YearlyChart pokok={pokok} bunga={bunga} tenor={tenor} />
 
                         <dl className="mt-6 divide-y divide-stone-50/10 border-y border-stone-50/10">
-                            <Row label="Harga unit" value={formatRupiah(harga)} />
-                            <Row label={`Uang muka ${dp}%`} value={formatRupiah(uangMuka)} />
-                            <Row label="Pokok pinjaman" value={formatRupiah(pokok)} strong />
-                            <Row label="Penghasilan disarankan" value={`≥ ${bulat(penghasilan)}/bln`} />
+                            <Row label="Harga unit" value={harga} />
+                            <Row label={`Uang muka ${dp}%`} value={uangMuka} />
+                            <Row label="Pokok pinjaman" value={pokok} strong />
+                            <Row label="Total bunga" value={totalBunga} format={formatHarga} />
+                            <Row label="Penghasilan disarankan" value={Math.round(penghasilan / 1000) * 1000} prefix="≥ " suffix="/bln" />
                         </dl>
 
                         <a

@@ -49,7 +49,7 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
             <div className="container-x">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="min-w-0 lg:col-span-6">
-                        <SectionLabel index="04">Galeri kawasan</SectionLabel>
+                        <SectionLabel index="05">Galeri kawasan</SectionLabel>
                         <WordReveal id="galeri-title" text="Lihat suasananya dulu sebelum datang survei." highlight="suasananya" className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="min-w-0 lg:col-span-6 lg:flex lg:justify-end" delay={0.1}>
@@ -111,7 +111,7 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
                                                     <div style={{ aspectRatio: item.image?.width && item.image.height ? `${item.image.width} / ${item.image.height}` : '4 / 5' }}>
                                                         <Img image={item.image} alt={item.image?.alt === item.title ? '' : undefined} sizes="(min-width: 1024px) 30vw, 48vw" className="transition-transform duration-[1.2s] ease-soft group-hover:scale-[1.04]" />
                                                     </div>
-                                                    <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-night-950/80 via-night-950/30 to-transparent p-3 pt-12 text-stone-50 sm:p-5 sm:pt-16 transition-opacity duration-500 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+                                                    <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-night-950/80 via-night-950/30 to-transparent p-3 pt-12 text-stone-50 sm:p-5 sm:pt-16 transition-[opacity,transform] duration-500 ease-soft sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
                                                         <span>
                                                             <span className="hidden text-xs font-semibold tracking-[0.14em] text-sun-300 uppercase sm:block">{item.category}</span>
                                                             <span className="block text-[0.95rem] leading-tight font-bold tracking-[-0.02em] sm:mt-1 sm:text-xl">{item.title}</span>

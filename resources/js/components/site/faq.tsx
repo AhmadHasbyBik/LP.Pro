@@ -58,7 +58,7 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
             <div className="container-x grid gap-14 lg:grid-cols-12">
                 <div className="lg:col-span-4">
                     <div className="lg:sticky lg:top-32">
-                        <SectionLabel index="07">FAQ</SectionLabel>
+                        <SectionLabel index="08">FAQ</SectionLabel>
                         <WordReveal id="faq-title" text="Yang sering ditanyakan sebelum booking." highlight="booking." className="mt-6 font-display text-display-md text-stone-900" />
                         <Reveal delay={0.1} className="mt-8 rounded-2xl bg-pine-50 p-6 ring-1 ring-pine-100">
                             <p className="font-medium text-stone-900">Pertanyaan Anda tidak ada di sini?</p>
