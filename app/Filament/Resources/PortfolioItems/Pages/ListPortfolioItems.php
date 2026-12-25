@@ -12,6 +12,6 @@ class ListPortfolioItems extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah Foto')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah Foto'))->icon('heroicon-o-plus')];
     }
 }

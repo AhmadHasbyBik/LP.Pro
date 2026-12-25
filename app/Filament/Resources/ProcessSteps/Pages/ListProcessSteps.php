@@ -12,6 +12,6 @@ class ListProcessSteps extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah Langkah')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah Langkah'))->icon('heroicon-o-plus')];
     }
 }

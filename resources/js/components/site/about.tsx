@@ -1,3 +1,4 @@
+import { bagian, tr } from '@/lib/i18n';
 import type { Site } from '@/types';
 import { Img, PillReveal, Reveal, SectionLabel, trackSpotlight, WordReveal } from './primitives';
 
@@ -7,7 +8,7 @@ export function About({ site }: { site: Site }) {
     const paragraphs = (about.body ?? '').split(/\n\s*\n/).filter(Boolean);
 
     return (
-        <section id="tentang" aria-labelledby="tentang-title" className="section-y relative overflow-hidden">
+        <section id={bagian('tentang')} aria-labelledby="tentang-title" className="section-y relative overflow-hidden">
             {/* Tahun berdiri sebagai elemen visual besar */}
             {about.foundedYear && (
                 <p
@@ -33,7 +34,7 @@ export function About({ site }: { site: Site }) {
                 </div>
 
                 <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
-                    <SectionLabel index="01">{about.eyebrow || 'Tentang klinik'}</SectionLabel>
+                    <SectionLabel index="01">{about.eyebrow || tr('Tentang klinik')}</SectionLabel>
                     <WordReveal
                         id="tentang-title"
                         text={about.title ?? site.name}

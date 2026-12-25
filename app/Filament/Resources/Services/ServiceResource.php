@@ -2,12 +2,11 @@
 
 namespace App\Filament\Resources\Services;
 
-use App\Filament\Resources\Services\Pages;
-use App\Models\Service;
+use App\Filament\Concerns\LabelTerjemahan;
 use App\Filament\Support\Fields;
+use App\Models\Service;
+use App\Support\Lokal;
 use BackedEnum;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
@@ -21,12 +20,14 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 use UnitEnum;
 
 class ServiceResource extends Resource
 {
+    use LabelTerjemahan;
+
     protected static ?string $model = Service::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSquares2x2;
@@ -61,23 +62,23 @@ class ServiceResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->columns(3)->components([
-            Section::make('Informasi perawatan')->columnSpan(2)->schema([
-                TextInput::make('title')->label('Nama perawatan')->required()->maxLength(80),
-                Textarea::make('summary')->label('Ringkasan (1–2 kalimat)')->rows(2)->maxLength(300)->required(),
-                TagsInput::make('features')->label('Poin yang didapat')
-                    ->placeholder('Ketik lalu tekan Enter')
-                    ->helperText('3–4 poin singkat, mis. "Ekstraksi steril", "Masker penenang".'),
+            Section::make(__('Informasi perawatan'))->columnSpan(2)->schema([
+                TextInput::make('title')->label(__('Nama perawatan'))->required()->maxLength(80),
+                Textarea::make('summary')->label(__('Ringkasan (1–2 kalimat)'))->rows(2)->maxLength(300)->required(),
+                TagsInput::make('features')->label(__('Poin yang didapat'))
+                    ->placeholder(__('Ketik lalu tekan Enter'))
+                    ->helperText(__('3–4 poin singkat, mis. "Ekstraksi steril", "Masker penenang".')),
                 Grid::make(3)->schema([
-                    TextInput::make('price_from')->label('Harga mulai (Rp)')->numeric()->prefix('Rp')
-                        ->helperText('Kosongkan bila harga ditentukan setelah konsultasi.'),
-                    TextInput::make('price_unit')->label('Satuan')->placeholder('/sesi')->maxLength(40),
-                    TextInput::make('price_note')->label('Durasi')->placeholder('60 menit')->helperText('Tampil di samping nama perawatan.'),
+                    TextInput::make('price_from')->label(__('Harga mulai (Rp)'))->numeric()->prefix(Lokal::simbolUang())
+                        ->helperText(__('Kosongkan bila harga ditentukan setelah konsultasi.')),
+                    TextInput::make('price_unit')->label(__('Satuan'))->placeholder('/sesi')->maxLength(40),
+                    TextInput::make('price_note')->label(__('Durasi'))->placeholder(__('60 menit'))->helperText(__('Tampil di samping nama perawatan.')),
                 ]),
             ]),
-            Section::make('Tampilan')->columnSpan(1)->schema([
-                Select::make('icon')->label('Ikon')->options(self::ICONS)->native(false)->searchable(),
-                Fields::image('image', 'perawatan', ['1:1' => '1:1', '4:5' => '4:5', '4:3' => '4:3', 'Bebas' => null])->label('Foto (opsional)'),
-                Toggle::make('is_featured')->label('Tandai "Paling diminati"')->helperText('Perawatan ini terbuka lebih dulu di daftar. Disarankan hanya satu.'),
+            Section::make(__('Tampilan'))->columnSpan(1)->schema([
+                Select::make('icon')->label(__('Ikon'))->options(array_map(fn (string $label) => __($label), self::ICONS))->native(false)->searchable(),
+                Fields::image('image', 'perawatan', ['1:1' => '1:1', '4:5' => '4:5', '4:3' => '4:3', 'Bebas' => null])->label(__('Foto (opsional)')),
+                Toggle::make('is_featured')->label(__('Tandai "Paling diminati"'))->helperText(__('Perawatan ini terbuka lebih dulu di daftar. Disarankan hanya satu.')),
                 Fields::visible(),
             ]),
         ]);
@@ -87,13 +88,13 @@ class ServiceResource extends Resource
     {
         return Fields::sortableTable($table)
             ->columns([
-                ImageColumn::make('image')->label('Foto')->disk('public')->height(48),
-                TextColumn::make('title')->label('Perawatan')->searchable()->weight('medium')
-                    ->description(fn (Service $record) => \Illuminate\Support\Str::limit($record->summary, 70)),
-                TextColumn::make('price_from')->label('Mulai dari')
-                    ->formatStateUsing(fn ($state, Service $record) => 'Rp'.number_format((int) $state, 0, ',', '.').($record->price_unit ? ' '.$record->price_unit : ''))
-                    ->placeholder('Hubungi kami'),
-                IconColumn::make('is_featured')->label('Unggulan')->boolean(),
+                ImageColumn::make('image')->label(__('Foto'))->disk('public')->height(48),
+                TextColumn::make('title')->label(__('Perawatan'))->searchable()->weight('medium')
+                    ->description(fn (Service $record) => Str::limit($record->summary, 70)),
+                TextColumn::make('price_from')->label(__('Mulai dari'))
+                    ->formatStateUsing(fn ($state, Service $record) => Lokal::uang((int) $state).($record->price_unit ? ' '.$record->price_unit : ''))
+                    ->placeholder(__('Hubungi kami')),
+                IconColumn::make('is_featured')->label(__('Unggulan'))->boolean(),
                 Fields::visibleColumn(),
             ])
             ->filters([Fields::visibleFilter()]);

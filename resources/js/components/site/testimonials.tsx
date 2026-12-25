@@ -2,6 +2,7 @@ import { animate, m, useMotionValue, useReducedMotion } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { bagian, LOKAL, tr } from '@/lib/i18n';
 import { cn, EASE, initials } from '@/lib/utils';
 import type { Site, Testimonial } from '@/types';
 import { Aurora, Img, Reveal, SectionLabel, Stars, trackSpotlight, WordReveal } from './primitives';
@@ -67,27 +68,27 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
     if (!items.length) return null;
 
     return (
-        <section id="testimoni" aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-gradient-to-b from-stone-100 via-rose-50 to-stone-100">
+        <section id={bagian('testimoni')} aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-gradient-to-b from-stone-100 via-rose-50 to-stone-100">
             <Aurora />
             <div className="container-x relative z-[2]">
                 <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="07">Testimoni pasien</SectionLabel>
-                        <WordReveal id="testimoni-title" text="Cerita pasien, dengan kata-kata mereka sendiri." highlight="mereka sendiri." className="mt-6 font-display text-display-md text-stone-900" />
+                        <SectionLabel index="07">{tr('Testimoni pasien')}</SectionLabel>
+                        <WordReveal id="testimoni-title" text={tr('Cerita pasien, dengan kata-kata mereka sendiri.')} highlight={tr('mereka sendiri.')} className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="flex items-end justify-between gap-6 lg:col-span-5 lg:justify-end" delay={0.1}>
                         {site.rating && (
                             <div className="lg:mr-auto lg:ml-12">
-                                <p className="font-display text-5xl leading-none tracking-tight text-stone-900">{site.rating.value.toLocaleString('id-ID')}</p>
+                                <p className="font-display text-5xl leading-none tracking-tight text-stone-900">{site.rating.value.toLocaleString(LOKAL)}</p>
                                 <Stars value={site.rating.value} className="mt-2" />
-                                {site.rating.count && <p className="mt-1 text-sm text-stone-500">{site.rating.count} ulasan Google</p>}
+                                {site.rating.count && <p className="mt-1 text-sm text-stone-500">{site.rating.count}{' '}{tr('ulasan Google')}</p>}
                             </div>
                         )}
                         <div className="flex gap-2">
-                            <button type="button" onClick={() => go(-1)} aria-label="Testimoni sebelumnya" className="glass grid size-12 place-items-center rounded-full text-stone-900 transition-[color,background-color,transform] duration-300 hover:-translate-x-0.5 hover:bg-plum-900 hover:text-stone-50">
+                            <button type="button" onClick={() => go(-1)} aria-label={tr('Testimoni sebelumnya')} className="glass grid size-12 place-items-center rounded-full text-stone-900 transition-[color,background-color,transform] duration-300 hover:-translate-x-0.5 hover:bg-plum-900 hover:text-stone-50">
                                 <ArrowLeft className="size-5" aria-hidden />
                             </button>
-                            <button type="button" onClick={() => go(1)} aria-label="Testimoni berikutnya" className="glass grid size-12 place-items-center rounded-full text-stone-900 transition-[color,background-color,transform] duration-300 hover:translate-x-0.5 hover:bg-plum-900 hover:text-stone-50">
+                            <button type="button" onClick={() => go(1)} aria-label={tr('Testimoni berikutnya')} className="glass grid size-12 place-items-center rounded-full text-stone-900 transition-[color,background-color,transform] duration-300 hover:translate-x-0.5 hover:bg-plum-900 hover:text-stone-50">
                                 <ArrowRight className="size-5" aria-hidden />
                             </button>
                         </div>
@@ -98,7 +99,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                     className="mt-14 [clip-path:inset(-4rem_-100vw_-4rem_0)] lg:mt-16"
                     role="region"
                     aria-roledescription="carousel"
-                    aria-label="Testimoni pasien"
+                    aria-label={tr('Testimoni pasien')}
                     onPointerEnter={() => setPaused(true)}
                     onPointerLeave={() => setPaused(false)}
                     onFocusCapture={() => setPaused(true)}
@@ -118,7 +119,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                             <article
                                 key={t.id}
                                 aria-roledescription="slide"
-                                aria-label={`${i + 1} dari ${items.length}`}
+                                aria-label={tr('{0} dari {1}', i + 1, items.length)}
                                 aria-hidden={i < index || i >= index + perView ? true : undefined}
                                 onPointerMove={trackSpotlight}
                                 className={cn(
@@ -145,7 +146,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                                 </footer>
                                 <div className="mt-6 min-h-6">
                                     {t.project && (
-                                        <p className={cn('text-xs tracking-[0.12em] uppercase', i % 3 === 1 ? 'text-gold-300' : 'text-stone-500')}>Perawatan: {t.project}</p>
+                                        <p className={cn('text-xs tracking-[0.12em] uppercase', i % 3 === 1 ? 'text-gold-300' : 'text-stone-500')}>{tr('Perawatan:')}{' '}{t.project}</p>
                                     )}
                                 </div>
                             </article>

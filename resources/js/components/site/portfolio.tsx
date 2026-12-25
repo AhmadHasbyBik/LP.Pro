@@ -1,6 +1,7 @@
 import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
 import { Expand } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE } from '@/lib/utils';
 import type { PortfolioItem } from '@/types';
 import { Aurora, Img, Reveal, SectionLabel, WordReveal } from './primitives';
@@ -33,31 +34,31 @@ function distribute(items: PortfolioItem[], cols: number): PortfolioItem[][] {
 }
 
 export function Portfolio({ items, categories }: { items: PortfolioItem[]; categories: string[] }) {
-    const [filter, setFilter] = useState<string>('Semua');
+    const [filter, setFilter] = useState<string>(tr('Semua'));
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const lastTrigger = useRef<HTMLButtonElement | null>(null);
     const cols = useColumnCount();
 
-    const filtered = useMemo(() => (filter === 'Semua' ? items : items.filter((i) => i.category === filter)), [items, filter]);
+    const filtered = useMemo(() => (filter === tr('Semua') ? items : items.filter((i) => i.category === filter)), [items, filter]);
     const columns = useMemo(() => distribute(filtered, cols), [filtered, cols]);
 
     if (!items.length) return null;
-    const tabs = ['Semua', ...categories];
+    const tabs = [tr('Semua'), ...categories];
 
     return (
-        <section id="galeri" aria-labelledby="galeri-title" className="section-y relative overflow-hidden bg-stone-50">
+        <section id={bagian('galeri')} aria-labelledby="galeri-title" className="section-y relative overflow-hidden bg-stone-50">
             <Aurora className="opacity-50" />
             <div className="container-x relative z-[2]">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="min-w-0 lg:col-span-6">
-                        <SectionLabel index="05">Galeri klinik</SectionLabel>
-                        <WordReveal id="galeri-title" text="Ruang yang tenang, alat yang terawat, tangan yang terlatih." highlight="tenang," className="mt-6 font-display text-display-md text-stone-900" />
+                        <SectionLabel index="05">{tr('Galeri klinik')}</SectionLabel>
+                        <WordReveal id="galeri-title" text={tr('Ruang yang tenang, alat yang terawat, tangan yang terlatih.')} highlight={tr('tenang,')} className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="min-w-0 lg:col-span-6 lg:flex lg:justify-end" delay={0.1}>
-                        <div role="group" aria-label="Filter kategori" className="scrollbar-none -mx-5 flex gap-1 overflow-x-auto px-5 pb-1 sm:glass sm:mx-0 sm:flex-wrap sm:rounded-full sm:p-1.5">
+                        <div role="group" aria-label={tr('Filter kategori')} className="scrollbar-none -mx-5 flex gap-1 overflow-x-auto px-5 pb-1 sm:glass sm:mx-0 sm:flex-wrap sm:rounded-full sm:p-1.5">
                             {tabs.map((tab) => {
                                 const active = filter === tab;
-                                const count = tab === 'Semua' ? items.length : items.filter((i) => i.category === tab).length;
+                                const count = tab === tr('Semua') ? items.length : items.filter((i) => i.category === tab).length;
                                 return (
                                     <button
                                         key={tab}
@@ -79,7 +80,7 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
                 </div>
 
                 <p className="sr-only" aria-live="polite">
-                    Menampilkan {filtered.length} foto{filter !== 'Semua' ? ` kategori ${filter}` : ''}.
+                    {tr('Menampilkan')}{' '}{filtered.length}{' '}{tr('foto')}{filter !== tr('Semua') ? tr(' kategori {0}', filter) : ''}.
                 </p>
 
                 <LayoutGroup>
@@ -107,7 +108,7 @@ export function Portfolio({ items, categories }: { items: PortfolioItem[]; categ
                                                         setOpenIndex(index);
                                                     }}
                                                     className="block w-full cursor-zoom-in text-left"
-                                                    aria-label={`Perbesar foto: ${item.title}`}
+                                                    aria-label={tr('Perbesar foto: {0}', item.title)}
                                                 >
                                                     <div style={{ aspectRatio: item.image?.width && item.image.height ? `${item.image.width} / ${item.image.height}` : '4 / 5' }}>
                                                         <Img image={item.image} alt={item.image?.alt === item.title ? '' : undefined} sizes="(min-width: 1024px) 30vw, 48vw" className="transition-transform duration-[1.2s] ease-soft group-hover:scale-[1.04]" />

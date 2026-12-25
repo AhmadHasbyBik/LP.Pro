@@ -6,6 +6,7 @@ use App\Filament\Resources\ContactMessages\ContactMessageResource;
 use App\Filament\Resources\Heroes\HeroResource;
 use App\Filament\Resources\PortfolioItems\PortfolioItemResource;
 use App\Models\ContactMessage;
+use App\Support\Lokal;
 use Filament\Widgets\Widget;
 
 /**
@@ -24,17 +25,17 @@ class WelcomeBanner extends Widget
     /** @return array<string, mixed> */
     protected function getViewData(): array
     {
-        $now = now('Asia/Jakarta');
+        $now = now(config('app.timezone'));
 
         return [
             'greeting' => match (true) {
-                $now->hour < 11 => 'Selamat pagi',
-                $now->hour < 15 => 'Selamat siang',
-                $now->hour < 18 => 'Selamat sore',
-                default => 'Selamat malam',
+                $now->hour < (Lokal::inggris() ? 12 : 11) => __('Selamat pagi'),
+                $now->hour < 15 => __('Selamat siang'),
+                $now->hour < 18 => __('Selamat sore'),
+                default => __('Selamat malam'),
             },
             'name' => auth()->user()?->name,
-            'date' => $now->locale('id')->translatedFormat('l, j F Y'),
+            'date' => $now->locale(app()->getLocale())->translatedFormat(Lokal::inggris() ? 'l, F j, Y' : 'l, j F Y'),
             'unread' => ContactMessage::unreadCount(),
             'messagesUrl' => ContactMessageResource::getUrl('index'),
             'photoUrl' => PortfolioItemResource::getUrl('create'),

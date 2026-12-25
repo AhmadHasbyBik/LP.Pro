@@ -1,7 +1,8 @@
 import { AnimatePresence, m } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { MessageCircle, Plus } from 'lucide-react';
 import { useId, useState } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE, whatsappUrl } from '@/lib/utils';
 import type { Faq as FaqItem, Site } from '@/types';
 import { Aurora, Reveal, SectionLabel, WhatsappIcon, WordReveal } from './primitives';
@@ -51,7 +52,7 @@ function Item({ faq, open, onToggle, index }: { faq: FaqItem; open: boolean; onT
 export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
     const [open, setOpen] = useState<number | null>(0);
     if (!faqs.length) return null;
-    const wa = whatsappUrl(site.whatsappNumber, `Halo ${site.name}, saya punya pertanyaan:`);
+    const wa = whatsappUrl(site.whatsappNumber, tr('Halo {0}, saya punya pertanyaan:', site.name));
 
     return (
         <section id="faq" aria-labelledby="faq-title" className="section-y relative overflow-hidden bg-stone-50">
@@ -60,14 +61,19 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
                 <div className="lg:col-span-4">
                     <div className="lg:sticky lg:top-32">
                         <SectionLabel index="08">FAQ</SectionLabel>
-                        <WordReveal id="faq-title" text="Yang sering ditanyakan sebelum perawatan pertama." highlight="perawatan pertama." className="mt-6 font-display text-display-md text-stone-900" />
+                        <WordReveal id="faq-title" text={tr('Yang sering ditanyakan sebelum perawatan pertama.')} highlight={tr('perawatan pertama.')} className="mt-6 font-display text-display-md text-stone-900" />
                         <Reveal delay={0.1} className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-plum-800 to-plum-950 p-6 text-stone-50 shadow-[0_30px_60px_-30px_rgb(24_12_19/0.8)]">
                             <span aria-hidden className="aurora -top-16 -right-16 size-48 bg-rose-500/35" />
-                            <p className="relative font-display text-xl">Pertanyaan Anda tidak ada di sini?</p>
-                            <p className="relative mt-2 text-sm text-stone-300">Admin kami membalas di jam praktik. Untuk keluhan kulit, sertakan foto agar dokter bisa memberi arahan awal.</p>
+                            <p className="relative font-display text-xl">{tr('Pertanyaan Anda tidak ada di sini?')}</p>
+                            <p className="relative mt-2 text-sm text-stone-300">{tr('Admin kami membalas di jam praktik. Untuk keluhan kulit, sertakan foto agar dokter bisa memberi arahan awal.')}</p>
                             {wa && (
                                 <a href={wa} target="_blank" rel="noopener" onClick={() => trackWhatsapp('faq')} className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-stone-50 px-4 py-2.5 text-sm font-semibold text-plum-900 transition-colors hover:bg-rose-100">
-                                    <WhatsappIcon className="size-4" /> Tanya langsung via WhatsApp
+                                    <WhatsappIcon className="size-4" />{' '}{tr('Tanya langsung via WhatsApp')}
+                                </a>
+                            )}
+                            {!wa && (
+                                <a href={`#${bagian('kontak')}`} className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-stone-50 px-4 py-2.5 text-sm font-semibold text-plum-900 transition-colors hover:bg-rose-100">
+                                    <MessageCircle className="size-4" /> {tr('Hubungi kami')}
                                 </a>
                             )}
                         </Reveal>

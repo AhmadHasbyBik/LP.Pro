@@ -12,6 +12,6 @@ class ListStats extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah Angka')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah Angka'))->icon('heroicon-o-plus')];
     }
 }

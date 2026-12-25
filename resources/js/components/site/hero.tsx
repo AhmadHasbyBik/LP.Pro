@@ -4,7 +4,8 @@ import { ArrowDownRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
-import { formatRupiah, whatsappUrl } from '@/lib/utils';
+import { bagian, LOKAL, tr } from '@/lib/i18n';
+import { formatUang, whatsappUrl } from '@/lib/utils';
 import type { Hero as HeroData, Service, Site } from '@/types';
 import { Aurora, Img, Magnetic, SeruniMark, Stars, WordReveal } from './primitives';
 
@@ -37,7 +38,7 @@ export function Hero({ hero, site, services = [] }: { hero: HeroData; site: Site
     };
 
     const wa = whatsappUrl(site.whatsappNumber, site.whatsappMessage);
-    const primaryUrl = hero.primaryCta.url || '#reservasi';
+    const primaryUrl = hero.primaryCta.url || `#${bagian('reservasi')}`;
     const primaryIsWa = !!wa && primaryUrl === wa;
 
     // Perawatan termurah, untuk kartu "mulai Rp…".
@@ -46,7 +47,7 @@ export function Hero({ hero, site, services = [] }: { hero: HeroData; site: Site
     return (
         <section
             ref={ref}
-            id="beranda"
+            id={bagian('beranda')}
             aria-labelledby="hero-title"
             onPointerMove={onPointerMove}
             onPointerLeave={() => {
@@ -91,7 +92,7 @@ export function Hero({ hero, site, services = [] }: { hero: HeroData; site: Site
                                 {...(primaryIsWa ? { target: '_blank', rel: 'noopener', onClick: () => trackWhatsapp('hero') } : {})}
                                 className="btn-sheen group inline-flex items-center gap-3 rounded-full bg-gradient-to-br from-rose-500 to-rose-600 py-3 pr-3 pl-7 text-base font-semibold text-stone-50 shadow-[0_22px_44px_-18px_rgb(179_74_97/0.9),inset_0_1px_0_rgb(255_255_255/0.25)] transition-shadow duration-500 hover:shadow-[0_26px_56px_-16px_rgb(179_74_97/1),inset_0_1px_0_rgb(255_255_255/0.25)]"
                             >
-                                {hero.primaryCta.label || 'Reservasi Sekarang'}
+                                {hero.primaryCta.label || tr('Reservasi Sekarang')}
                                 <span className="grid size-9 place-items-center rounded-full bg-stone-50 text-rose-600 transition-transform duration-500 ease-soft group-hover:rotate-45">
                                     <ArrowUpRight className="size-4" aria-hidden />
                                 </span>
@@ -99,7 +100,7 @@ export function Hero({ hero, site, services = [] }: { hero: HeroData; site: Site
                         </Magnetic>
                         {hero.secondaryCta.label && (
                             <a
-                                href={hero.secondaryCta.url || '#perawatan'}
+                                href={hero.secondaryCta.url || `#${bagian('perawatan')}`}
                                 className="group inline-flex items-center gap-2 border-b border-stone-400 pb-1 text-base font-medium text-stone-800 transition-colors hover:border-rose-500 hover:text-rose-600"
                             >
                                 {hero.secondaryCta.label}
@@ -119,7 +120,7 @@ export function Hero({ hero, site, services = [] }: { hero: HeroData; site: Site
                             </div>
                             <p className="flex items-center gap-2 text-sm text-stone-600">
                                 <ShieldCheck className="size-4 text-rose-500" strokeWidth={1.6} aria-hidden />
-                                Ditangani dokter bersertifikat
+                                {tr('Ditangani dokter bersertifikat')}
                             </p>
                         </div>
                     )}
@@ -173,13 +174,13 @@ export function Hero({ hero, site, services = [] }: { hero: HeroData; site: Site
                     <m.div style={layerCard} className="absolute top-6 -right-4 sm:-right-14">
                         <div className="intro-fade-up" style={{ animationDelay: '1s' }}>
                             <div className="glass float-soft max-w-[10.5rem] rounded-[1.5rem] p-3.5 sm:max-w-[14rem] sm:rounded-[1.75rem] sm:p-5" style={{ animationDelay: '-2s' }}>
-                                <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-rose-700 uppercase">{cheapest ? 'Perawatan mulai' : 'Berdiri sejak'}</p>
+                                <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-rose-700 uppercase">{cheapest ? tr('Perawatan mulai') : tr('Berdiri sejak')}</p>
                                 <p className="mt-1.5 font-display text-xl leading-none font-medium text-stone-900 sm:text-2xl">
-                                    {cheapest ? formatRupiah(cheapest.priceFrom!) : (site.about.foundedYear ?? '')}
+                                    {cheapest ? formatUang(cheapest.priceFrom!) : (site.about.foundedYear ?? '')}
                                 </p>
                                 <span aria-hidden className="mt-3 block h-px w-10 bg-gradient-to-r from-gold-400 to-transparent" />
                                 <p className="mt-2.5 text-xs leading-relaxed text-stone-600">
-                                    {cheapest ? [cheapest.title, cheapest.priceUnit?.replace(/^\/\s*/, 'per ')].filter(Boolean).join(' · ') : site.businessType}
+                                    {cheapest ? [cheapest.title, cheapest.priceUnit?.replace(/^\/\s*/, tr('per '))].filter(Boolean).join(' · ') : site.businessType}
                                 </p>
                             </div>
                         </div>
@@ -194,8 +195,8 @@ export function Hero({ hero, site, services = [] }: { hero: HeroData; site: Site
                                         <SeruniMark className="size-5" />
                                     </span>
                                     <span className="leading-tight">
-                                        <span className="block font-display text-lg text-stone-900">{site.rating.value.toLocaleString('id-ID')}/5</span>
-                                        {site.rating.count && <span className="block text-[0.7rem] text-stone-600">{site.rating.count} ulasan</span>}
+                                        <span className="block font-display text-lg text-stone-900">{site.rating.value.toLocaleString(LOKAL)}/5</span>
+                                        {site.rating.count && <span className="block text-[0.7rem] text-stone-600">{site.rating.count}{' '}{tr('ulasan')}</span>}
                                     </span>
                                 </div>
                             </div>

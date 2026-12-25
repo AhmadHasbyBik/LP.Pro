@@ -1,3 +1,4 @@
+import { tr } from '@/lib/i18n';
 import type { Site, Stat } from '@/types';
 import { Aurora, Counter, Reveal, SeruniMark } from './primitives';
 
@@ -13,10 +14,10 @@ export function Stats({ stats, site }: { stats: Stat[]; site: Site }) {
             <SeruniMark className="animate-spin-slow pointer-events-none absolute -bottom-32 -left-24 size-[28rem] text-stone-50/[0.05]" />
             <div className="container-x relative z-[2] grid gap-y-4 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-24">
                 <Reveal className="lg:col-span-3 lg:pb-2">
-                    <p className="text-[0.75rem] font-medium tracking-[0.18em] text-gold-300 uppercase">Dalam angka</p>
+                    <p className="text-[0.75rem] font-medium tracking-[0.18em] text-gold-300 uppercase">{tr('Dalam angka')}</p>
                     <h2 id="angka-title" className="mt-4 font-display text-display-sm text-stone-50">
-                        Kepercayaan yang <span className="text-rose-300 italic">tumbuh pelan</span>
-                        {site.about.foundedYear ? `, sejak ${site.about.foundedYear}.` : '.'}
+                        {tr('Kepercayaan yang')}{' '}<span className="text-rose-300 italic">{tr('tumbuh pelan')}</span>
+                        {site.about.foundedYear ? tr(', sejak {0}.', site.about.foundedYear) : '.'}
                     </h2>
                 </Reveal>
 

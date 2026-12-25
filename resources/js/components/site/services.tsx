@@ -2,22 +2,23 @@ import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUpRight, CalendarCheck, Clock4, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, tr } from '@/lib/i18n';
 import { pilihPerawatan } from '@/lib/reservasi';
-import { cn, EASE, formatRupiah, whatsappUrl } from '@/lib/utils';
+import { cn, EASE, formatUang, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
 import { Aurora, Img, Reveal, SectionLabel, ServiceIcon, trackSpotlight, WhatsappIcon, WordReveal } from './primitives';
 
 function Price({ service, className }: { service: Service; className?: string }) {
     return (
         <p className={cn('font-display text-xl leading-none whitespace-nowrap text-stone-900 sm:text-2xl', className)}>
-            {service.priceFrom ? formatRupiah(service.priceFrom) : 'Konsultasi'}
+            {service.priceFrom ? formatUang(service.priceFrom) : tr('Konsultasi')}
             {service.priceFrom && service.priceUnit && <span className="ml-1 font-sans text-xs text-stone-500 sm:text-sm">{service.priceUnit}</span>}
         </p>
     );
 }
 
 function Actions({ service, site }: { service: Service; site: Site }) {
-    const message = `Halo ${site.name}, saya ingin bertanya tentang perawatan *${service.title}*. Apakah cocok untuk kondisi kulit saya?`;
+    const message = tr('Halo {0}, saya ingin bertanya tentang perawatan *{1}*. Apakah cocok untuk kondisi kulit saya?', site.name, service.title);
     const wa = whatsappUrl(site.whatsappNumber, message);
     return (
         <div className="flex flex-wrap items-center gap-3">
@@ -27,7 +28,7 @@ function Actions({ service, site }: { service: Service; site: Site }) {
                 className="btn-sheen group/btn inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-rose-500 to-rose-600 py-2.5 pr-2.5 pl-5 text-sm font-semibold text-stone-50 shadow-[0_14px_30px_-14px_rgb(179_74_97/0.9)] transition-shadow hover:shadow-[0_18px_36px_-12px_rgb(179_74_97/1)]"
             >
                 <CalendarCheck className="size-4" aria-hidden />
-                Reservasi perawatan ini
+                {tr('Reservasi perawatan ini')}
                 <span className="grid size-6 place-items-center rounded-full bg-stone-50/20 transition-transform duration-300 group-hover/btn:rotate-45">
                     <ArrowUpRight className="size-3.5" aria-hidden />
                 </span>
@@ -41,7 +42,7 @@ function Actions({ service, site }: { service: Service; site: Site }) {
                     className="inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2.5 text-sm font-medium text-stone-700 ring-1 ring-stone-300 backdrop-blur-sm transition-colors hover:text-rose-600 hover:ring-rose-300"
                 >
                     <WhatsappIcon className="size-4" />
-                    Tanya dulu
+                    {tr('Tanya dulu')}
                 </a>
             )}
         </div>
@@ -60,22 +61,22 @@ export function Services({ services, site }: { services: Service[]; site: Site }
     const active = services.find((s) => s.id === openId) ?? initial!;
 
     return (
-        <section id="perawatan" aria-labelledby="perawatan-title" className="section-y relative overflow-hidden bg-stone-50">
+        <section id={bagian('perawatan')} aria-labelledby="perawatan-title" className="section-y relative overflow-hidden bg-stone-50">
             <Aurora className="opacity-60" />
             <div className="container-x relative z-[2]">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="03">Perawatan</SectionLabel>
+                        <SectionLabel index="03">{tr('Perawatan')}</SectionLabel>
                         <WordReveal
                             id="perawatan-title"
-                            text="Perawatan yang disesuaikan dengan kulit Anda, bukan dengan tren."
-                            highlight="kulit Anda,"
+                            text={tr('Perawatan yang disesuaikan dengan kulit Anda, bukan dengan tren.')}
+                            highlight={tr('kulit Anda,')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                     </div>
                     <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.15}>
                         <p className="text-stone-600">
-                            Setiap kunjungan pertama diawali analisis kulit bersama dokter. Harga yang tertera adalah harga mulai per sesi. Dokter akan menjelaskan rinciannya sebelum tindakan.
+                            {tr('Setiap kunjungan pertama diawali analisis kulit bersama dokter. Harga yang tertera adalah harga mulai per sesi. Dokter akan menjelaskan rinciannya sebelum tindakan.')}
                         </p>
                     </Reveal>
                 </div>
@@ -149,7 +150,7 @@ export function Services({ services, site }: { services: Service[]; site: Site }
                                                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                                     <span className="font-display text-[1.35rem] leading-tight text-stone-900 sm:text-[1.6rem]">{service.title}</span>
                                                     {service.featured && (
-                                                        <span className="rounded-full bg-gold-100 px-2.5 py-0.5 text-[0.68rem] font-semibold tracking-wide text-gold-700 uppercase">Paling diminati</span>
+                                                        <span className="rounded-full bg-gold-100 px-2.5 py-0.5 text-[0.68rem] font-semibold tracking-wide text-gold-700 uppercase">{tr('Paling diminati')}</span>
                                                     )}
                                                 </span>
                                                 {service.priceNote && (

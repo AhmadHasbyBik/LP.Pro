@@ -2,8 +2,9 @@ import { animate, AnimatePresence, m, useInView, useReducedMotion } from 'framer
 import { ArrowUpRight, ChevronLeft, ChevronRight, Clock4, ScanFace } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
+import { bagian, tr } from '@/lib/i18n';
 import { pilihPerawatan } from '@/lib/reservasi';
-import { cn, EASE, formatRupiah } from '@/lib/utils';
+import { cn, EASE, formatUang } from '@/lib/utils';
 import type { Service } from '@/types';
 import { Aurora, Reveal, SectionLabel, ServiceIcon, trackSpotlight, WordReveal } from './primitives';
 
@@ -17,43 +18,43 @@ type Pola = 'titik' | 'pori' | 'noda' | 'garis' | 'cahaya';
 const KELUHAN: { id: string; label: string; kataKunci: string[]; dilihat: string; pola: Pola; penanda: string[] }[] = [
     {
         id: 'jerawat',
-        label: 'Jerawat & bekasnya',
-        kataKunci: ['jerawat', 'komedo', 'bekas'],
-        dilihat: 'Dokter melihat jenis jerawat, area yang meradang, dan bekas yang tertinggal sebelum memilih tindakan.',
+        label: tr('Jerawat & bekasnya'),
+        kataKunci: ['jerawat', 'komedo', 'bekas', 'acne', 'blackhead', 'scar'],
+        dilihat: tr('Dokter melihat jenis jerawat, area yang meradang, dan bekas yang tertinggal sebelum memilih tindakan.'),
         pola: 'titik',
-        penanda: ['Area meradang', 'Komedo'],
+        penanda: [tr('Area meradang'), tr('Komedo')],
     },
     {
         id: 'pori',
-        label: 'Pori & tekstur',
-        kataKunci: ['pori', 'tekstur'],
-        dilihat: 'Ukuran pori dan kehalusan permukaan dibaca per area wajah, karena dahi dan pipi sering berbeda.',
+        label: tr('Pori & tekstur'),
+        kataKunci: ['pori', 'tekstur', 'pores', 'texture'],
+        dilihat: tr('Ukuran pori dan kehalusan permukaan dibaca per area wajah, karena dahi dan pipi sering berbeda.'),
         pola: 'pori',
-        penanda: ['Pori melebar', 'Tekstur'],
+        penanda: [tr('Pori melebar'), tr('Tekstur')],
     },
     {
         id: 'kusam',
-        label: 'Kusam & noda',
-        kataKunci: ['kusam', 'noda', 'flek', 'warna'],
-        dilihat: 'Sebaran warna kulit dan noda dipetakan, termasuk yang belum tampak jelas oleh mata.',
+        label: tr('Kusam & noda'),
+        kataKunci: ['kusam', 'noda', 'flek', 'warna', 'dull', 'spots', 'tone'],
+        dilihat: tr('Sebaran warna kulit dan noda dipetakan, termasuk yang belum tampak jelas oleh mata.'),
         pola: 'noda',
-        penanda: ['Noda', 'Warna tidak rata'],
+        penanda: [tr('Noda'), tr('Warna tidak rata')],
     },
     {
         id: 'kering',
-        label: 'Kering & dehidrasi',
-        kataKunci: ['kering', 'hidrasi', 'lembap'],
-        dilihat: 'Tingkat kelembapan dan garis halus akibat kulit kering ikut dinilai, bukan hanya yang terlihat di cermin.',
+        label: tr('Kering & dehidrasi'),
+        kataKunci: ['kering', 'hidrasi', 'lembap', 'dry', 'hydrat'],
+        dilihat: tr('Tingkat kelembapan dan garis halus akibat kulit kering ikut dinilai, bukan hanya yang terlihat di cermin.'),
         pola: 'garis',
-        penanda: ['Garis halus', 'Kurang lembap'],
+        penanda: [tr('Garis halus'), tr('Kurang lembap')],
     },
     {
         id: 'rutin',
-        label: 'Perawatan rutin',
-        kataKunci: ['rutin', 'bulanan', 'relaksasi'],
-        dilihat: 'Untuk kulit yang ingin dijaga, analisis singkat menentukan masker dan langkah yang cocok hari itu.',
+        label: tr('Perawatan rutin'),
+        kataKunci: ['rutin', 'bulanan', 'relaksasi', 'routine', 'monthly'],
+        dilihat: tr('Untuk kulit yang ingin dijaga, analisis singkat menentukan masker dan langkah yang cocok hari itu.'),
         pola: 'cahaya',
-        penanda: ['Kondisi hari ini'],
+        penanda: [tr('Kondisi hari ini')],
     },
 ];
 
@@ -267,19 +268,19 @@ function Pembanding({ pola, penanda }: { pola: Pola; penanda: string[] }) {
                 </div>
 
                 {/* label sisi */}
-                <span className="glass absolute top-[16%] left-[10%] rounded-full px-3 py-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-stone-800 uppercase">Dilihat mata</span>
-                <span className="glass-dark absolute top-[16%] right-[10%] rounded-full px-3 py-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-stone-50 uppercase">Lensa analisis</span>
+                <span className="glass absolute top-[16%] left-[10%] rounded-full px-3 py-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-stone-800 uppercase">{tr('Dilihat mata')}</span>
+                <span className="glass-dark absolute top-[16%] right-[10%] rounded-full px-3 py-1.5 text-[0.7rem] font-semibold tracking-[0.12em] text-stone-50 uppercase">{tr('Lensa analisis')}</span>
 
                 {/* pegangan geser */}
                 <div aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-white/80 shadow-[0_0_18px_2px_rgb(255_255_255/0.6)]" style={{ left: `${pos}%` }} />
                 <div
                     role="slider"
                     tabIndex={0}
-                    aria-label="Geser pembanding: dilihat mata dan lensa analisis"
+                    aria-label={tr('Geser pembanding: dilihat mata dan lensa analisis')}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={Math.round(pos)}
-                    aria-valuetext={`${Math.round(100 - pos)}% area lensa analisis`}
+                    aria-valuetext={tr('{0}% area lensa analisis', Math.round(100 - pos))}
                     onKeyDown={onKey}
                     className="glass absolute top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-rose-700 transition-transform duration-300 hover:scale-105 focus-visible:scale-105"
                     style={{ left: `${pos}%` }}
@@ -291,7 +292,7 @@ function Pembanding({ pola, penanda }: { pola: Pola; penanda: string[] }) {
                 </div>
             </div>
             <figcaption className="mt-5 text-center text-xs leading-relaxed text-stone-600">
-                Ilustrasi cara kerja analisis kulit, bukan foto atau hasil pasien. Kondisi dan hasil setiap orang berbeda.
+                {tr('Ilustrasi cara kerja analisis kulit, bukan foto atau hasil pasien. Kondisi dan hasil setiap orang berbeda.')}
             </figcaption>
         </figure>
     );
@@ -319,7 +320,7 @@ export function Analisis({ services }: { services: Service[] }) {
     };
 
     return (
-        <section id="analisis" aria-labelledby="analisis-title" className="section-y relative overflow-hidden bg-gradient-to-b from-stone-50 via-rose-50/60 to-stone-50">
+        <section id={bagian('analisis')} aria-labelledby="analisis-title" className="section-y relative overflow-hidden bg-gradient-to-b from-stone-50 via-rose-50/60 to-stone-50">
             <Aurora className="opacity-70" />
             <div className="container-x relative z-[2] grid gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-0">
                 <Reveal className="order-2 mx-auto w-full max-w-md lg:order-none lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
@@ -327,14 +328,14 @@ export function Analisis({ services }: { services: Service[] }) {
                 </Reveal>
 
                 <div className="order-1 min-w-0 lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-1">
-                    <SectionLabel index="02">Analisis kulit</SectionLabel>
-                    <WordReveal id="analisis-title" text="Lihat kulit Anda seperti dokter melihatnya." highlight="dokter melihatnya." className="mt-6 font-display text-display-md text-stone-900" />
+                    <SectionLabel index="02">{tr('Analisis kulit')}</SectionLabel>
+                    <WordReveal id="analisis-title" text={tr('Lihat kulit Anda seperti dokter melihatnya.')} highlight={tr('dokter melihatnya.')} className="mt-6 font-display text-display-md text-stone-900" />
                     <Reveal delay={0.1}>
-                        <p className="mt-6 max-w-lg text-stone-600">Pilih keluhan yang paling Anda rasakan. Kami tunjukkan apa yang dibaca saat analisis, dan perawatan yang biasanya dibahas bersama dokter.</p>
+                        <p className="mt-6 max-w-lg text-stone-600">{tr('Pilih keluhan yang paling Anda rasakan. Kami tunjukkan apa yang dibaca saat analisis, dan perawatan yang biasanya dibahas bersama dokter.')}</p>
                     </Reveal>
 
                     <Reveal delay={0.15}>
-                        <div ref={groupRef} role="radiogroup" aria-label="Keluhan kulit" onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2">
+                        <div ref={groupRef} role="radiogroup" aria-label={tr('Keluhan kulit')} onKeyDown={onKey} className="mt-8 flex flex-wrap gap-2">
                             {KELUHAN.map((k) => {
                                 const on = k.id === aktif;
                                 return (
@@ -374,7 +375,7 @@ export function Analisis({ services }: { services: Service[] }) {
                         </AnimatePresence>
                     </div>
 
-                    <p className="mt-6 text-[0.75rem] font-semibold tracking-[0.16em] text-stone-600 uppercase">Biasanya dibahas bersama dokter</p>
+                    <p className="mt-6 text-[0.75rem] font-semibold tracking-[0.16em] text-stone-600 uppercase">{tr('Biasanya dibahas bersama dokter')}</p>
                     <ul className="mt-4 grid gap-3">
                         <AnimatePresence mode="popLayout" initial={false}>
                             {saran.map((s, i) => (
@@ -398,7 +399,7 @@ export function Analisis({ services }: { services: Service[] }) {
                                         <span className="min-w-0 flex-1">
                                             <span className="block font-display text-lg leading-tight text-stone-900 sm:text-xl">{s.title}</span>
                                             <span className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-stone-600">
-                                                {s.priceFrom ? <span>mulai {formatRupiah(s.priceFrom)}</span> : <span>Konsultasi</span>}
+                                                {s.priceFrom ? <span>{tr('mulai')}{' '}{formatUang(s.priceFrom)}</span> : <span>{tr('Konsultasi')}</span>}
                                                 {s.priceNote && (
                                                     <span className="inline-flex items-center gap-1">
                                                         <Clock4 className="size-3.5" aria-hidden />
@@ -407,7 +408,7 @@ export function Analisis({ services }: { services: Service[] }) {
                                                 )}
                                             </span>
                                         </span>
-                                        <span className="sr-only sm:not-sr-only sm:text-sm sm:font-semibold sm:text-rose-700">Reservasi</span>
+                                        <span className="sr-only sm:not-sr-only sm:text-sm sm:font-semibold sm:text-rose-700">{tr('Reservasi')}</span>
                                         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-rose-500 text-stone-50 transition-transform duration-500 ease-soft group-hover:rotate-45">
                                             <ArrowUpRight className="size-4" aria-hidden />
                                         </span>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasResponsiveImages;
 use App\Observers\ContentObserver;
+use App\Support\Lokal;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 
@@ -49,6 +50,11 @@ class SiteSetting extends Model
 
         if ($digits === '') {
             return null;
+        }
+
+        // Edisi Inggris: nomor 10 digit tanpa kode negara dianggap nomor AS/Kanada.
+        if (Lokal::inggris()) {
+            return strlen($digits) === 10 && ! str_starts_with(trim((string) $phone), '+') ? '1'.$digits : $digits;
         }
 
         if (str_starts_with($digits, '0')) {

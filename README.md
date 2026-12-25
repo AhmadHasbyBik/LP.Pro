@@ -28,6 +28,7 @@ tanggal, dan jam lalu mengirim reservasi lewat WhatsApp. Dirancang agar bisa dip
 6. [Masalah umum](#6-masalah-umum)
 7. [Daftar yang harus diganti](#daftar-yang-harus-diganti)
 8. [Struktur folder](#struktur-folder)
+9. [Edisi bahasa (Indonesia / Inggris)](#edisi-bahasa-indonesia--inggris)
 
 ---
 
@@ -75,6 +76,31 @@ Pemeriksaan:
 php artisan test      # 20 tes: halaman, formulir kontak, gambar, panel admin
 npm run types:check   # TypeScript
 ```
+
+---
+
+## Edisi bahasa (Indonesia / Inggris)
+
+Satu kode, dua edisi. Satu situs memakai **satu bahasa**, dipilih lewat `.env` **sebelum** mengisi data awal:
+
+| | Indonesia (bawaan) | Inggris |
+| --- | --- | --- |
+| `.env` | `APP_LOCALE=id` | `APP_LOCALE=en`, `APP_TIMEZONE=America/New_York` (sesuaikan) |
+| Konten contoh | `SiteContentSeeder` | `SiteContentSeederEn` (**Aster Skin Clinic**, fiktif) |
+| Mata uang | Rupiah | `SITE_CURRENCY=USD`, `SITE_CURRENCY_SYMBOL="$"`, `SITE_COUNTRY=US` |
+| Kontak utama | WhatsApp | Formulir; WhatsApp opsional |
+| Panduan klien | `PANDUAN-ADMIN.md` | `ADMIN-GUIDE.md` |
+
+Untuk pindah edisi di komputer sendiri (**menghapus semua isi database**):
+
+```bash
+php artisan optimize:clear && php artisan migrate:fresh --seed
+```
+
+Teks panel admin dan email ada di `lang/en.json`, teks halaman publik di `lang/situs-en.json`
+(kuncinya kalimat bahasa Indonesia). Bila menambah teks baru, bungkus dengan `tr('…')` (React) atau
+`__('…')` (PHP) lalu tambahkan terjemahannya; `EnglishEditionTest` gagal bila ada yang terlewat.
+Gambar yang memuat tulisan punya versi Inggris di `assets/en/`.
 
 ---
 

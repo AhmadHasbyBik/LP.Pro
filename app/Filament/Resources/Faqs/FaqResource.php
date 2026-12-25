@@ -2,31 +2,25 @@
 
 namespace App\Filament\Resources\Faqs;
 
-use App\Filament\Resources\Faqs\Pages;
-use App\Models\Faq;
+use App\Filament\Concerns\LabelTerjemahan;
 use App\Filament\Support\Fields;
+use App\Models\Faq;
 use BackedEnum;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Support\Str;
 use UnitEnum;
 
 class FaqResource extends Resource
 {
+    use LabelTerjemahan;
+
     protected static ?string $model = Faq::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQuestionMarkCircle;
@@ -47,9 +41,9 @@ class FaqResource extends Resource
     {
         return $schema->components([
             Section::make()->schema([
-                TextInput::make('question')->label('Pertanyaan')->required()->maxLength(200),
-                Textarea::make('answer')->label('Jawaban')->required()->rows(5)->maxLength(1500)
-                    ->helperText('Jawab jelas dan singkat. Jawaban ini juga dibaca Google (FAQ rich result).'),
+                TextInput::make('question')->label(__('Pertanyaan'))->required()->maxLength(200),
+                Textarea::make('answer')->label(__('Jawaban'))->required()->rows(5)->maxLength(1500)
+                    ->helperText(__('Jawab jelas dan singkat. Jawaban ini juga dibaca Google (FAQ rich result).')),
                 Fields::visible(),
             ]),
         ]);
@@ -59,8 +53,8 @@ class FaqResource extends Resource
     {
         return Fields::sortableTable($table)
             ->columns([
-                TextColumn::make('question')->label('Pertanyaan')->searchable()->weight('medium')->wrap()
-                    ->description(fn (Faq $record) => \Illuminate\Support\Str::limit($record->answer, 90)),
+                TextColumn::make('question')->label(__('Pertanyaan'))->searchable()->weight('medium')->wrap()
+                    ->description(fn (Faq $record) => Str::limit($record->answer, 90)),
                 Fields::visibleColumn(),
             ])
             ->filters([Fields::visibleFilter()]);

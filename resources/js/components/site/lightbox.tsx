@@ -3,6 +3,7 @@ import type { PanInfo } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
+import { tr } from '@/lib/i18n';
 import { EASE } from '@/lib/utils';
 import type { PortfolioItem } from '@/types';
 
@@ -79,7 +80,7 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={`Galeri: ${item.title}`}
+            aria-label={tr('Galeri: {0}', item.title)}
             className="fixed inset-0 z-[70] flex flex-col bg-plum-950/95 text-stone-50 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -90,7 +91,7 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
                 <p className="text-sm tabular-nums text-stone-300" aria-live="polite">
                     {index + 1} / {items.length}
                 </p>
-                <button ref={closeRef} type="button" onClick={onClose} aria-label="Tutup galeri (Esc)" className="grid size-11 place-items-center rounded-full border border-stone-50/20 transition-colors hover:bg-stone-50/10">
+                <button ref={closeRef} type="button" onClick={onClose} aria-label={tr('Tutup galeri (Esc)')} className="grid size-11 place-items-center rounded-full border border-stone-50/20 transition-colors hover:bg-stone-50/10">
                     <X className="size-5" aria-hidden />
                 </button>
             </div>
@@ -124,10 +125,10 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
                     />
                 </AnimatePresence>
 
-                <button type="button" onClick={() => go(-1)} aria-label="Foto sebelumnya" className="absolute left-3 grid size-12 place-items-center rounded-full bg-stone-50/10 backdrop-blur transition-colors hover:bg-stone-50/20 sm:left-6">
+                <button type="button" onClick={() => go(-1)} aria-label={tr('Foto sebelumnya')} className="absolute left-3 grid size-12 place-items-center rounded-full bg-stone-50/10 backdrop-blur transition-colors hover:bg-stone-50/20 sm:left-6">
                     <ChevronLeft className="size-6" aria-hidden />
                 </button>
-                <button type="button" onClick={() => go(1)} aria-label="Foto berikutnya" className="absolute right-3 grid size-12 place-items-center rounded-full bg-stone-50/10 backdrop-blur transition-colors hover:bg-stone-50/20 sm:right-6">
+                <button type="button" onClick={() => go(1)} aria-label={tr('Foto berikutnya')} className="absolute right-3 grid size-12 place-items-center rounded-full bg-stone-50/10 backdrop-blur transition-colors hover:bg-stone-50/20 sm:right-6">
                     <ChevronRight className="size-6" aria-hidden />
                 </button>
             </div>
@@ -136,7 +137,7 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
                 <p className="text-xs tracking-[0.14em] text-gold-300 uppercase">{item.category}</p>
                 <h2 className="mt-1 font-display text-2xl">{item.title}</h2>
                 {(item.location || item.year) && <p className="mt-1 text-sm text-stone-400">{[item.location, item.year].filter(Boolean).join(' · ')}</p>}
-                <p className="mt-3 hidden text-xs text-stone-500 sm:block">Gunakan ← → untuk berpindah, Esc untuk menutup</p>
+                <p className="mt-3 hidden text-xs text-stone-500 sm:block">{tr('Gunakan ← → untuk berpindah, Esc untuk menutup')}</p>
             </div>
         </m.div>
     );

@@ -3,10 +3,12 @@ import { ArrowUpRight, CalendarDays, Check, Clock4, MapPin } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { track, trackWhatsapp } from '@/lib/analytics';
+import { bagian, tr } from '@/lib/i18n';
+import { isiFormulir } from '@/lib/isi-formulir';
 import { formatTanggal, hariTersedia, PILIH_PERAWATAN_EVENT, sameDay, slotUntuk } from '@/lib/reservasi';
-import { cn, EASE, formatRupiah, whatsappUrl } from '@/lib/utils';
+import { cn, EASE, formatUang, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
-import { Aurora, Reveal, SeruniMark, ServiceIcon, WhatsappIcon } from './primitives';
+import { Aurora, Reveal, SeruniMark, ServiceIcon, IkonTanya } from './primitives';
 
 function Step({ n, title, done, children }: { n: number; title: string; done: boolean; children: ReactNode }) {
     return (
@@ -25,7 +27,7 @@ function Step({ n, title, done, children }: { n: number; title: string; done: bo
                     </AnimatePresence>
                 </span>
                 {title}
-                {done && <span className="sr-only">(sudah dipilih)</span>}
+                {done && <span className="sr-only">{tr('(sudah dipilih)')}</span>}
             </legend>
             <div className="mt-4">{children}</div>
         </fieldset>
@@ -34,7 +36,8 @@ function Step({ n, title, done, children }: { n: number; title: string; done: bo
 
 /**
  * Reservasi tiga langkah: perawatan → tanggal → jam. Hasilnya dikirim
- * sebagai pesan WhatsApp yang sudah terisi; admin klinik yang mengonfirmasi.
+ * sebagai pesan WhatsApp yang sudah terisi, atau lewat formulir kontak bila
+ * nomor WhatsApp kosong; admin klinik yang mengonfirmasi.
  */
 export function Reservasi({ services, site }: { services: Service[]; site: Site }) {
     const now = useMemo(() => new Date(), []);
@@ -63,14 +66,14 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
     const ready = !!service && !!day && !!jam;
     const message = ready
         ? [
-              `Halo ${site.name}, saya ingin reservasi:`,
+              tr('Halo {0}, saya ingin reservasi:', site.name),
               '',
-              `• Perawatan: *${service.title}*`,
-              `• Tanggal: *${formatTanggal(day)}*`,
-              `• Jam: *${jam} WIB*`,
-              nama.trim() ? `• Nama: ${nama.trim()}` : null,
+              tr('• Perawatan: *{0}*', service.title),
+              tr('• Tanggal: *{0}*', formatTanggal(day)),
+              tr('• Jam: *{0} WIB*', jam),
+              nama.trim() ? tr('• Nama: {0}', nama.trim()) : null,
               '',
-              'Mohon konfirmasi ketersediaannya. Terima kasih.',
+              tr('Mohon konfirmasi ketersediaannya. Terima kasih.'),
           ]
               .filter((l) => l !== null)
               .join('\n')
@@ -78,7 +81,7 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
     const wa = ready ? whatsappUrl(site.whatsappNumber, message) : null;
 
     return (
-        <section id="reservasi" aria-labelledby="reservasi-title" className="grain relative overflow-hidden bg-plum-900 text-stone-50 section-y">
+        <section id={bagian('reservasi')} aria-labelledby="reservasi-title" className="grain relative overflow-hidden bg-plum-900 text-stone-50 section-y">
             <Aurora tone="dark" />
             <div aria-hidden className="ripple pointer-events-none absolute -top-40 -left-40 size-[44rem] rounded-full text-gold-300/60 [mask-image:radial-gradient(circle,black_20%,transparent_70%)]" />
             <SeruniMark className="pointer-events-none absolute -right-28 -bottom-28 size-[30rem] text-stone-50/[0.04]" />
@@ -88,25 +91,25 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                     <p className="flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.18em] text-gold-300 uppercase">
                         <span className="font-display text-lg tracking-normal normal-case italic">04</span>
                         <span aria-hidden className="h-px w-10 bg-gold-400/70" />
-                        Reservasi
+                        {tr('Reservasi')}
                     </p>
                     <h2 id="reservasi-title" className="mt-6 font-display text-display-md text-stone-50">
-                        Pilih waktu Anda, <span className="text-rose-300 italic">kami yang menyiapkan.</span>
+                        {tr('Pilih waktu Anda,')}{' '}<span className="text-rose-300 italic">{tr('kami yang menyiapkan.')}</span>
                     </h2>
                     <p className="mt-6 max-w-sm text-pretty text-stone-300">
-                        Tiga langkah, kurang dari semenit. Pilihan Anda dikirim ke admin kami lewat WhatsApp dan jadwal baru terkunci setelah admin mengonfirmasi.
+                        {tr('Tiga langkah, kurang dari semenit. Pilihan Anda dikirim ke admin kami lewat WhatsApp dan jadwal baru terkunci setelah admin mengonfirmasi.')}
                     </p>
                     <dl className="mt-10 space-y-4 text-sm text-stone-300">
                         {site.openingHours && (
                             <div className="flex gap-3">
-                                <dt className="sr-only">Jam praktik</dt>
+                                <dt className="sr-only">{tr('Jam praktik')}</dt>
                                 <Clock4 className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden />
                                 <dd>{site.openingHours}</dd>
                             </div>
                         )}
                         {site.address && (
                             <div className="flex gap-3">
-                                <dt className="sr-only">Alamat</dt>
+                                <dt className="sr-only">{tr('Alamat')}</dt>
                                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold-300" aria-hidden />
                                 <dd>{site.address}</dd>
                             </div>
@@ -121,11 +124,11 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                         aria-describedby="reservasi-catatan"
                     >
                         {/* Indikator langkah: tiap ruas terisi lembut saat pilihannya selesai */}
-                        <ol className="mb-9 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Kemajuan reservasi">
+                        <ol className="mb-9 grid grid-cols-3 gap-2 sm:gap-3" aria-label={tr('Kemajuan reservasi')}>
                             {[
-                                { label: 'Perawatan', done: !!service },
-                                { label: 'Tanggal', done: !!day },
-                                { label: 'Jam', done: !!jam },
+                                { label: tr('Perawatan'), done: !!service },
+                                { label: tr('Tanggal'), done: !!day },
+                                { label: tr('Jam'), done: !!jam },
                             ].map((st) => (
                                 <li key={st.label}>
                                     <div className="relative h-1.5 overflow-hidden rounded-full bg-stone-200/80">
@@ -139,14 +142,14 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                     <p className={cn('mt-2.5 flex items-center gap-1.5 text-[0.68rem] font-semibold tracking-[0.14em] uppercase transition-colors duration-500', st.done ? 'text-rose-700' : 'text-stone-600')}>
                                         {st.done && <Check className="size-3" aria-hidden />}
                                         {st.label}
-                                        <span className="sr-only">{st.done ? ': sudah dipilih' : ': belum dipilih'}</span>
+                                        <span className="sr-only">{st.done ? tr(': sudah dipilih') : tr(': belum dipilih')}</span>
                                     </p>
                                 </li>
                             ))}
                         </ol>
 
                         <div className="space-y-9">
-                            <Step n={1} title="Pilih perawatan" done={!!service}>
+                            <Step n={1} title={tr('Pilih perawatan')} done={!!service}>
                                 <div className="flex flex-wrap gap-2">
                                     {services.map((s) => {
                                         const on = s.slug === slug;
@@ -172,7 +175,7 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                 </div>
                             </Step>
 
-                            <Step n={2} title="Pilih tanggal" done={!!day}>
+                            <Step n={2} title={tr('Pilih tanggal')} done={!!day}>
                                 <div className="scrollbar-none -mx-6 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 py-2 sm:-mx-9 sm:scroll-px-9 sm:px-9">
                                     {days.map((d) => {
                                         const on = !!day && sameDay(d, day);
@@ -190,7 +193,7 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                             >
                                                 {on && <m.span layoutId="res-tanggal" className="absolute inset-0 rounded-full bg-gradient-to-b from-rose-400 to-rose-600 shadow-[0_8px_16px_-8px_rgb(179_74_97/0.9)]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                                                 <span className={cn('relative text-[0.68rem] font-semibold tracking-wide uppercase', on ? 'text-rose-50' : 'text-stone-600')}>
-                                                    {sameDay(d, now) ? 'Hari ini' : formatTanggal(d, { weekday: 'short' })}
+                                                    {sameDay(d, now) ? tr('Hari ini') : formatTanggal(d, { weekday: 'short' })}
                                                 </span>
                                                 <span className="relative mt-1 font-display text-2xl leading-none">{d.getDate()}</span>
                                                 <span className={cn('relative mt-1 text-[0.68rem]', on ? 'text-rose-50' : 'text-stone-600')}>{formatTanggal(d, { month: 'short' })}</span>
@@ -200,7 +203,7 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                 </div>
                             </Step>
 
-                            <Step n={3} title="Pilih jam" done={!!jam}>
+                            <Step n={3} title={tr('Pilih jam')} done={!!jam}>
                                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
                                     {slots.map((s) => {
                                         const on = s.label === jam;
@@ -227,8 +230,8 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                             </Step>
 
                             <div>
-                                <label htmlFor="reservasi-nama" className="text-sm font-semibold text-stone-900">
-                                    Nama <span className="font-normal text-stone-500">(opsional)</span>
+                                <label htmlFor="reservasi-nama" className="block text-sm font-semibold text-stone-900">
+                                    {tr('Nama')}{' '}<span className="font-normal text-stone-500">{tr('(opsional)')}</span>
                                 </label>
                                 <input
                                     id="reservasi-nama"
@@ -236,7 +239,7 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                     onChange={(e) => setNama(e.target.value)}
                                     autoComplete="name"
                                     maxLength={80}
-                                    placeholder="Nama untuk reservasi"
+                                    placeholder={tr('Nama untuk reservasi')}
                                     className="mt-2 w-full rounded-full border-0 bg-stone-100 px-5 py-3 text-stone-900 ring-1 ring-stone-200 placeholder:text-stone-400 focus:ring-2 focus:ring-rose-400 focus:outline-none sm:max-w-sm"
                                 />
                             </div>
@@ -263,46 +266,47 @@ export function Reservasi({ services, site }: { services: Service[]; site: Site 
                                     className="relative min-w-0"
                                     aria-live="polite"
                                 >
-                                    <p className={cn('text-[0.66rem] font-semibold tracking-[0.16em] uppercase', ready ? 'text-gold-300' : 'text-rose-700')}>{ready ? 'Siap dikirim' : 'Ringkasan reservasi'}</p>
-                                    <p className={cn('mt-1 font-display text-lg leading-snug sm:text-xl', ready ? 'text-stone-50' : 'text-stone-900')}>{service ? service.title : 'Belum memilih perawatan'}</p>
+                                    <p className={cn('text-[0.66rem] font-semibold tracking-[0.16em] uppercase', ready ? 'text-gold-300' : 'text-rose-700')}>{ready ? tr('Siap dikirim') : tr('Ringkasan reservasi')}</p>
+                                    <p className={cn('mt-1 font-display text-lg leading-snug sm:text-xl', ready ? 'text-stone-50' : 'text-stone-900')}>{service ? service.title : tr('Belum memilih perawatan')}</p>
                                     <p className={cn('mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm', ready ? 'text-stone-300' : 'text-stone-600')}>
                                         <span className="inline-flex items-center gap-1.5">
                                             <CalendarDays className={cn('size-3.5', ready ? 'text-rose-300' : 'text-rose-500')} aria-hidden />
-                                            {day ? formatTanggal(day) : 'Tanggal'}
+                                            {day ? formatTanggal(day) : tr('Tanggal')}
                                         </span>
                                         <span className="inline-flex items-center gap-1.5">
                                             <Clock4 className={cn('size-3.5', ready ? 'text-rose-300' : 'text-rose-500')} aria-hidden />
-                                            {jam ? `${jam} WIB` : 'Jam belum dipilih'}
+                                            {jam ? tr('{0} WIB', jam) : tr('Jam belum dipilih')}
                                         </span>
-                                        {service?.priceFrom && <span className={ready ? 'text-gold-200' : 'text-stone-600'}>· mulai {formatRupiah(service.priceFrom)}</span>}
+                                        {service?.priceFrom && <span className={ready ? 'text-gold-200' : 'text-stone-600'}>{tr('· mulai')}{' '}{formatUang(service.priceFrom)}</span>}
                                     </p>
                                 </m.div>
                             </AnimatePresence>
-                            {wa ? (
+                            {ready ? (
                                 <a
-                                    href={wa}
-                                    target="_blank"
+                                    href={wa ?? `#${bagian('kontak')}`}
+                                    target={wa ? '_blank' : undefined}
                                     rel="noopener"
                                     onClick={() => {
-                                        trackWhatsapp('reservasi', { service: service?.title });
+                                        if (wa) trackWhatsapp('reservasi', { service: service.title });
+                                        else isiFormulir({ service: service.title, message, name: nama.trim() });
                                         track('reservasi_kirim', { service: service?.title, jam });
                                     }}
                                     className="btn-sheen group relative inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-gradient-to-br from-rose-400 to-rose-600 py-3 pr-3 pl-6 font-semibold text-stone-50 shadow-[0_16px_34px_-14px_rgb(207_108_127/0.95)] transition-shadow hover:shadow-[0_20px_40px_-12px_rgb(207_108_127/1)]"
                                 >
-                                    <WhatsappIcon className="size-4" />
-                                    Kirim reservasi
+                                    <IkonTanya wa={!!wa} className="size-4" />
+                                    {tr('Kirim reservasi')}
                                     <span className="grid size-7 place-items-center rounded-full bg-stone-50/20 transition-transform duration-300 group-hover:rotate-45">
                                         <ArrowUpRight className="size-4" aria-hidden />
                                     </span>
                                 </a>
                             ) : (
                                 <span className="relative inline-flex shrink-0 items-center justify-center rounded-full bg-stone-200/80 px-6 py-3.5 text-sm font-medium text-stone-600" aria-disabled="true">
-                                    {!service ? 'Pilih perawatan dulu' : !jam ? 'Pilih jam dulu' : 'WhatsApp belum diatur'}
+                                    {!service ? tr('Pilih perawatan dulu') : tr('Pilih jam dulu')}
                                 </span>
                             )}
                         </div>
                         <p id="reservasi-catatan" className="mt-4 text-xs leading-relaxed text-stone-500">
-                            Slot belum terkunci sebelum dikonfirmasi admin. Mohon datang 10 menit lebih awal untuk konsultasi singkat.
+                            {tr('Slot belum terkunci sebelum dikonfirmasi admin. Mohon datang 10 menit lebih awal untuk konsultasi singkat.')}
                         </p>
                     </form>
                 </Reveal>

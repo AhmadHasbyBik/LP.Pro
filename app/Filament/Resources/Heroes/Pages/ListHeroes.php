@@ -12,6 +12,6 @@ class ListHeroes extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah Hero')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah Hero'))->icon('heroicon-o-plus')];
     }
 }

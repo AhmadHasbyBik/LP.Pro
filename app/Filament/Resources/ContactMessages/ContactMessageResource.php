@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\ContactMessages;
 
-use App\Filament\Resources\ContactMessages\Pages;
+use App\Filament\Concerns\LabelTerjemahan;
 use App\Models\ContactMessage;
 use App\Models\SiteSetting;
+use App\Support\Lokal;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -27,6 +28,8 @@ use UnitEnum;
 
 class ContactMessageResource extends Resource
 {
+    use LabelTerjemahan;
+
     protected static ?string $model = ContactMessage::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedInbox;
@@ -62,20 +65,20 @@ class ContactMessageResource extends Resource
 
     public static function getNavigationBadgeTooltip(): ?string
     {
-        return 'Pesan belum dibaca';
+        return __('Pesan belum dibaca');
     }
 
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
             Section::make()->columns(2)->schema([
-                TextEntry::make('name')->label('Nama'),
-                TextEntry::make('created_at')->label('Dikirim')->dateTime('d M Y, H:i'),
-                TextEntry::make('whatsapp')->label('WhatsApp')->copyable()->copyMessage('Nomor disalin'),
+                TextEntry::make('name')->label(__('Nama')),
+                TextEntry::make('created_at')->label(__('Dikirim'))->dateTime(Lokal::polaWaktu()),
+                TextEntry::make('whatsapp')->label(__('WhatsApp'))->copyable()->copyMessage(__('Nomor disalin')),
                 TextEntry::make('email')->label('Email')->placeholder('—')->copyable(),
-                TextEntry::make('service')->label('Perawatan diminati')->placeholder('—')->badge(),
-                TextEntry::make('read_at')->label('Dibaca')->dateTime('d M Y, H:i')->placeholder('Belum'),
-                TextEntry::make('message')->label('Pesan')->columnSpanFull()->prose(),
+                TextEntry::make('service')->label(__('Perawatan diminati'))->placeholder('—')->badge(),
+                TextEntry::make('read_at')->label(__('Dibaca'))->dateTime(Lokal::polaWaktu())->placeholder(__('Belum')),
+                TextEntry::make('message')->label(__('Pesan'))->columnSpanFull()->prose(),
             ]),
         ]);
     }
@@ -83,23 +86,35 @@ class ContactMessageResource extends Resource
     public static function replyWhatsappAction(): Action
     {
         return Action::make('replyWhatsapp')
-            ->label('Balas via WhatsApp')
+            ->label(__('Balas via WhatsApp'))
             ->icon(Heroicon::OutlinedChatBubbleOvalLeftEllipsis)
             ->color('success')
             ->url(fn (ContactMessage $record) => $record->whatsappReplyUrl(SiteSetting::current()->site_name), shouldOpenInNewTab: true)
-            ->visible(fn (ContactMessage $record) => filled($record->whatsapp));
+            ->visible(fn (ContactMessage $record) => static::pakaiWhatsapp() && filled($record->whatsapp));
+    }
+
+    /** Edisi Inggris: WhatsApp hanya ditawarkan bila nomornya diisi di Pengaturan Situs. */
+    protected static function pakaiWhatsapp(): bool
+    {
+        return ! Lokal::inggris() || filled(SiteSetting::current()->whatsapp);
+    }
+
+    /** Tombol balas utama di tabel: WhatsApp, atau email bila WhatsApp tidak dipakai. */
+    public static function replyAction(): Action
+    {
+        return static::pakaiWhatsapp() ? static::replyWhatsappAction() : static::replyEmailAction();
     }
 
     public static function replyEmailAction(): Action
     {
         return Action::make('replyEmail')
-            ->label('Balas via email')
+            ->label(__('Balas via email'))
             ->icon(Heroicon::OutlinedEnvelope)
             ->color('gray')
             ->url(function (ContactMessage $record) {
                 $site = SiteSetting::current()->site_name;
-                $subject = rawurlencode('Re: Pertanyaan Anda di '.$site);
-                $body = rawurlencode("Halo {$record->name},\n\nTerima kasih sudah menghubungi {$site}.\n\n");
+                $subject = rawurlencode(__('Re: Pertanyaan Anda di ').$site);
+                $body = rawurlencode(__('Halo :nama,', ['nama' => $record->name])."\n\n".__('Terima kasih sudah menghubungi :situs.', ['situs' => $site])."\n\n");
 
                 return "mailto:{$record->email}?subject={$subject}&body={$body}";
             }, shouldOpenInNewTab: true)
@@ -115,24 +130,24 @@ class ContactMessageResource extends Resource
                 IconColumn::make('is_read')->label('')
                     ->icon(fn (bool $state) => $state ? Heroicon::OutlinedEnvelopeOpen : Heroicon::Envelope)
                     ->color(fn (bool $state) => $state ? 'gray' : 'primary')
-                    ->tooltip(fn (bool $state) => $state ? 'Sudah dibaca' : 'Belum dibaca'),
-                TextColumn::make('name')->label('Nama')->searchable()
+                    ->tooltip(fn (bool $state) => $state ? __('Sudah dibaca') : __('Belum dibaca')),
+                TextColumn::make('name')->label(__('Nama'))->searchable()
                     ->description(fn (ContactMessage $record) => $record->whatsapp),
-                TextColumn::make('service')->label('Perawatan')->badge()->placeholder('—')->searchable(),
-                TextColumn::make('message')->label('Pesan')->limit(60)->wrap()->searchable(),
-                TextColumn::make('created_at')->label('Masuk')->since()->sortable()
-                    ->tooltip(fn (ContactMessage $record) => $record->created_at?->format('d M Y H:i')),
+                TextColumn::make('service')->label(__('Perawatan'))->badge()->placeholder('—')->searchable(),
+                TextColumn::make('message')->label(__('Pesan'))->limit(60)->wrap()->searchable(),
+                TextColumn::make('created_at')->label(__('Masuk'))->since()->sortable()
+                    ->tooltip(fn (ContactMessage $record) => Lokal::inggris() ? Lokal::waktu($record->created_at) : $record->created_at?->format('d M Y H:i')),
             ])
             ->filters([
                 TernaryFilter::make('is_read')
-                    ->label('Status baca')
-                    ->placeholder('Semua pesan')
-                    ->trueLabel('Sudah dibaca')
-                    ->falseLabel('Belum dibaca'),
+                    ->label(__('Status baca'))
+                    ->placeholder(__('Semua pesan'))
+                    ->trueLabel(__('Sudah dibaca'))
+                    ->falseLabel(__('Belum dibaca')),
             ])
             ->recordActions([
-                ViewAction::make()->label('Buka')
-                    ->modalHeading(fn (ContactMessage $record) => 'Pesan dari '.$record->name)
+                ViewAction::make()->label(__('Buka'))
+                    ->modalHeading(fn (ContactMessage $record) => __('Pesan dari ').$record->name)
                     ->mutateRecordDataUsing(function (array $data, ContactMessage $record): array {
                         $record->markAsRead();
 
@@ -142,11 +157,13 @@ class ContactMessageResource extends Resource
                         static::replyWhatsappAction(),
                         static::replyEmailAction(),
                     ]),
-                static::replyWhatsappAction()->iconButton()->tooltip('Balas via WhatsApp'),
+                static::pakaiWhatsapp()
+                    ? static::replyWhatsappAction()->iconButton()->tooltip(__('Balas via WhatsApp'))
+                    : static::replyEmailAction()->iconButton()->tooltip(__('Balas via email')),
                 ActionGroup::make([
                     static::replyEmailAction(),
                     Action::make('toggleRead')
-                        ->label(fn (ContactMessage $record) => $record->is_read ? 'Tandai belum dibaca' : 'Tandai sudah dibaca')
+                        ->label(fn (ContactMessage $record) => $record->is_read ? __('Tandai belum dibaca') : __('Tandai sudah dibaca'))
                         ->icon(Heroicon::OutlinedCheck)
                         ->action(fn (ContactMessage $record) => $record->is_read ? $record->markAsUnread() : $record->markAsRead()),
                     DeleteAction::make(),
@@ -155,15 +172,15 @@ class ContactMessageResource extends Resource
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('markRead')
-                        ->label('Tandai sudah dibaca')
+                        ->label(__('Tandai sudah dibaca'))
                         ->icon(Heroicon::OutlinedEnvelopeOpen)
                         ->action(fn (Collection $records) => $records->each->markAsRead())
                         ->deselectRecordsAfterCompletion(),
                     DeleteBulkAction::make(),
                 ]),
             ])
-            ->emptyStateHeading('Belum ada pesan')
-            ->emptyStateDescription('Pesan dari formulir kontak di situs akan muncul di sini.');
+            ->emptyStateHeading(__('Belum ada pesan'))
+            ->emptyStateDescription(__('Pesan dari formulir kontak di situs akan muncul di sini.'));
     }
 
     public static function getPages(): array

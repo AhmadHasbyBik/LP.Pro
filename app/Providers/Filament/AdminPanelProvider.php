@@ -70,22 +70,22 @@ class AdminPanelProvider extends PanelProvider
             ->maxContentWidth(Width::SevenExtraLarge)
             ->unsavedChangesAlerts()
             ->navigationGroups([
-                NavigationGroup::make('Konten Halaman')->collapsible(false),
-                NavigationGroup::make('Kotak Masuk'),
-                NavigationGroup::make('Pengaturan'),
+                NavigationGroup::make(__('Konten Halaman'))->collapsible(false),
+                NavigationGroup::make(__('Kotak Masuk')),
+                NavigationGroup::make(__('Pengaturan')),
             ])
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
                 fn () => Blade::render(<<<'BLADE'
                     <x-filament::button tag="a" href="{{ url('/') }}" target="_blank" rel="noopener"
                         color="gray" size="sm" outlined icon="heroicon-m-arrow-top-right-on-square" icon-position="after">
-                        Lihat Situs
+                        {{ __('Lihat Situs') }}
                     </x-filament::button>
                 BLADE),
             )
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
-                fn () => Blade::render('<p class="seruni-login-note">Panel pengelola situs {{ $name }}</p>', ['name' => static::siteName()]),
+                fn () => Blade::render('<p class="seruni-login-note">{{ __("Panel pengelola situs") }} {{ $name }}</p>', ['name' => static::siteName()]),
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

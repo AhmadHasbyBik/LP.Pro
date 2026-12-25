@@ -10,6 +10,7 @@ use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Stat;
 use App\Models\Testimonial;
+use App\Support\Lokal;
 use App\Support\SiteContent;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -52,6 +53,12 @@ class SiteContentSeeder extends Seeder
     protected function image(string $source, string $directory): ?string
     {
         $path = base_path('assets/'.$source);
+        $inggris = base_path('assets/en/'.$source);
+
+        // Gambar yang memuat tulisan punya versi Inggris di assets/en/.
+        if (Lokal::inggris() && File::exists($inggris)) {
+            $path = $inggris;
+        }
 
         if (! File::exists($path)) {
             return null;
@@ -255,20 +262,29 @@ class SiteContentSeeder extends Seeder
         }
     }
 
-    protected function seedPortfolio(): void
+    /**
+     * Nama folder galeri => kategori.
+     *
+     * @return array<string, string>
+     */
+    protected function galleryCategories(): array
     {
-        if (PortfolioItem::query()->exists()) {
-            return;
-        }
-
-        $categoryLabels = [
+        return [
             'ruang-klinik' => 'Ruang Klinik',
             'perawatan' => 'Perawatan',
             'produk' => 'Produk',
         ];
+    }
 
+    /**
+     * Nama file => judul, lokasi, tahun.
+     *
+     * @return array<string, array{0: string, 1: string|null, 2: string|null}>
+     */
+    protected function galleryMeta(): array
+    {
         // GANTI: judul dan keterangan foto asli
-        $meta = [
+        return [
             'ruang-tunggu' => ['Ruang Tunggu', 'Lantai 1', '2025'],
             'ruang-konsultasi' => ['Ruang Konsultasi Dokter', 'Lantai 1', '2025'],
             'ruang-perawatan-privat' => ['Ruang Perawatan Privat', 'Lantai 2', '2025'],
@@ -279,6 +295,16 @@ class SiteContentSeeder extends Seeder
             'tabir-surya-harian' => ['Tabir Surya Harian', 'Produk klinik', '2025'],
             'rak-produk' => ['Rak Produk', 'Area kasir', '2024'],
         ];
+    }
+
+    protected function seedPortfolio(): void
+    {
+        if (PortfolioItem::query()->exists()) {
+            return;
+        }
+
+        $categoryLabels = $this->galleryCategories();
+        $meta = $this->galleryMeta();
 
         $folders = collect(File::directories(base_path('assets/gallery')))
             ->sortBy(fn ($dir) => array_search(basename($dir), array_keys($categoryLabels)) === false ? 99 : array_search(basename($dir), array_keys($categoryLabels)))

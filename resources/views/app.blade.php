@@ -1,6 +1,7 @@
 @php
     $c = $siteContent ?? null;
     $site = $c['site'] ?? [];
+    $inggris = \App\Support\Lokal::inggris();
     $seo = $c['seo'] ?? [];
     $title = $seo['title'] ?? config('app.name');
     $description = $seo['description'] ?? '';
@@ -13,7 +14,7 @@
         $business = array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'MedicalClinic',
-            '@id' => $canonical.'#bisnis',
+            '@id' => $canonical.($inggris ? '#business' : '#bisnis'),
             'name' => $site['name'] ?? null,
             'description' => $description ?: null,
             'slogan' => $site['tagline'] ?? null,
@@ -32,7 +33,7 @@
                 'addressLocality' => $site['city'] ?? null,
                 'addressRegion' => $seo['province'] ?? null,
                 'postalCode' => $seo['postalCode'] ?? null,
-                'addressCountry' => 'ID',
+                'addressCountry' => $inggris ? config('situs.negara') : 'ID',
             ]) : null,
             'geo' => ! empty($seo['latitude']) ? [
                 '@type' => 'GeoCoordinates',
@@ -52,7 +53,7 @@
                 'priceSpecification' => $s['priceFrom'] ? [
                     '@type' => 'PriceSpecification',
                     'minPrice' => $s['priceFrom'],
-                    'priceCurrency' => 'IDR',
+                    'priceCurrency' => $inggris ? config('situs.kode_uang') : 'IDR',
                 ] : null,
             ]))->values()->all() ?: null,
         ]);
@@ -72,7 +73,7 @@
     }
 @endphp
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ $inggris ? 'en' : 'id' }}"@if ($inggris) data-uang="{{ \App\Support\Lokal::simbolUang() }}"@endif>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -89,7 +90,7 @@
         <meta name="robots" content="{{ app()->isProduction() ? 'index, follow, max-image-preview:large' : 'noindex, nofollow' }}">
 
         <meta property="og:type" content="website">
-        <meta property="og:locale" content="id_ID">
+        <meta property="og:locale" content="{{ $inggris ? 'en_US' : 'id_ID' }}">
         <meta property="og:site_name" content="{{ $site['name'] ?? config('app.name') }}">
         <meta property="og:title" content="{{ $title }}">
         <meta property="og:description" content="{{ $description }}">
@@ -152,6 +153,11 @@
             </script>
         @endif
 
+        @if ($inggris)
+            {{-- Kamus teks halaman publik untuk edisi Inggris --}}
+            <script>window.__TEKS__ = @json(\App\Support\Lokal::teksSitus());</script>
+        @endif
+
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head />
@@ -165,13 +171,13 @@
                 <main style="max-width:48rem;margin:0 auto;padding:2rem;font-family:Georgia,serif;color:#22121B">
                     <h1>{{ $c['hero']['title'] ?? $site['name'] }}</h1>
                     <p>{{ $c['hero']['subtitle'] ?? $description }}</p>
-                    <h2>Perawatan</h2>
+                    <h2>{{ __('Perawatan') }}</h2>
                     <ul>
                         @foreach ($c['services'] ?? [] as $s)
                             <li><strong>{{ $s['title'] }}</strong>: {{ $s['summary'] }}</li>
                         @endforeach
                     </ul>
-                    <h2>Kontak</h2>
+                    <h2>{{ __('Kontak') }}</h2>
                     <p>
                         @if (! empty($site['whatsappNumber']))<a href="https://wa.me/{{ $site['whatsappNumber'] }}">WhatsApp {{ $site['whatsapp'] }}</a><br>@endif
                         @if (! empty($site['email'])){{ $site['email'] }}<br>@endif

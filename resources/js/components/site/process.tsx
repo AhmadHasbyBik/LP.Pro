@@ -1,6 +1,7 @@
 import { m, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
+import { bagian, tr } from '@/lib/i18n';
 import { EASE } from '@/lib/utils';
 import type { ProcessStep } from '@/types';
 import { Aurora, Reveal, SectionLabel, WordReveal } from './primitives';
@@ -13,24 +14,24 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
     if (!steps.length) return null;
 
     return (
-        <section id="alur" aria-labelledby="alur-title" className="section-y relative overflow-hidden bg-stone-100">
+        <section id={bagian('alur')} aria-labelledby="alur-title" className="section-y relative overflow-hidden bg-stone-100">
             <Aurora className="opacity-70" />
             <div className="container-x relative z-[2] grid gap-14 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                     <div className="lg:sticky lg:top-32">
-                        <SectionLabel index="06">Alur perawatan</SectionLabel>
+                        <SectionLabel index="06">{tr('Alur perawatan')}</SectionLabel>
                         <WordReveal
                             id="alur-title"
-                            text="Dari konsultasi sampai kontrol, Anda tahu setiap langkahnya."
-                            highlight="setiap langkahnya."
+                            text={tr('Dari konsultasi sampai kontrol, Anda tahu setiap langkahnya.')}
+                            highlight={tr('setiap langkahnya.')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                         <Reveal delay={0.1}>
                             <p className="mt-6 max-w-md text-stone-600">
-                                Tidak ada tindakan yang dilakukan tanpa penjelasan dan persetujuan Anda. Dokter yang sama mendampingi dari analisis pertama sampai kontrol.
+                                {tr('Tidak ada tindakan yang dilakukan tanpa penjelasan dan persetujuan Anda. Dokter yang sama mendampingi dari analisis pertama sampai kontrol.')}
                             </p>
-                            <a href="#reservasi" className="group mt-8 inline-flex items-center gap-2 border-b border-stone-400 pb-1 font-medium text-stone-900 transition-colors hover:border-rose-500 hover:text-rose-600">
-                                Jadwalkan konsultasi pertama
+                            <a href={`#${bagian('reservasi')}`} className="group mt-8 inline-flex items-center gap-2 border-b border-stone-400 pb-1 font-medium text-stone-900 transition-colors hover:border-rose-500 hover:text-rose-600">
+                                {tr('Jadwalkan konsultasi pertama')}
                                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden />
                             </a>
                         </Reveal>
