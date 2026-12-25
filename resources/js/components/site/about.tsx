@@ -1,5 +1,14 @@
 import type { Site } from '@/types';
-import { ArchReveal, Img, Reveal, SectionLabel, WordReveal } from './primitives';
+import { FloorPlan } from './drawings';
+import {
+    ArchReveal,
+    CropMarks,
+    Dimension,
+    Img,
+    Reveal,
+    SectionLabel,
+    WordReveal,
+} from './primitives';
 
 export function About({ site }: { site: Site }) {
     const { about } = site;
@@ -7,31 +16,49 @@ export function About({ site }: { site: Site }) {
     const paragraphs = (about.body ?? '').split(/\n\s*\n/).filter(Boolean);
 
     return (
-        <section id="tentang" aria-labelledby="tentang-title" className="section-y relative overflow-hidden">
-            {/* Tahun berdiri sebagai elemen visual besar */}
-            {about.foundedYear && (
-                <p
-                    aria-hidden
-                    className="pointer-events-none absolute right-[-2vw] bottom-[-3vw] font-display text-[clamp(8rem,22vw,22rem)] leading-none font-light tracking-[-0.06em] text-transparent select-none [-webkit-text-stroke:1px_var(--color-stone-300)]"
-                >
-                    {about.foundedYear}
-                </p>
-            )}
-
-            <div className="container-x relative grid gap-16 lg:grid-cols-12 lg:gap-10">
+        <section
+            id="tentang"
+            aria-labelledby="tentang-title"
+            className="relative overflow-hidden section-y"
+        >
+            <div className="relative container-x grid gap-16 lg:grid-cols-12 lg:gap-10">
                 <div className="relative self-start pb-10 lg:col-span-5 lg:pb-0">
-                    <ArchReveal className="aspect-[3/4] w-[82%] bg-stone-200">
-                        <Img image={about.image} sizes="(min-width: 1024px) 34vw, 80vw" />
-                    </ArchReveal>
-                    {about.imageSecondary && (
-                        <ArchReveal shape="rect" delay={0.25} className="absolute right-0 -bottom-10 aspect-square w-[46%] rounded-[1.25rem] border-[6px] border-stone-50 bg-stone-200 shadow-[0_30px_60px_-30px_rgb(28_26_23/0.45)]">
-                            <Img image={about.imageSecondary} sizes="(min-width: 1024px) 18vw, 44vw" alt="" />
+                    <div className="relative w-[82%]">
+                        <ArchReveal className="aspect-[3/4] w-full bg-stone-200">
+                            <Img
+                                image={about.image}
+                                sizes="(min-width: 1024px) 34vw, 80vw"
+                            />
                         </ArchReveal>
+                        {/* garis ukur tinggi di sisi kiri */}
+                        <div className="absolute top-0 bottom-0 -left-8 hidden text-stone-400 sm:block lg:-left-10">
+                            <Dimension axis="y" label="2.700" delay={0.4} />
+                        </div>
+                    </div>
+                    {about.imageSecondary && (
+                        <div className="absolute right-0 -bottom-10 w-[46%] text-clay-500">
+                            <Reveal delay={0.5} y={0}>
+                                <CropMarks />
+                            </Reveal>
+                            <ArchReveal
+                                shape="rect"
+                                delay={0.25}
+                                className="aspect-square w-full border-[6px] border-stone-50 bg-stone-200 shadow-[0_30px_60px_-30px_rgb(28_26_23/0.45)]"
+                            >
+                                <Img
+                                    image={about.imageSecondary}
+                                    sizes="(min-width: 1024px) 18vw, 44vw"
+                                    alt=""
+                                />
+                            </ArchReveal>
+                        </div>
                     )}
                 </div>
 
                 <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
-                    <SectionLabel index="01">{about.eyebrow || 'Tentang kami'}</SectionLabel>
+                    <SectionLabel index="01">
+                        {about.eyebrow || 'Tentang kami'}
+                    </SectionLabel>
                     <WordReveal
                         id="tentang-title"
                         text={about.title ?? site.name}
@@ -44,20 +71,62 @@ export function About({ site }: { site: Site }) {
                             </Reveal>
                         ))}
                     </div>
-
-                    {about.values.length > 0 && (
-                        <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2">
-                            {about.values.map((value, i) => (
-                                <Reveal as="li" key={i} delay={i * 0.08} className="border-t border-stone-300 pt-5">
-                                    <span className="font-display text-sm text-clay-500 italic">{String(i + 1).padStart(2, '0')}</span>
-                                    <h3 className="mt-2 text-lg font-semibold tracking-tight text-stone-900">{value.title}</h3>
-                                    {value.description && <p className="mt-2 text-[0.95rem] leading-relaxed text-stone-600">{value.description}</p>}
-                                </Reveal>
-                            ))}
-                        </ul>
-                    )}
                 </div>
             </div>
+
+            {/* Meja gambar: denah tergambar + nilai-nilai studio */}
+            {about.values.length > 0 && (
+                <div className="relative container-x mt-24 lg:mt-36">
+                    <div className="relative grid gap-12 border-t border-stone-300 pt-12 lg:grid-cols-12 lg:gap-10 lg:pt-16">
+                        <div className="relative lg:col-span-6">
+                            <div className="relative rounded-[2px] bg-stone-100/70 blueprint p-5 ring-1 ring-stone-200 sm:p-8">
+                                <FloorPlan className="w-full" />
+                                <p
+                                    aria-hidden
+                                    className="mt-5 flex items-center justify-between gap-4 border-t border-stone-300 pt-4 text-[0.65rem] font-semibold tracking-[0.2em] text-stone-500 uppercase"
+                                >
+                                    <span>Denah lantai · 1:100</span>
+                                    <span className="text-clay-600">
+                                        Lembar A—01
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="lg:col-span-5 lg:col-start-8">
+                            <Reveal>
+                                <p className="text-[0.8rem] font-medium tracking-[0.18em] text-stone-600 uppercase">
+                                    Cara kami bekerja
+                                </p>
+                            </Reveal>
+                            <ul className="mt-6">
+                                {about.values.map((value, i) => (
+                                    <Reveal
+                                        as="li"
+                                        key={i}
+                                        delay={i * 0.08}
+                                        className="group grid grid-cols-[2.75rem_1fr] gap-x-4 border-t border-stone-300 py-6 first:border-t-0 first:pt-0"
+                                    >
+                                        <span className="grid size-9 place-items-center rounded-full border border-stone-300 font-display text-sm text-clay-500 italic transition-colors duration-500 group-hover:border-clay-500 group-hover:bg-clay-500 group-hover:text-stone-50">
+                                            {String(i + 1).padStart(2, '0')}
+                                        </span>
+                                        <div>
+                                            <h3 className="text-lg font-semibold tracking-tight text-stone-900">
+                                                {value.title}
+                                            </h3>
+                                            {value.description && (
+                                                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-stone-600">
+                                                    {value.description}
+                                                </p>
+                                            )}
+                                        </div>
+                                    </Reveal>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            )}
         </section>
     );
 }

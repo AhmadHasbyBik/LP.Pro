@@ -35,3 +35,16 @@ orang berpose ala foto stok. Bingkai foto selalu memakai rasio konsisten (4:5 da
 **Lengkung "lawang" (pintu melengkung).** Utilitas `arch` / `arch-sm` membingkai foto
 "Tentang" dan hero, dibuka dengan mask reveal (`ArchReveal`). Didukung tekstur grain
 halus seperti kertas di seluruh halaman (`grain`).
+
+**Presisi gambar kerja (level Pro).** Lengkung lawang dipasangkan dengan bahasa gambar
+arsitektur agar terasa teliti, bukan lembut:
+
+- Grid kertas kalkir garis rambut (`blueprint`, `blueprint-dark`) dan skala penggaris (`ruler`, `ruler-y`).
+- Garis ukur `Dimension` (ujung miring 45°) dan tanda potong `CropMarks` di sekitar foto.
+- Gambar garis yang tergambar saat digulir (`drawings.tsx`): denah lantai di "Tentang",
+  lengkung konsentris di CTA, garis lengkung + garis tanah berarsir di hero.
+- Kop gambar (title block) di dasar hero, sudut bingkai tegas (`rounded-[2px]`).
+- Interaksi: indeks layanan dengan panel pratinjau menempel, garis konstruksi proses
+  dengan penunjuk tahap, grid karya asimetris dengan kursor "Lihat", lightbox dengan
+  panel info + thumbnail. Semua menghormati `prefers-reduced-motion`.
+
