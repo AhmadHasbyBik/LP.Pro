@@ -10,6 +10,7 @@ use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Stat;
 use App\Models\Testimonial;
+use App\Support\Lokal;
 use App\Support\SiteContent;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -49,6 +50,12 @@ class SiteContentSeeder extends Seeder
     protected function image(string $source, string $directory): ?string
     {
         $path = base_path('assets/'.$source);
+        $inggris = base_path('assets/en/'.$source);
+
+        // Gambar yang memuat tulisan punya versi Inggris di assets/en/.
+        if (Lokal::inggris() && File::exists($inggris)) {
+            $path = $inggris;
+        }
 
         if (! File::exists($path)) {
             return null;
@@ -250,21 +257,30 @@ class SiteContentSeeder extends Seeder
         }
     }
 
-    protected function seedPortfolio(): void
+    /**
+     * Nama folder galeri => kategori.
+     *
+     * @return array<string, string>
+     */
+    protected function galleryCategories(): array
     {
-        if (PortfolioItem::query()->exists()) {
-            return;
-        }
-
-        $categoryLabels = [
+        return [
             'rumah-tinggal' => 'Rumah Tinggal',
             'komersial' => 'Komersial',
             'renovasi' => 'Renovasi',
             'furnitur' => 'Furnitur',
         ];
+    }
 
+    /**
+     * Nama file => judul, lokasi, tahun.
+     *
+     * @return array<string, array{0: string, 1: string|null, 2: string|null}>
+     */
+    protected function galleryMeta(): array
+    {
         // GANTI: judul, lokasi, dan tahun proyek asli
-        $meta = [
+        return [
             'rumah-dago-ruang-keluarga' => ['Ruang Keluarga Rumah Dago', 'Dago, Bandung', '2025'],
             'rumah-ciumbuleuit-fasad' => ['Fasad Rumah Ciumbuleuit', 'Ciumbuleuit, Bandung', '2024'],
             'kamar-utama-setiabudi' => ['Kamar Utama Setiabudi', 'Setiabudi, Bandung', '2025'],
@@ -278,6 +294,16 @@ class SiteContentSeeder extends Seeder
             'meja-kerja-jati' => ['Meja Kerja Jati Solid', 'Workshop Lawang', '2025'],
             'kitchen-set-sage' => ['Kitchen Set Hijau Sage', 'Sukajadi, Bandung', '2025'],
         ];
+    }
+
+    protected function seedPortfolio(): void
+    {
+        if (PortfolioItem::query()->exists()) {
+            return;
+        }
+
+        $categoryLabels = $this->galleryCategories();
+        $meta = $this->galleryMeta();
 
         $folders = collect(File::directories(base_path('assets/gallery')))
             ->sortBy(fn ($dir) => array_search(basename($dir), array_keys($categoryLabels)) === false ? 99 : array_search(basename($dir), array_keys($categoryLabels)))

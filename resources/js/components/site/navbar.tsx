@@ -4,20 +4,21 @@ import { useEffect, useRef, useState } from 'react';
 import { useActiveSection } from '@/hooks/use-active-section';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE, whatsappUrl } from '@/lib/utils';
 import type { Site } from '@/types';
 import { ArchMark, Logo, SocialIcon } from './primitives';
 
 export const NAV_ITEMS = [
-    { id: 'tentang', label: 'Tentang' },
-    { id: 'layanan', label: 'Layanan' },
-    { id: 'proses', label: 'Proses' },
-    { id: 'portofolio', label: 'Karya' },
-    { id: 'testimoni', label: 'Testimoni' },
+    { id: bagian('tentang'), label: tr('Tentang') },
+    { id: bagian('layanan'), label: tr('Layanan') },
+    { id: bagian('proses'), label: tr('Proses') },
+    { id: bagian('portofolio'), label: tr('Karya') },
+    { id: bagian('testimoni'), label: tr('Testimoni') },
     { id: 'faq', label: 'FAQ' },
 ] as const;
 
-const SECTION_IDS = [...NAV_ITEMS.map((n) => n.id), 'kontak'];
+const SECTION_IDS = [...NAV_ITEMS.map((n) => n.id), bagian('kontak')];
 
 export function Navbar({
     site,
@@ -72,10 +73,10 @@ export function Navbar({
     return (
         <>
             <a
-                href="#konten"
+                href={`#${bagian('konten')}`}
                 className="sr-only z-[80] rounded-full bg-ink-900 px-4 py-2 text-stone-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
             >
-                Lewati ke konten
+                {tr('Lewati ke konten')}
             </a>
             <header
                 className={cn(
@@ -86,7 +87,7 @@ export function Navbar({
                 )}
             >
                 <nav
-                    aria-label="Navigasi utama"
+                    aria-label={tr('Navigasi utama')}
                     className="container-x flex h-[4.5rem] items-center justify-between gap-6 lg:h-20"
                 >
                     <a
@@ -95,7 +96,7 @@ export function Navbar({
                             'relative z-[60] shrink-0 transition-colors',
                             open && 'text-stone-50',
                         )}
-                        aria-label={`${site.name}, kembali ke atas`}
+                        aria-label={tr('{0}, kembali ke atas', site.name)}
                     >
                         <Logo
                             name={site.name}
@@ -141,15 +142,15 @@ export function Navbar({
 
                     <div className="flex items-center gap-2">
                         <a
-                            href="#kontak"
+                            href={`#${bagian('kontak')}`}
                             className={cn(
                                 'group hidden items-center gap-2 rounded-full py-2.5 pr-2.5 pl-5 text-[0.94rem] font-medium transition-colors duration-300 sm:inline-flex',
-                                active === 'kontak'
+                                active === bagian('kontak')
                                     ? 'bg-clay-500 text-stone-50'
                                     : 'bg-ink-900 text-stone-50 hover:bg-clay-500',
                             )}
                         >
-                            Konsultasi
+                            {tr('Konsultasi')}
                             <span className="grid size-7 place-items-center rounded-full bg-stone-50/15 transition-transform duration-300 group-hover:rotate-45">
                                 <ArrowUpRight className="size-4" aria-hidden />
                             </span>
@@ -160,7 +161,7 @@ export function Navbar({
                             onClick={() => setOpen((v) => !v)}
                             aria-expanded={open}
                             aria-controls="menu-mobile"
-                            aria-label={open ? 'Tutup menu' : 'Buka menu'}
+                            aria-label={open ? tr('Tutup menu') : tr('Buka menu')}
                             className={cn(
                                 'relative z-[60] grid size-11 place-items-center rounded-full border transition-colors lg:hidden',
                                 open
@@ -201,13 +202,13 @@ export function Navbar({
                     >
                         <ArchMark className="pointer-events-none absolute -right-24 bottom-0 h-[70vh] w-auto text-stone-50/[0.06]" />
                         <nav
-                            aria-label="Navigasi seluler"
+                            aria-label={tr('Navigasi seluler')}
                             className="relative z-[2] container-x flex flex-1 flex-col justify-center pt-24 pb-10"
                         >
                             <ul className="space-y-1">
                                 {[
                                     ...NAV_ITEMS,
-                                    { id: 'kontak', label: 'Kontak' } as const,
+                                    { id: bagian('kontak'), label: tr('Kontak') } as const,
                                 ].map((item, i) => (
                                     <li
                                         key={item.id}

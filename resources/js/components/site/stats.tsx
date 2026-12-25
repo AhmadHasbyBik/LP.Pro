@@ -1,4 +1,5 @@
 import { m } from 'framer-motion';
+import { tr } from '@/lib/i18n';
 import { cn, EASE } from '@/lib/utils';
 import type { Site, Stat } from '@/types';
 import { ArchMark, Counter, Reveal } from './primitives';
@@ -34,18 +35,18 @@ export function Stats({ stats, site }: { stats: Stat[]; site: Site }) {
             <div className="relative z-[2] container-x grid gap-y-4 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-28">
                 <Reveal className="lg:col-span-3 lg:pb-2">
                     <p className="text-[0.75rem] font-medium tracking-[0.18em] text-brass-300 uppercase">
-                        Dalam angka
+                        {tr('Dalam angka')}
                     </p>
                     <h2
                         id="angka-title"
                         className="mt-4 font-display text-display-sm text-stone-50"
                     >
-                        Jejak yang{' '}
+                        {tr('Jejak yang')}{' '}
                         <span className="text-brass-300 italic">
-                            bisa diukur
+                            {tr('bisa diukur')}
                         </span>
                         {site.about.foundedYear
-                            ? `, sejak ${site.about.foundedYear}.`
+                            ? tr(', sejak {0}.', site.about.foundedYear)
                             : '.'}
                     </h2>
                 </Reveal>

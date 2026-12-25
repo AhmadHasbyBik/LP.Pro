@@ -8,6 +8,7 @@ import {
     useRef,
     useState,
 } from 'react';
+import { bagian, LOKAL, tr } from '@/lib/i18n';
 import { cn, EASE, initials } from '@/lib/utils';
 import type { Site, Testimonial } from '@/types';
 import { Img, Reveal, SectionLabel, Stars, WordReveal } from './primitives';
@@ -98,18 +99,18 @@ export function Testimonials({
 
     return (
         <section
-            id="testimoni"
+            id={bagian('testimoni')}
             aria-labelledby="testimoni-title"
             className="relative overflow-hidden bg-stone-100 section-y"
         >
             <div className="container-x">
                 <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="05">Testimoni</SectionLabel>
+                        <SectionLabel index="05">{tr('Testimoni')}</SectionLabel>
                         <WordReveal
                             id="testimoni-title"
-                            text="Cerita dari mereka yang sudah pulang ke ruang barunya."
-                            highlight="pulang"
+                            text={tr('Cerita dari mereka yang sudah pulang ke ruang barunya.')}
+                            highlight={tr('pulang')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                     </div>
@@ -120,7 +121,7 @@ export function Testimonials({
                         {site.rating && (
                             <div className="lg:mr-auto lg:ml-12">
                                 <p className="font-display text-5xl leading-none tracking-tight text-stone-900">
-                                    {site.rating.value.toLocaleString('id-ID')}
+                                    {site.rating.value.toLocaleString(LOKAL)}
                                 </p>
                                 <Stars
                                     value={site.rating.value}
@@ -128,7 +129,7 @@ export function Testimonials({
                                 />
                                 {site.rating.count && (
                                     <p className="mt-1 text-sm text-stone-500">
-                                        {site.rating.count} ulasan Google
+                                        {site.rating.count}{' '}{tr('ulasan Google')}
                                     </p>
                                 )}
                             </div>
@@ -137,7 +138,7 @@ export function Testimonials({
                             <button
                                 type="button"
                                 onClick={() => go(-1)}
-                                aria-label="Testimoni sebelumnya"
+                                aria-label={tr('Testimoni sebelumnya')}
                                 className="grid size-12 place-items-center rounded-full border border-stone-300 text-stone-900 transition-colors hover:border-ink-900 hover:bg-ink-900 hover:text-stone-50"
                             >
                                 <ArrowLeft className="size-5" aria-hidden />
@@ -145,7 +146,7 @@ export function Testimonials({
                             <button
                                 type="button"
                                 onClick={() => go(1)}
-                                aria-label="Testimoni berikutnya"
+                                aria-label={tr('Testimoni berikutnya')}
                                 className="grid size-12 place-items-center rounded-full border border-stone-300 text-stone-900 transition-colors hover:border-ink-900 hover:bg-ink-900 hover:text-stone-50"
                             >
                                 <ArrowRight className="size-5" aria-hidden />
@@ -158,7 +159,7 @@ export function Testimonials({
                     className="mt-14 [clip-path:inset(-4rem_-100vw_-4rem_0)] lg:mt-16"
                     role="region"
                     aria-roledescription="carousel"
-                    aria-label="Testimoni klien"
+                    aria-label={tr('Testimoni klien')}
                     onPointerEnter={() => setPaused(true)}
                     onPointerLeave={() => setPaused(false)}
                     onFocusCapture={() => setPaused(true)}
@@ -178,7 +179,7 @@ export function Testimonials({
                             <article
                                 key={t.id}
                                 aria-roledescription="slide"
-                                aria-label={`${i + 1} dari ${items.length}`}
+                                aria-label={tr('{0} dari {1}', i + 1, items.length)}
                                 aria-hidden={
                                     i < index || i >= index + perView
                                         ? true
@@ -270,7 +271,7 @@ export function Testimonials({
                                                     : 'text-stone-500',
                                             )}
                                         >
-                                            Proyek: {t.project}
+                                            {tr('Proyek:')}{' '}{t.project}
                                         </p>
                                     )}
                                 </div>

@@ -2,7 +2,9 @@ import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useId, useState } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
-import { cn, EASE, formatRupiah, whatsappUrl } from '@/lib/utils';
+import { bagian, tr } from '@/lib/i18n';
+import { isiFormulir } from '@/lib/isi-formulir';
+import { cn, EASE, formatUang, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
 import {
     CropMarks,
@@ -10,7 +12,7 @@ import {
     Reveal,
     SectionLabel,
     ServiceIcon,
-    WhatsappIcon,
+    IkonTanya,
     WordReveal,
 } from './primitives';
 
@@ -29,7 +31,7 @@ function Price({
                     tone === 'dark' ? 'text-stone-500' : 'text-stone-300',
                 )}
             >
-                {service.priceFrom ? 'Mulai dari' : 'Harga'}
+                {service.priceFrom ? tr('Mulai dari') : tr('Harga')}
             </p>
             <p
                 className={cn(
@@ -38,8 +40,8 @@ function Price({
                 )}
             >
                 {service.priceFrom
-                    ? formatRupiah(service.priceFrom)
-                    : 'Sesuai kebutuhan'}
+                    ? formatUang(service.priceFrom)
+                    : tr('Sesuai kebutuhan')}
                 {service.priceFrom && service.priceUnit && (
                     <span
                         className={cn(
@@ -78,18 +80,16 @@ function AskButton({
     tone?: 'dark' | 'light' | 'clay';
     compact?: boolean;
 }) {
-    const message = `Halo ${site.name}, saya tertarik dengan layanan *${service.title}*. Boleh minta info lebih lanjut?`;
-    const url = whatsappUrl(site.whatsappNumber, message) ?? '#kontak';
+    const message = tr('Halo {0}, saya tertarik dengan layanan *{1}*. Boleh minta info lebih lanjut?', site.name, service.title);
+    const wa = whatsappUrl(site.whatsappNumber, message);
     return (
         <a
-            href={url}
-            target="_blank"
+            href={wa ?? `#${bagian('kontak')}`}
+            target={wa ? '_blank' : undefined}
             rel="noopener"
-            onClick={() =>
-                trackWhatsapp('service_card', { service: service.title })
-            }
-            aria-label={`Tanya via WhatsApp: layanan ${service.title}`}
-            title={`Tanya ${service.title} via WhatsApp`}
+            onClick={() => (wa ? trackWhatsapp('service_card', { service: service.title }) : isiFormulir({ service: service.title, message }))}
+            aria-label={tr('Tanya via WhatsApp: layanan {0}', service.title)}
+            title={tr('Tanya {0} via WhatsApp', service.title)}
             className={cn(
                 'group/btn inline-flex shrink-0 items-center gap-2 rounded-full text-sm font-medium transition-colors duration-300',
                 compact ? 'size-12 justify-center' : 'py-2.5 pr-2.5 pl-4',
@@ -100,11 +100,11 @@ function AskButton({
                     'bg-stone-50 text-clay-700 hover:bg-stone-100',
             )}
         >
-            <WhatsappIcon className={compact ? 'size-5' : 'size-4'} />
+            <IkonTanya wa={!!wa} className={compact ? 'size-5' : 'size-4'} />
             {!compact && (
                 <>
-                    <span className="hidden sm:inline">Tanya via WhatsApp</span>
-                    <span className="sm:hidden">Tanya</span>
+                    <span className="hidden sm:inline">{wa ? tr('Tanya via WhatsApp') : tr('Tanya layanan ini')}</span>
+                    <span className="sm:hidden">{tr('Tanya')}</span>
                     <span className="grid size-6 place-items-center rounded-full bg-current/10 transition-transform duration-300 group-hover/btn:rotate-45">
                         <ArrowUpRight className="size-3.5" aria-hidden />
                     </span>
@@ -229,7 +229,7 @@ function Preview({
                         </span>
                         {service.featured && (
                             <span className="rounded-full bg-brass-400 px-3 py-1 text-[0.7rem] font-semibold tracking-wide text-ink-950 uppercase">
-                                Paling diminati
+                                {tr('Paling diminati')}
                             </span>
                         )}
                     </div>
@@ -305,18 +305,18 @@ export function Services({
 
     return (
         <section
-            id="layanan"
+            id={bagian('layanan')}
             aria-labelledby="layanan-title"
             className="relative bg-stone-50 section-y"
         >
             <div className="container-x">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="02">Layanan</SectionLabel>
+                        <SectionLabel index="02">{tr('Layanan')}</SectionLabel>
                         <WordReveal
                             id="layanan-title"
-                            text="Satu studio untuk merancang, membangun, dan merawat ruang Anda."
-                            highlight="merawat"
+                            text={tr('Satu studio untuk merancang, membangun, dan merawat ruang Anda.')}
+                            highlight={tr('merawat')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                     </div>
@@ -325,16 +325,14 @@ export function Services({
                         delay={0.15}
                     >
                         <p className="text-stone-600">
-                            Harga di bawah adalah titik awal yang jujur. Angka
-                            pastinya kami tuliskan rinci di RAB setelah survei,
-                            tanpa biaya tersembunyi.
+                            {tr('Harga di bawah adalah titik awal yang jujur. Angka pastinya kami tuliskan rinci di RAB setelah survei, tanpa biaya tersembunyi.')}
                         </p>
                     </Reveal>
                 </div>
 
                 <div className="mt-14 lg:mt-20 lg:grid lg:grid-cols-12 lg:gap-x-10 xl:gap-x-16">
                     <ul
-                        aria-label="Daftar layanan"
+                        aria-label={tr('Daftar layanan')}
                         className="border-t border-stone-300 lg:col-span-6"
                     >
                         {services.map((service, i) => {
@@ -396,8 +394,8 @@ export function Services({
                                                 )}
                                             >
                                                 {service.priceFrom
-                                                    ? `Mulai ${formatRupiah(service.priceFrom)}${service.priceUnit ? ` ${service.priceUnit}` : ''}`
-                                                    : 'Harga sesuai kebutuhan'}
+                                                    ? tr('Mulai {0}{1}', formatUang(service.priceFrom), service.priceUnit ? ` ${service.priceUnit}` : '')
+                                                    : tr('Harga sesuai kebutuhan')}
                                             </span>
                                         </span>
                                         <span
@@ -457,7 +455,7 @@ export function Services({
                                                         />
                                                         {service.featured && (
                                                             <span className="absolute top-4 right-4 rounded-full bg-brass-400 px-3 py-1 text-[0.7rem] font-semibold tracking-wide text-ink-950 uppercase">
-                                                                Paling diminati
+                                                                {tr('Paling diminati')}
                                                             </span>
                                                         )}
                                                     </div>

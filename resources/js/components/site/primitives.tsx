@@ -7,23 +7,11 @@ import {
     useSpring,
 } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
-import {
-    Armchair,
-    Building2,
-    DraftingCompass,
-    Hammer,
-    House,
-    Lamp,
-    LayoutGrid,
-    PaintRoller,
-    Ruler,
-    Sofa,
-    Store,
-    Trees,
-} from 'lucide-react';
+import { Armchair, Building2, DraftingCompass, Hammer, House, Lamp, LayoutGrid, MessageCircle, PaintRoller, Ruler, Sofa, Store, Trees } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
+import { LOKAL, tr } from '@/lib/i18n';
 import { cn, EASE } from '@/lib/utils';
 import type { ResponsiveImage } from '@/types';
 
@@ -475,7 +463,7 @@ export function Counter({
     const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
     const reduce = useReducedMotion();
     const format = (n: number) =>
-        n.toLocaleString('id-ID', {
+        n.toLocaleString(LOKAL, {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals,
         });
@@ -715,7 +703,7 @@ export function Stars({
         <span
             className={cn('inline-flex gap-0.5', className)}
             role="img"
-            aria-label={`Rating ${value} dari 5`}
+            aria-label={tr('Rating {0} dari 5', value)}
         >
             {Array.from({ length: 5 }, (_, i) => (
                 <svg
@@ -735,4 +723,9 @@ export function Stars({
             ))}
         </span>
     );
+}
+
+/** Ikon tombol tanya: logo WhatsApp bila nomornya diisi, selain itu gelembung pesan biasa. */
+export function IkonTanya({ wa, className }: IconProps & { wa: boolean }) {
+    return wa ? <WhatsappIcon className={className} /> : <MessageCircle className={className} aria-hidden />;
 }

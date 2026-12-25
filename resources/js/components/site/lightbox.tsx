@@ -3,6 +3,7 @@ import type { PanInfo } from 'framer-motion';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
+import { tr } from '@/lib/i18n';
 import { cn, EASE } from '@/lib/utils';
 import type { PortfolioItem } from '@/types';
 
@@ -117,7 +118,7 @@ export default function Lightbox({
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={`Galeri: ${item.title}`}
+            aria-label={tr('Galeri: {0}', item.title)}
             className="fixed inset-0 z-[70] flex flex-col bg-ink-950 text-stone-50 lg:grid lg:grid-cols-[1fr_22rem]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -140,7 +141,7 @@ export default function Lightbox({
                         data-close
                         type="button"
                         onClick={onClose}
-                        aria-label="Tutup galeri (Esc)"
+                        aria-label={tr('Tutup galeri (Esc)')}
                         className="grid size-11 place-items-center rounded-full border border-stone-50/20 transition-colors hover:bg-stone-50 hover:text-ink-950 lg:hidden"
                     >
                         <X className="size-5" aria-hidden />
@@ -203,7 +204,7 @@ export default function Lightbox({
                     <button
                         type="button"
                         onClick={() => go(-1)}
-                        aria-label="Foto sebelumnya"
+                        aria-label={tr('Foto sebelumnya')}
                         className="absolute left-3 grid size-12 place-items-center rounded-full border border-stone-50/15 bg-ink-950/40 backdrop-blur transition-colors hover:bg-stone-50 hover:text-ink-950 sm:left-6"
                     >
                         <ArrowLeft className="size-5" aria-hidden />
@@ -211,7 +212,7 @@ export default function Lightbox({
                     <button
                         type="button"
                         onClick={() => go(1)}
-                        aria-label="Foto berikutnya"
+                        aria-label={tr('Foto berikutnya')}
                         className="absolute right-3 grid size-12 place-items-center rounded-full border border-stone-50/15 bg-ink-950/40 backdrop-blur transition-colors hover:bg-stone-50 hover:text-ink-950 sm:right-6"
                     >
                         <ArrowRight className="size-5" aria-hidden />
@@ -239,7 +240,7 @@ export default function Lightbox({
                             key={it.id}
                             type="button"
                             onClick={() => goTo(i)}
-                            aria-label={`Foto ${i + 1}: ${it.title}`}
+                            aria-label={tr('Foto {0}: {1}', i + 1, it.title)}
                             aria-current={i === index ? 'true' : undefined}
                             className={cn(
                                 'relative h-14 w-16 shrink-0 overflow-hidden rounded-[2px] transition-[opacity,outline-color] duration-300 sm:h-16 sm:w-20',
@@ -270,7 +271,7 @@ export default function Lightbox({
                         data-close
                         type="button"
                         onClick={onClose}
-                        aria-label="Tutup galeri (Esc)"
+                        aria-label={tr('Tutup galeri (Esc)')}
                         className="grid size-11 place-items-center rounded-full border border-stone-50/20 transition-colors hover:bg-stone-50 hover:text-ink-950"
                     >
                         <X className="size-5" aria-hidden />
@@ -306,7 +307,7 @@ export default function Lightbox({
                             {item.location && (
                                 <div>
                                     <dt className="text-[0.68rem] tracking-[0.18em] text-stone-500 uppercase">
-                                        Lokasi
+                                        {tr('Lokasi')}
                                     </dt>
                                     <dd className="mt-1 text-stone-200">
                                         {item.location}
@@ -316,7 +317,7 @@ export default function Lightbox({
                             {item.year && (
                                 <div>
                                     <dt className="text-[0.68rem] tracking-[0.18em] text-stone-500 uppercase">
-                                        Tahun
+                                        {tr('Tahun')}
                                     </dt>
                                     <dd className="mt-1 text-stone-200">
                                         {item.year}
@@ -327,7 +328,7 @@ export default function Lightbox({
                     </m.div>
                 </AnimatePresence>
                 <p className="mt-10 border-t border-stone-50/10 pt-5 text-xs text-stone-400">
-                    Gunakan ← → untuk berpindah, Esc untuk menutup
+                    {tr('Gunakan ← → untuk berpindah, Esc untuk menutup')}
                 </p>
             </aside>
         </m.div>

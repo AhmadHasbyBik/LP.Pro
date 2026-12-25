@@ -1,3 +1,4 @@
+import { bagian, tr } from '@/lib/i18n';
 import type { Site } from '@/types';
 import { FloorPlan } from './drawings';
 import {
@@ -17,7 +18,7 @@ export function About({ site }: { site: Site }) {
 
     return (
         <section
-            id="tentang"
+            id={bagian('tentang')}
             aria-labelledby="tentang-title"
             className="relative overflow-hidden section-y"
         >
@@ -57,7 +58,7 @@ export function About({ site }: { site: Site }) {
 
                 <div className="lg:col-span-6 lg:col-start-7 lg:pt-10">
                     <SectionLabel index="01">
-                        {about.eyebrow || 'Tentang kami'}
+                        {about.eyebrow || tr('Tentang kami')}
                     </SectionLabel>
                     <WordReveal
                         id="tentang-title"
@@ -85,9 +86,9 @@ export function About({ site }: { site: Site }) {
                                     aria-hidden
                                     className="mt-5 flex items-center justify-between gap-4 border-t border-stone-300 pt-4 text-[0.65rem] font-semibold tracking-[0.2em] text-stone-500 uppercase"
                                 >
-                                    <span>Denah lantai · 1:100</span>
+                                    <span>{tr('Denah lantai · 1:100')}</span>
                                     <span className="text-clay-600">
-                                        Lembar A—01
+                                        {tr('Lembar A—01')}
                                     </span>
                                 </p>
                             </div>
@@ -96,7 +97,7 @@ export function About({ site }: { site: Site }) {
                         <div className="lg:col-span-5 lg:col-start-8">
                             <Reveal>
                                 <p className="text-[0.8rem] font-medium tracking-[0.18em] text-stone-600 uppercase">
-                                    Cara kami bekerja
+                                    {tr('Cara kami bekerja')}
                                 </p>
                             </Reveal>
                             <ul className="mt-6">

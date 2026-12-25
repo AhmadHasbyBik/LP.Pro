@@ -1,7 +1,8 @@
 import { AnimatePresence, m } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { MessageCircle, Plus } from 'lucide-react';
 import { useId, useState } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE, whatsappUrl } from '@/lib/utils';
 import type { Faq as FaqItem, Site } from '@/types';
 import { Reveal, SectionLabel, WhatsappIcon, WordReveal } from './primitives';
@@ -88,7 +89,7 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
     if (!faqs.length) return null;
     const wa = whatsappUrl(
         site.whatsappNumber,
-        `Halo ${site.name}, saya punya pertanyaan:`,
+        tr('Halo {0}, saya punya pertanyaan:', site.name),
     );
 
     return (
@@ -103,8 +104,8 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
                         <SectionLabel index="06">FAQ</SectionLabel>
                         <WordReveal
                             id="faq-title"
-                            text="Yang sering ditanyakan sebelum mulai."
-                            highlight="sebelum"
+                            text={tr('Yang sering ditanyakan sebelum mulai.')}
+                            highlight={tr('sebelum')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                         <Reveal
@@ -112,11 +113,10 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
                             className="mt-8 rounded-[2px] bg-stone-100 p-6 ring-1 ring-stone-200"
                         >
                             <p className="font-medium text-stone-900">
-                                Pertanyaan Anda tidak ada di sini?
+                                {tr('Pertanyaan Anda tidak ada di sini?')}
                             </p>
                             <p className="mt-1 text-sm text-stone-600">
-                                Tim kami membalas di jam kerja, biasanya kurang
-                                dari 1 jam.
+                                {tr('Tim kami membalas di jam kerja, biasanya kurang dari 1 jam.')}
                             </p>
                             {wa && (
                                 <a
@@ -126,8 +126,12 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
                                     onClick={() => trackWhatsapp('faq')}
                                     className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-clay-600 hover:text-clay-700"
                                 >
-                                    <WhatsappIcon className="size-4" /> Tanya
-                                    langsung via WhatsApp
+                                    <WhatsappIcon className="size-4" />{' '}{tr('Tanya langsung via WhatsApp')}
+                                </a>
+                            )}
+                            {!wa && (
+                                <a href={`#${bagian('kontak')}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-clay-600 hover:text-clay-700">
+                                    <MessageCircle className="size-4" /> {tr('Hubungi kami')}
                                 </a>
                             )}
                         </Reveal>

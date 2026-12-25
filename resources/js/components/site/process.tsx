@@ -7,22 +7,23 @@ import {
 } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE } from '@/lib/utils';
 import type { ProcessStep } from '@/types';
 import { Reveal, SectionLabel, WordReveal } from './primitives';
 
 const ANGKA = [
-    'Nol',
-    'Satu',
-    'Dua',
-    'Tiga',
-    'Empat',
-    'Lima',
-    'Enam',
-    'Tujuh',
-    'Delapan',
-    'Sembilan',
-    'Sepuluh',
+    tr('Nol'),
+    tr('Satu'),
+    tr('Dua'),
+    tr('Tiga'),
+    tr('Empat'),
+    tr('Lima'),
+    tr('Enam'),
+    tr('Tujuh'),
+    tr('Delapan'),
+    tr('Sembilan'),
+    tr('Sepuluh'),
 ];
 
 export function Process({ steps }: { steps: ProcessStep[] }) {
@@ -52,7 +53,7 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
 
     return (
         <section
-            id="proses"
+            id={bagian('proses')}
             aria-labelledby="proses-title"
             className="relative overflow-hidden bg-stone-100 section-y"
         >
@@ -63,25 +64,23 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
             <div className="relative container-x grid gap-14 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                     <div className="lg:sticky lg:top-32">
-                        <SectionLabel index="03">Proses kerja</SectionLabel>
+                        <SectionLabel index="03">{tr('Proses kerja')}</SectionLabel>
                         <WordReveal
                             id="proses-title"
                             // Jumlah mengikuti data di admin (tambah/hapus langkah tidak membuat judul salah).
-                            text={`${ANGKA[steps.length] ?? steps.length} langkah yang jelas, tanpa kejutan di tengah jalan.`}
-                            highlight="jelas,"
+                            text={tr('{0} langkah yang jelas, tanpa kejutan di tengah jalan.', ANGKA[steps.length] ?? steps.length)}
+                            highlight={tr('jelas,')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                         <Reveal delay={0.1}>
                             <p className="mt-6 max-w-md text-stone-600">
-                                Anda selalu tahu proyek sedang di tahap mana,
-                                siapa yang mengerjakan, dan berapa biayanya.
-                                Setiap tahap baru dimulai setelah Anda setuju.
+                                {tr('Anda selalu tahu proyek sedang di tahap mana, siapa yang mengerjakan, dan berapa biayanya. Setiap tahap baru dimulai setelah Anda setuju.')}
                             </p>
                             <a
-                                href="#kontak"
+                                href={`#${bagian('kontak')}`}
                                 className="group relative mt-8 inline-flex items-center gap-2 pb-1 font-medium text-stone-900 transition-colors hover:text-clay-600"
                             >
-                                Mulai dari langkah pertama
+                                {tr('Mulai dari langkah pertama')}
                                 <ArrowUpRight
                                     className="size-4 transition-transform duration-300 group-hover:rotate-45"
                                     aria-hidden
@@ -127,7 +126,7 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
                                     / {pad(steps.length)}
                                 </span>
                                 <span className="mt-1 block text-[0.7rem] font-semibold tracking-[0.2em] text-stone-500 uppercase">
-                                    Tahap saat ini
+                                    {tr('Tahap saat ini')}
                                 </span>
                             </span>
                         </div>

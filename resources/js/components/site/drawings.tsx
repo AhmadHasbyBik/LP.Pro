@@ -1,4 +1,5 @@
 import { m } from 'framer-motion';
+import { tr } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { drawVariants, fadeVariants } from './primitives';
 
@@ -79,15 +80,15 @@ const LABELS: {
     className?: string;
     rotate?: boolean;
 }[] = [
-    { x: 200, y: 140, t: 'R. KELUARGA' },
-    { x: 515, y: 160, t: 'KAMAR' },
-    { x: 420, y: 262, t: 'DAPUR & MAKAN' },
+    { x: 200, y: 140, t: tr('R. KELUARGA') },
+    { x: 515, y: 160, t: tr('KAMAR') },
+    { x: 420, y: 262, t: tr('DAPUR & MAKAN') },
     { x: 195, y: 32, t: '5.400', className: 'fill-clay-600' },
     { x: 455, y: 32, t: '4.800', className: 'fill-clay-600' },
     { x: 18, y: 240, t: '6.800', className: 'fill-clay-600', rotate: true },
     { x: 20, y: 173.5, t: 'A', className: 'fill-clay-600' },
     { x: 620, y: 173.5, t: 'A', className: 'fill-clay-600' },
-    { x: 612, y: 450, t: 'U' },
+    { x: 612, y: 450, t: tr('U') },
 ];
 
 export function FloorPlan({ className }: { className?: string }) {

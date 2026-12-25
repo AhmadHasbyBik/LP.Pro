@@ -11,6 +11,8 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { track, trackWhatsapp } from '@/lib/analytics';
+import { bagian, INGGRIS, tr } from '@/lib/i18n';
+import { saatIsiFormulir } from '@/lib/isi-formulir';
 import { cn, EASE, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
 import {
@@ -59,7 +61,7 @@ function LazyMap({ src, title }: { src: string; title: string }) {
                 />
             ) : (
                 <div className="absolute inset-0 grid place-items-center text-sm text-stone-600">
-                    Memuat peta…
+                    {tr('Memuat peta…')}
                 </div>
             )}
         </div>
@@ -90,7 +92,7 @@ function Field({
                 {label}
                 {optional && (
                     <span className="text-xs font-normal text-stone-500">
-                        opsional
+                        {tr('opsional')}
                     </span>
                 )}
             </label>
@@ -140,6 +142,16 @@ export function Contact({
         started_at: 0,
     });
 
+    // Isian dari tombol lain di halaman (kartu, kalkulator, reservasi).
+    useEffect(
+        () =>
+            saatIsiFormulir(({ service, message, name }) => {
+                setSentName(null);
+                form.setData((lama) => ({ ...lama, service: service ?? lama.service, message: message ?? lama.message, name: name || lama.name }));
+            }),
+        [], // eslint-disable-line react-hooks/exhaustive-deps
+    );
+
     const submit = (e: FormEvent) => {
         e.preventDefault();
         form.transform((data) => ({ ...data, started_at: startedAt.current }));
@@ -176,14 +188,14 @@ export function Contact({
         },
         site.whatsapp && {
             icon: WhatsappIcon,
-            label: 'WhatsApp',
+            label: tr('WhatsApp'),
             value: site.whatsapp,
             href: wa,
             wa: true,
         },
         site.phone && {
             icon: Phone,
-            label: 'Telepon',
+            label: tr('Telepon'),
             value: site.phone,
             href: `tel:${site.phone.replace(/[^\d+]/g, '')}`,
         },
@@ -195,7 +207,7 @@ export function Contact({
         },
         site.openingHours && {
             icon: Clock,
-            label: 'Jam kerja',
+            label: tr('Jam kerja'),
             value: site.openingHours,
         },
     ].filter(Boolean) as {
@@ -208,23 +220,22 @@ export function Contact({
 
     return (
         <section
-            id="kontak"
+            id={bagian('kontak')}
             aria-labelledby="kontak-title"
             className="relative bg-stone-100 section-y"
         >
             <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-5">
-                    <SectionLabel index="07">Kontak</SectionLabel>
+                    <SectionLabel index="07">{tr('Kontak')}</SectionLabel>
                     <WordReveal
                         id="kontak-title"
-                        text="Mari bicara tentang ruang Anda."
-                        highlight="ruang"
+                        text={tr('Mari bicara tentang ruang Anda.')}
+                        highlight={tr('ruang')}
                         className="mt-6 font-display text-display-md text-stone-900"
                     />
                     <Reveal delay={0.1}>
                         <p className="mt-6 max-w-md text-stone-600">
-                            Isi formulir singkat ini dan kami hubungi lewat
-                            WhatsApp di hari yang sama, pada jam kerja.
+                            {tr('Isi formulir singkat ini dan kami hubungi lewat WhatsApp di hari yang sama, pada jam kerja.')}
                         </p>
                     </Reveal>
 
@@ -312,7 +323,7 @@ export function Contact({
                         <div className="mt-10">
                             <LazyMap
                                 src={site.mapsEmbedUrl}
-                                title={`Lokasi ${site.name} di Google Maps`}
+                                title={tr('Lokasi {0} di Google Maps', site.name)}
                             />
                         </div>
                     )}
@@ -370,13 +381,11 @@ export function Contact({
                                         </svg>
                                     </m.div>
                                     <h3 className="mt-8 font-display text-display-sm text-stone-900">
-                                        Terima kasih
+                                        {tr('Terima kasih')}
                                         {sentName ? `, ${sentName}` : ''}.
                                     </h3>
                                     <p className="mt-3 max-w-sm text-stone-600">
-                                        Pesan Anda sudah kami terima. Tim kami
-                                        akan menghubungi lewat WhatsApp di hari
-                                        yang sama pada jam kerja.
+                                        {tr('Pesan Anda sudah kami terima. Tim kami akan menghubungi lewat WhatsApp di hari yang sama pada jam kerja.')}
                                     </p>
                                     <div className="mt-8 flex flex-wrap justify-center gap-3">
                                         {wa && (
@@ -392,7 +401,7 @@ export function Contact({
                                                 className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-medium text-stone-50 hover:bg-clay-500"
                                             >
                                                 <WhatsappIcon className="size-4" />{' '}
-                                                Butuh cepat? Chat sekarang
+                                                {tr('Butuh cepat? Chat sekarang')}
                                             </a>
                                         )}
                                         <button
@@ -403,7 +412,7 @@ export function Contact({
                                             }}
                                             className="rounded-full px-5 py-3 text-sm font-medium text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100"
                                         >
-                                            Kirim pesan lain
+                                            {tr('Kirim pesan lain')}
                                         </button>
                                     </div>
                                 </m.div>
@@ -421,7 +430,7 @@ export function Contact({
                                 >
                                     <div className="flex items-center justify-between gap-4 pb-2">
                                         <h3 className="font-display text-display-sm text-stone-900">
-                                            Ceritakan rencana Anda
+                                            {tr('Ceritakan rencana Anda')}
                                         </h3>
                                         <ArchMark className="hidden h-9 w-7 text-brass-400 sm:block" />
                                     </div>
@@ -432,7 +441,7 @@ export function Contact({
                                         className="absolute -left-[9999px] h-px w-px overflow-hidden"
                                     >
                                         <label htmlFor="website">
-                                            Situs web
+                                            {tr('Situs web')}
                                         </label>
                                         <input
                                             id="website"
@@ -452,7 +461,7 @@ export function Contact({
                                     <div className="grid gap-5 sm:grid-cols-2">
                                         <Field
                                             id="name"
-                                            label="Nama"
+                                            label={tr('Nama')}
                                             error={err.name}
                                         >
                                             <input
@@ -473,7 +482,7 @@ export function Contact({
                                                         ? 'name-error'
                                                         : undefined
                                                 }
-                                                placeholder="Nama Anda"
+                                                placeholder={tr('Nama Anda')}
                                                 className={inputClass(
                                                     !!err.name,
                                                 )}
@@ -481,7 +490,7 @@ export function Contact({
                                         </Field>
                                         <Field
                                             id="whatsapp"
-                                            label="Nomor WhatsApp"
+                                            label={tr('Nomor WhatsApp')}
                                             error={err.whatsapp}
                                         >
                                             <input
@@ -504,7 +513,7 @@ export function Contact({
                                                         ? 'whatsapp-error'
                                                         : undefined
                                                 }
-                                                placeholder="0812 3456 7890"
+                                                placeholder={INGGRIS ? '(555) 555-0123' : '0812 3456 7890'}
                                                 className={inputClass(
                                                     !!err.whatsapp,
                                                 )}
@@ -514,7 +523,7 @@ export function Contact({
                                     <div className="grid gap-5 sm:grid-cols-2">
                                         <Field
                                             id="service"
-                                            label="Layanan yang diminati"
+                                            label={tr('Layanan yang diminati')}
                                             optional
                                             error={err.service}
                                         >
@@ -534,7 +543,7 @@ export function Contact({
                                                 )}
                                             >
                                                 <option value="">
-                                                    Pilih layanan…
+                                                    {tr('Pilih layanan…')}
                                                 </option>
                                                 {services.map((s) => (
                                                     <option
@@ -544,8 +553,8 @@ export function Contact({
                                                         {s.title}
                                                     </option>
                                                 ))}
-                                                <option value="Lainnya">
-                                                    Lainnya / belum yakin
+                                                <option value={tr('Lainnya')}>
+                                                    {tr('Lainnya / belum yakin')}
                                                 </option>
                                             </select>
                                         </Field>
@@ -573,7 +582,7 @@ export function Contact({
                                                         ? 'email-error'
                                                         : undefined
                                                 }
-                                                placeholder="nama@email.com"
+                                                placeholder={INGGRIS ? 'you@email.com' : 'nama@email.com'}
                                                 className={inputClass(
                                                     !!err.email,
                                                 )}
@@ -582,9 +591,9 @@ export function Contact({
                                     </div>
                                     <Field
                                         id="message"
-                                        label="Pesan"
+                                        label={tr('Pesan')}
                                         error={err.message}
-                                        hint="Misal: luas ruang, lokasi, perkiraan anggaran, dan target selesai."
+                                        hint={tr('Misal: luas ruang, lokasi, perkiraan anggaran, dan target selesai.')}
                                     >
                                         <textarea
                                             id="message"
@@ -604,7 +613,7 @@ export function Contact({
                                                     ? 'message-error'
                                                     : 'message-hint'
                                             }
-                                            placeholder="Saya ingin merenovasi dapur 3×4 m di Antapani…"
+                                            placeholder={tr('Saya ingin merenovasi dapur 3×4 m di Antapani…')}
                                             className={cn(
                                                 inputClass(!!err.message),
                                                 'resize-y',
@@ -617,8 +626,7 @@ export function Contact({
                                             id="form-note"
                                             className="text-xs text-stone-500"
                                         >
-                                            Data Anda hanya dipakai untuk
-                                            membalas pesan ini.
+                                            {tr('Data Anda hanya dipakai untuk membalas pesan ini.')}
                                         </p>
                                         <button
                                             type="submit"
@@ -626,8 +634,8 @@ export function Contact({
                                             className="group inline-flex items-center justify-center gap-3 rounded-full bg-clay-500 py-3 pr-3 pl-7 font-medium text-stone-50 transition-colors hover:bg-clay-600 disabled:cursor-wait disabled:opacity-80"
                                         >
                                             {form.processing
-                                                ? 'Mengirim…'
-                                                : 'Kirim pesan'}
+                                                ? tr('Mengirim…')
+                                                : tr('Kirim pesan')}
                                             <span className="grid size-9 place-items-center rounded-full bg-stone-50 text-clay-600">
                                                 {form.processing ? (
                                                     <LoaderCircle

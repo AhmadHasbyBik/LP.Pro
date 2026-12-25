@@ -7,6 +7,7 @@ import {
 } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE } from '@/lib/utils';
 import type { PortfolioItem } from '@/types';
 import { CropMarks, Img, Reveal, SectionLabel, WordReveal } from './primitives';
@@ -85,7 +86,7 @@ export function Portfolio({
     items: PortfolioItem[];
     categories: string[];
 }) {
-    const [filter, setFilter] = useState<string>('Semua');
+    const [filter, setFilter] = useState<string>(tr('Semua'));
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const [showAll, setShowAll] = useState(false);
     const lastTrigger = useRef<HTMLButtonElement | null>(null);
@@ -100,7 +101,7 @@ export function Portfolio({
 
     const filtered = useMemo(
         () =>
-            filter === 'Semua'
+            filter === tr('Semua')
                 ? items
                 : items.filter((i) => i.category === filter),
         [items, filter],
@@ -111,22 +112,22 @@ export function Portfolio({
     );
 
     if (!items.length) return null;
-    const tabs = ['Semua', ...categories];
+    const tabs = [tr('Semua'), ...categories];
 
     return (
         <section
-            id="portofolio"
+            id={bagian('portofolio')}
             aria-labelledby="portofolio-title"
             className="relative bg-stone-50 section-y"
         >
             <div className="container-x">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="min-w-0 lg:col-span-6">
-                        <SectionLabel index="04">Portofolio</SectionLabel>
+                        <SectionLabel index="04">{tr('Portofolio')}</SectionLabel>
                         <WordReveal
                             id="portofolio-title"
-                            text="Karya yang sudah ditinggali, bukan sekadar dipotret."
-                            highlight="ditinggali,"
+                            text={tr('Karya yang sudah ditinggali, bukan sekadar dipotret.')}
+                            highlight={tr('ditinggali,')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                     </div>
@@ -136,13 +137,13 @@ export function Portfolio({
                     >
                         <div
                             role="group"
-                            aria-label="Filter kategori"
+                            aria-label={tr('Filter kategori')}
                             className="-mx-5 scrollbar-none flex gap-6 overflow-x-auto border-b border-stone-300 px-5 sm:mx-0 sm:px-0 lg:gap-7"
                         >
                             {tabs.map((tab) => {
                                 const active = filter === tab;
                                 const count =
-                                    tab === 'Semua'
+                                    tab === tr('Semua')
                                         ? items.length
                                         : items.filter(
                                               (i) => i.category === tab,
@@ -193,8 +194,8 @@ export function Portfolio({
                 </div>
 
                 <p className="sr-only" aria-live="polite">
-                    Menampilkan {filtered.length} karya
-                    {filter !== 'Semua' ? ` kategori ${filter}` : ''}.
+                    {tr('Menampilkan')}{' '}{filtered.length}{' '}{tr('karya')}
+                    {filter !== tr('Semua') ? tr(' kategori {0}', filter) : ''}.
                 </p>
 
                 <AnimatePresence mode="wait" initial={false}>
@@ -234,7 +235,7 @@ export function Portfolio({
                                             setHovering(false)
                                         }
                                         className="relative block w-full text-left [@media(pointer:fine)]:cursor-none"
-                                        aria-label={`Perbesar foto: ${item.title}`}
+                                        aria-label={tr('Perbesar foto: {0}', item.title)}
                                     >
                                         <CropMarks className="-inset-2.5 text-clay-500 opacity-0 transition-[opacity,inset] duration-500 ease-soft group-focus-within:opacity-100 group-hover:-inset-3.5 group-hover:opacity-100" />
                                         <m.div
@@ -343,7 +344,7 @@ export function Portfolio({
                             onClick={() => setShowAll(true)}
                             className="group inline-flex items-center gap-3 rounded-full border border-stone-900 py-2.5 pr-2.5 pl-6 font-medium text-stone-900 transition-colors duration-300 hover:bg-ink-900 hover:text-stone-50"
                         >
-                            Tampilkan semua karya
+                            {tr('Tampilkan semua karya')}
                             <span className="grid size-8 place-items-center rounded-full bg-ink-900 font-display text-xs text-stone-50 italic transition-colors group-hover:bg-clay-500">
                                 {String(filtered.length).padStart(2, '0')}
                             </span>
@@ -373,7 +374,7 @@ export function Portfolio({
                         transition={{ duration: 0.35, ease: EASE }}
                     >
                         <span className="flex items-center gap-1">
-                            Lihat <ArrowUpRight className="size-3.5" />
+                            {tr('Lihat')}{' '}<ArrowUpRight className="size-3.5" />
                         </span>
                     </m.div>
                 </m.div>

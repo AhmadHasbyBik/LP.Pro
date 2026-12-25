@@ -34,37 +34,37 @@ class Fields
             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
             ->maxSize(8192)
             ->imageEditor()
-            ->imageEditorAspectRatioOptions($ratios)
+            ->imageEditorAspectRatioOptions(collect($ratios)->mapWithKeys(fn ($rasio, $label) => [__($label) => $rasio])->all())
             ->automaticallyResizeImagesMode('contain')
             ->automaticallyResizeImagesToWidth('2400')
             ->automaticallyResizeImagesToHeight('2400')
             ->imagePreviewHeight('220')
             ->openable()
             ->downloadable()
-            ->helperText('Format JPG, PNG, atau WebP, maksimal 8 MB. Klik ikon pensil untuk memotong (crop). Gambar otomatis dikompres ke WebP.');
+            ->helperText(__('Format JPG, PNG, atau WebP, maksimal 8 MB. Klik ikon pensil untuk memotong (crop). Gambar otomatis dikompres ke WebP.'));
     }
 
     public static function visible(): Toggle
     {
         return Toggle::make('is_active')
-            ->label('Tampilkan di situs')
-            ->helperText('Matikan untuk menyembunyikan tanpa menghapus.')
+            ->label(__('Tampilkan di situs'))
+            ->helperText(__('Matikan untuk menyembunyikan tanpa menghapus.'))
             ->default(true)
             ->inline(false);
     }
 
     public static function visibleColumn(): ToggleColumn
     {
-        return ToggleColumn::make('is_active')->label('Tampil');
+        return ToggleColumn::make('is_active')->label(__('Tampil'));
     }
 
     public static function visibleFilter(): TernaryFilter
     {
         return TernaryFilter::make('is_active')
             ->label('Status')
-            ->placeholder('Semua')
-            ->trueLabel('Tampil')
-            ->falseLabel('Tersembunyi');
+            ->placeholder(__('Semua'))
+            ->trueLabel(__('Tampil'))
+            ->falseLabel(__('Tersembunyi'));
     }
 
     /**
@@ -81,10 +81,10 @@ class Fields
             ->paginated(false)
             ->reorderRecordsTriggerAction(fn ($action, bool $isReordering) => $action
                 ->button()
-                ->label($isReordering ? 'Selesai mengurutkan' : 'Ubah urutan'))
+                ->label($isReordering ? __('Selesai mengurutkan') : __('Ubah urutan')))
             ->recordActions([
-                EditAction::make()->label('Ubah'),
-                DeleteAction::make()->label('Hapus'),
+                EditAction::make()->label(__('Ubah')),
+                DeleteAction::make()->label(__('Hapus')),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

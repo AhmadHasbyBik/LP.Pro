@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, LOKAL, tr } from '@/lib/i18n';
 import { cn, whatsappUrl } from '@/lib/utils';
 import type { Hero as HeroData, Site } from '@/types';
 import {
@@ -70,14 +71,14 @@ export function Hero({ hero, site }: { hero: HeroData; site: Site }) {
     );
 
     const wa = whatsappUrl(site.whatsappNumber, site.whatsappMessage);
-    const primaryUrl = hero.primaryCta.url || wa || '#kontak';
+    const primaryUrl = hero.primaryCta.url || wa || `#${bagian('kontak')}`;
     const primaryIsWa = !hero.primaryCta.url && !!wa;
     const area = site.serviceArea ?? site.city;
 
     return (
         <section
             ref={ref}
-            id="beranda"
+            id={bagian('beranda')}
             aria-labelledby="hero-title"
             className="grain relative overflow-hidden bg-stone-50 pt-24 pb-10 sm:pt-28 lg:pt-32 lg:pb-12"
         >
@@ -145,7 +146,7 @@ export function Hero({ hero, site }: { hero: HeroData; site: Site }) {
                                 />
                                 <span className="relative">
                                     {hero.primaryCta.label ||
-                                        'Konsultasi Gratis'}
+                                        tr('Konsultasi Gratis')}
                                 </span>
                                 <span className="relative grid size-9 place-items-center rounded-full bg-stone-50 text-clay-600 transition-transform duration-500 ease-soft group-hover:rotate-45">
                                     <ArrowUpRight
@@ -157,7 +158,7 @@ export function Hero({ hero, site }: { hero: HeroData; site: Site }) {
                         </Magnetic>
                         {hero.secondaryCta.label && (
                             <a
-                                href={hero.secondaryCta.url || '#portofolio'}
+                                href={hero.secondaryCta.url || `#${bagian('portofolio')}`}
                                 className="group relative inline-flex items-center gap-2 pb-1 text-base font-medium text-stone-800 transition-colors hover:text-clay-600"
                             >
                                 {hero.secondaryCta.label}
@@ -316,13 +317,13 @@ export function Hero({ hero, site }: { hero: HeroData; site: Site }) {
                             {site.name}
                         </TitleCell>
                         {area && (
-                            <TitleCell label="Wilayah kerja" delay={0.92}>
+                            <TitleCell label={tr('Wilayah kerja')} delay={0.92}>
                                 {area}
                             </TitleCell>
                         )}
                         {site.about.foundedYear && (
                             <TitleCell
-                                label="Berdiri"
+                                label={tr('Berdiri')}
                                 delay={0.99}
                                 className="border-t border-stone-300 lg:border-t-0"
                             >
@@ -331,14 +332,14 @@ export function Hero({ hero, site }: { hero: HeroData; site: Site }) {
                         )}
                         {(hero.trust.value || site.rating) && (
                             <TitleCell
-                                label="Ulasan klien"
+                                label={tr('Ulasan klien')}
                                 delay={1.06}
                                 className="border-t border-stone-300 lg:border-t-0"
                             >
                                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                     {hero.trust.value ??
                                         site.rating?.value.toLocaleString(
-                                            'id-ID',
+                                            LOKAL,
                                         )}
                                     <Stars value={site.rating?.value ?? 5} />
                                 </span>
@@ -356,7 +357,7 @@ export function Hero({ hero, site }: { hero: HeroData; site: Site }) {
                             style={{ animationDelay: '1.3s' }}
                         >
                             <span className="text-[0.68rem] font-semibold tracking-[0.2em] text-stone-500 uppercase [writing-mode:vertical-rl]">
-                                Gulir
+                                {tr('Gulir')}
                             </span>
                             <span className="relative h-14 w-px overflow-hidden bg-stone-300">
                                 <span className="cue-drop absolute inset-0 bg-clay-500" />

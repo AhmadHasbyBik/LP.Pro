@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Filament\Support\Fields;
 use App\Models\SiteSetting;
+use App\Support\Lokal;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater;
@@ -41,6 +42,21 @@ class SiteSettings extends Page
 
     protected static ?string $slug = 'pengaturan-situs';
 
+    public static function getNavigationLabel(): string
+    {
+        return __(parent::getNavigationLabel());
+    }
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __(static::$navigationGroup);
+    }
+
+    public function getTitle(): string
+    {
+        return __(static::$title);
+    }
+
     /** @var array<string, mixed>|null */
     public ?array $data = [];
 
@@ -55,58 +71,58 @@ class SiteSettings extends Page
             ->model(SiteSetting::current())
             ->statePath('data')
             ->components([
-                Tabs::make('Pengaturan')
+                Tabs::make(__('Pengaturan'))
                     ->persistTabInQueryString()
                     ->tabs([
-                        Tab::make('Identitas')->icon(Heroicon::OutlinedBuildingStorefront)->schema([
+                        Tab::make(__('Identitas'))->icon(Heroicon::OutlinedBuildingStorefront)->schema([
                             Grid::make(2)->schema([
-                                TextInput::make('site_name')->label('Nama usaha')->required()->maxLength(80),
+                                TextInput::make('site_name')->label(__('Nama usaha'))->required()->maxLength(80),
                                 TextInput::make('tagline')->label('Tagline')->maxLength(140),
-                                TextInput::make('business_type')->label('Bidang usaha')->placeholder('Studio arsitektur & interior'),
-                                TextInput::make('service_area')->label('Area layanan')->placeholder('Bandung Raya & Jabodetabek'),
-                                TextInput::make('founded_year')->label('Tahun berdiri')->numeric()->minValue(1900)->maxValue(2100),
+                                TextInput::make('business_type')->label(__('Bidang usaha'))->placeholder(__('Studio arsitektur & interior')),
+                                TextInput::make('service_area')->label(__('Area layanan'))->placeholder(__('Bandung Raya & Jabodetabek')),
+                                TextInput::make('founded_year')->label(__('Tahun berdiri'))->numeric()->minValue(1900)->maxValue(2100),
                             ]),
                             Grid::make(2)->schema([
-                                Fields::image('logo', 'brand', ['Bebas' => null])->label('Logo (untuk latar terang)')
+                                Fields::image('logo', 'brand', ['Bebas' => null])->label(__('Logo (untuk latar terang)'))
                                     ->acceptedFileTypes(['image/png', 'image/webp', 'image/svg+xml', 'image/jpeg'])
-                                    ->helperText('Opsional. Bila kosong, logo teks bawaan yang dipakai. Disarankan PNG/SVG transparan.'),
-                                Fields::image('logo_light', 'brand', ['Bebas' => null])->label('Logo putih (untuk latar gelap)')
+                                    ->helperText(__('Opsional. Bila kosong, logo teks bawaan yang dipakai. Disarankan PNG/SVG transparan.')),
+                                Fields::image('logo_light', 'brand', ['Bebas' => null])->label(__('Logo putih (untuk latar gelap)'))
                                     ->acceptedFileTypes(['image/png', 'image/webp', 'image/svg+xml', 'image/jpeg']),
-                                Fields::image('favicon', 'brand', ['1:1' => '1:1'])->label('Favicon (ikon tab browser)')
+                                Fields::image('favicon', 'brand', ['1:1' => '1:1'])->label(__('Favicon (ikon tab browser)'))
                                     ->acceptedFileTypes(['image/png', 'image/svg+xml'])
                                     ->maxSize(512)
-                                    ->helperText('Opsional. PNG persegi minimal 64×64 px atau SVG. Bila kosong, favicon bawaan yang dipakai.'),
+                                    ->helperText(__('Opsional. PNG persegi minimal 64×64 px atau SVG. Bila kosong, favicon bawaan yang dipakai.')),
                             ]),
                         ]),
-                        Tab::make('Kontak & Lokasi')->icon(Heroicon::OutlinedMapPin)->schema([
+                        Tab::make(__('Kontak & Lokasi'))->icon(Heroicon::OutlinedMapPin)->schema([
                             Grid::make(2)->schema([
-                                TextInput::make('whatsapp')->label('Nomor WhatsApp')->tel()->required()
-                                    ->placeholder('0812 3456 7890')->helperText('Boleh diawali 0 atau 62.'),
-                                TextInput::make('whatsapp_message')->label('Pesan pembuka WhatsApp')
-                                    ->placeholder('Halo, saya ingin konsultasi.'),
-                                TextInput::make('email')->label('Email publik')->email(),
-                                TextInput::make('phone')->label('Telepon kantor')->tel(),
-                                TextInput::make('notification_email')->label('Email penerima notifikasi formulir')->email()
-                                    ->helperText('Setiap pesan dari formulir kontak dikirim ke alamat ini.'),
-                                TextInput::make('opening_hours')->label('Jam operasional')->placeholder('Senin–Sabtu, 09.00–17.00'),
+                                TextInput::make('whatsapp')->label(__('Nomor WhatsApp'))->tel()->required(! Lokal::inggris())
+                                    ->placeholder(Lokal::inggris() ? '(555) 555-0123' : '0812 3456 7890')->helperText(__('Boleh diawali 0 atau 62.')),
+                                TextInput::make('whatsapp_message')->label(__('Pesan pembuka WhatsApp'))
+                                    ->placeholder(__('Halo, saya ingin konsultasi.')),
+                                TextInput::make('email')->label(__('Email publik'))->email(),
+                                TextInput::make('phone')->label(__('Telepon kantor'))->tel(),
+                                TextInput::make('notification_email')->label(__('Email penerima notifikasi formulir'))->email()
+                                    ->helperText(__('Setiap pesan dari formulir kontak dikirim ke alamat ini.')),
+                                TextInput::make('opening_hours')->label(__('Jam operasional'))->placeholder(__('Senin–Sabtu, 09.00–17.00')),
                             ]),
-                            Textarea::make('address')->label('Alamat lengkap')->rows(2),
+                            Textarea::make('address')->label(__('Alamat lengkap'))->rows(2),
                             Grid::make(3)->schema([
-                                TextInput::make('city')->label('Kota'),
-                                TextInput::make('province')->label('Provinsi'),
-                                TextInput::make('postal_code')->label('Kode pos'),
+                                TextInput::make('city')->label(__('Kota')),
+                                TextInput::make('province')->label(__('Provinsi')),
+                                TextInput::make('postal_code')->label(__('Kode pos')),
                             ]),
-                            TextInput::make('maps_url')->label('Tautan Google Maps')->url()->maxLength(1000)
-                                ->helperText('Buka Google Maps → Bagikan → Salin link.'),
-                            Textarea::make('maps_embed_url')->label('Link sematan peta (embed)')->rows(2)
-                                ->helperText('Google Maps → Bagikan → Sematkan peta → salin isi src="…" saja (diawali https://www.google.com/maps/embed?…). Atau tempel seluruh kode <iframe>, sistem akan mengambil link-nya.')
+                            TextInput::make('maps_url')->label(__('Tautan Google Maps'))->url()->maxLength(1000)
+                                ->helperText(__('Buka Google Maps → Bagikan → Salin link.')),
+                            Textarea::make('maps_embed_url')->label(__('Link sematan peta (embed)'))->rows(2)
+                                ->helperText(__('Google Maps → Bagikan → Sematkan peta → salin isi src="…" saja (diawali https://www.google.com/maps/embed?…). Atau tempel seluruh kode <iframe>, sistem akan mengambil link-nya.'))
                                 ->dehydrateStateUsing(fn (?string $state) => static::extractEmbedSrc($state)),
                             Grid::make(2)->schema([
-                                TextInput::make('latitude')->label('Latitude (opsional)')->numeric(),
-                                TextInput::make('longitude')->label('Longitude (opsional)')->numeric(),
+                                TextInput::make('latitude')->label(__('Latitude (opsional)'))->numeric(),
+                                TextInput::make('longitude')->label(__('Longitude (opsional)'))->numeric(),
                             ]),
                         ]),
-                        Tab::make('Media Sosial')->icon(Heroicon::OutlinedShare)->schema([
+                        Tab::make(__('Media Sosial'))->icon(Heroicon::OutlinedShare)->schema([
                             Grid::make(2)->schema([
                                 TextInput::make('instagram')->label('Instagram')->url()->placeholder('https://instagram.com/…'),
                                 TextInput::make('tiktok')->label('TikTok')->url()->placeholder('https://tiktok.com/@…'),
@@ -116,55 +132,55 @@ class SiteSettings extends Page
                                 TextInput::make('pinterest')->label('Pinterest')->url(),
                             ]),
                         ]),
-                        Tab::make('Tentang Kami')->icon(Heroicon::OutlinedBookOpen)->schema([
-                            TextInput::make('about_eyebrow')->label('Label kecil')->placeholder('Tentang kami'),
-                            TextInput::make('about_title')->label('Judul')->maxLength(160),
-                            Textarea::make('about_body')->label('Cerita singkat')->rows(6)
-                                ->helperText('2–3 paragraf pendek. Pisahkan paragraf dengan baris kosong.'),
+                        Tab::make(__('Tentang Kami'))->icon(Heroicon::OutlinedBookOpen)->schema([
+                            TextInput::make('about_eyebrow')->label(__('Label kecil'))->placeholder(__('Tentang kami')),
+                            TextInput::make('about_title')->label(__('Judul'))->maxLength(160),
+                            Textarea::make('about_body')->label(__('Cerita singkat'))->rows(6)
+                                ->helperText(__('2–3 paragraf pendek. Pisahkan paragraf dengan baris kosong.')),
                             Grid::make(2)->schema([
-                                Fields::image('about_image', 'tentang', ['3:4' => '3:4', '4:5' => '4:5', 'Bebas' => null])->label('Foto utama'),
-                                Fields::image('about_image_secondary', 'tentang', ['1:1' => '1:1', '4:5' => '4:5', 'Bebas' => null])->label('Foto kecil'),
+                                Fields::image('about_image', 'tentang', ['3:4' => '3:4', '4:5' => '4:5', 'Bebas' => null])->label(__('Foto utama')),
+                                Fields::image('about_image_secondary', 'tentang', ['1:1' => '1:1', '4:5' => '4:5', 'Bebas' => null])->label(__('Foto kecil')),
                             ]),
-                            Repeater::make('about_values')->label('Nilai / keunggulan')
+                            Repeater::make('about_values')->label(__('Nilai / keunggulan'))
                                 ->schema([
-                                    TextInput::make('title')->label('Judul')->required()->maxLength(60),
-                                    Textarea::make('description')->label('Penjelasan')->rows(2)->maxLength(220),
+                                    TextInput::make('title')->label(__('Judul'))->required()->maxLength(60),
+                                    Textarea::make('description')->label(__('Penjelasan'))->rows(2)->maxLength(220),
                                 ])
                                 ->columns(2)
                                 ->reorderable()
                                 ->collapsible()
                                 ->itemLabel(fn (array $state) => $state['title'] ?? null)
-                                ->addActionLabel('Tambah nilai')
+                                ->addActionLabel(__('Tambah nilai'))
                                 ->maxItems(6)
                                 ->defaultItems(0),
                         ]),
-                        Tab::make('Ajakan & Footer')->icon(Heroicon::OutlinedMegaphone)->schema([
-                            TextInput::make('cta_title')->label('Judul ajakan besar')->maxLength(140),
-                            Textarea::make('cta_body')->label('Teks ajakan')->rows(3),
-                            TextInput::make('cta_button_label')->label('Teks tombol')->placeholder('Konsultasi Gratis'),
-                            Textarea::make('footer_note')->label('Teks singkat di footer')->rows(2),
+                        Tab::make(__('Ajakan & Footer'))->icon(Heroicon::OutlinedMegaphone)->schema([
+                            TextInput::make('cta_title')->label(__('Judul ajakan besar'))->maxLength(140),
+                            Textarea::make('cta_body')->label(__('Teks ajakan'))->rows(3),
+                            TextInput::make('cta_button_label')->label(__('Teks tombol'))->placeholder(__('Konsultasi Gratis')),
+                            Textarea::make('footer_note')->label(__('Teks singkat di footer'))->rows(2),
                         ]),
-                        Tab::make('SEO & Analitik')->icon(Heroicon::OutlinedMagnifyingGlass)->schema([
-                            Section::make('Tampilan di Google & media sosial')->schema([
-                                TextInput::make('seo_title')->label('Judul halaman (title)')->maxLength(70)
-                                    ->helperText('Ideal 50–60 karakter. Kosongkan untuk otomatis "Nama — Tagline".'),
-                                Textarea::make('seo_description')->label('Deskripsi (meta description)')->rows(3)->maxLength(320)
-                                    ->helperText('Ideal 140–160 karakter. Muncul di bawah judul di hasil Google.'),
-                                TextInput::make('seo_keywords')->label('Kata kunci (opsional)'),
-                                Fields::image('og_image', 'seo', ['1,91:1' => '1.91:1'])->label('Gambar saat dibagikan (Open Graph)')
+                        Tab::make(__('SEO & Analitik'))->icon(Heroicon::OutlinedMagnifyingGlass)->schema([
+                            Section::make(__('Tampilan di Google & media sosial'))->schema([
+                                TextInput::make('seo_title')->label(__('Judul halaman (title)'))->maxLength(70)
+                                    ->helperText(__('Ideal 50–60 karakter. Kosongkan untuk otomatis "Nama — Tagline".')),
+                                Textarea::make('seo_description')->label(__('Deskripsi (meta description)'))->rows(3)->maxLength(320)
+                                    ->helperText(__('Ideal 140–160 karakter. Muncul di bawah judul di hasil Google.')),
+                                TextInput::make('seo_keywords')->label(__('Kata kunci (opsional)')),
+                                Fields::image('og_image', 'seo', ['1,91:1' => '1.91:1'])->label(__('Gambar saat dibagikan (Open Graph)'))
                                     ->imageAspectRatio('1.91:1')
-                                    ->helperText('Ukuran ideal 1200×630 px. Muncul saat link dibagikan ke WhatsApp/Facebook.'),
+                                    ->helperText(__('Ukuran ideal 1200×630 px. Muncul saat link dibagikan ke WhatsApp/Facebook.')),
                             ]),
-                            Section::make('Data bisnis (JSON-LD)')->columns(3)->schema([
-                                TextInput::make('price_range')->label('Kisaran harga')->placeholder('$$')->maxLength(10),
-                                TextInput::make('rating_value')->label('Rating rata-rata')->numeric()->minValue(1)->maxValue(5)->step(0.1),
-                                TextInput::make('rating_count')->label('Jumlah ulasan')->numeric()->minValue(0),
+                            Section::make(__('Data bisnis (JSON-LD)'))->columns(3)->schema([
+                                TextInput::make('price_range')->label(__('Kisaran harga'))->placeholder('$$')->maxLength(10),
+                                TextInput::make('rating_value')->label(__('Rating rata-rata'))->numeric()->minValue(1)->maxValue(5)->step(0.1),
+                                TextInput::make('rating_count')->label(__('Jumlah ulasan'))->numeric()->minValue(0),
                             ]),
                             Section::make('Google Analytics 4')->schema([
                                 TextInput::make('ga4_id')->label('Measurement ID')->placeholder('G-XXXXXXXXXX')
                                     ->regex('/^G-[A-Z0-9]+$/i')
-                                    ->validationMessages(['regex' => 'Format ID harus seperti G-ABC123XYZ.'])
-                                    ->helperText('Kosongkan bila belum memakai GA4. Klik WhatsApp dan kirim formulir otomatis tercatat sebagai event.'),
+                                    ->validationMessages(['regex' => __('Format ID harus seperti G-ABC123XYZ.')])
+                                    ->helperText(__('Kosongkan bila belum memakai GA4. Klik WhatsApp dan kirim formulir otomatis tercatat sebagai event.')),
                             ]),
                         ]),
                     ]),
@@ -179,7 +195,7 @@ class SiteSettings extends Page
                 ->livewireSubmitHandler('save')
                 ->footer([
                     Actions::make([
-                        Action::make('save')->label('Simpan pengaturan')->submit('save')->keyBindings(['mod+s']),
+                        Action::make('save')->label(__('Simpan pengaturan'))->submit('save')->keyBindings(['mod+s']),
                     ])->sticky(),
                 ]),
         ]);
@@ -194,7 +210,7 @@ class SiteSettings extends Page
 
         $this->form->model($settings)->saveRelationships();
 
-        Notification::make()->success()->title('Pengaturan tersimpan')->body('Perubahan langsung tampil di situs.')->send();
+        Notification::make()->success()->title(__('Pengaturan tersimpan'))->body(__('Perubahan langsung tampil di situs.'))->send();
     }
 
     public static function extractEmbedSrc(?string $value): ?string

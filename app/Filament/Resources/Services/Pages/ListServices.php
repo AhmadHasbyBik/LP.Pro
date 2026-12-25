@@ -12,6 +12,6 @@ class ListServices extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah Layanan')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah Layanan'))->icon('heroicon-o-plus')];
     }
 }

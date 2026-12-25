@@ -64,7 +64,7 @@ class AppServiceProvider extends ServiceProvider
         // Formulir kontak: maks. 3 kiriman/menit dan 15/hari per alamat IP.
         RateLimiter::for('contact', function (Request $request) {
             $tooMany = fn () => back()
-                ->withErrors(['message' => 'Terlalu banyak pesan terkirim dari perangkat ini. Silakan coba lagi nanti atau hubungi kami via WhatsApp.'])
+                ->withErrors(['message' => __('Terlalu banyak pesan terkirim dari perangkat ini. Silakan coba lagi nanti atau hubungi kami via WhatsApp.')])
                 ->withInput();
 
             return [

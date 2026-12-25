@@ -38,9 +38,9 @@ class ContactMessage extends Model
             return null;
         }
 
-        $text = "Halo {$this->name}, terima kasih sudah menghubungi ".($siteName ?: config('app.name')).'.';
+        $text = __('Halo :nama, terima kasih sudah menghubungi :situs.', ['nama' => $this->name, 'situs' => $siteName ?: config('app.name')]);
         if ($this->service) {
-            $text .= " Kami ingin menindaklanjuti pertanyaan Anda tentang {$this->service}.";
+            $text .= __(' Kami ingin menindaklanjuti pertanyaan Anda tentang :layanan.', ['layanan' => $this->service]);
         }
 
         return 'https://wa.me/'.$number.'?text='.rawurlencode($text);
