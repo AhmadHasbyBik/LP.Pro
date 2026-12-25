@@ -1,3 +1,4 @@
+import { tr } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { Site, Stat } from '@/types';
 import { Counter, Reveal, RoofMark } from './primitives';
@@ -14,10 +15,10 @@ export function Stats({ stats, site }: { stats: Stat[]; site: Site }) {
             <RoofMark className="pointer-events-none absolute -right-10 -bottom-16 h-[22rem] w-auto text-stone-50/[0.04]" />
             <div className="container-x relative grid gap-y-6 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:py-24">
                 <Reveal className="lg:col-span-3 lg:pb-2">
-                    <p className="text-[0.75rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">Kawasan dalam angka</p>
+                    <p className="text-[0.75rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">{tr('Kawasan dalam angka')}</p>
                     <h2 id="angka-title" className="mt-4 font-display text-display-sm text-stone-50">
-                        Lapang, hijau, dan <span className="text-sun-300">dekat ke mana-mana</span>
-                        {site.about.foundedYear ? `. Dibangun sejak ${site.about.foundedYear}.` : '.'}
+                        {tr('Lapang, hijau, dan')}{' '}<span className="text-sun-300">{tr('dekat ke mana-mana')}</span>
+                        {site.about.foundedYear ? tr('. Dibangun sejak {0}.', site.about.foundedYear) : '.'}
                     </h2>
                 </Reveal>
 

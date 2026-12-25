@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { trackWhatsapp } from '@/lib/analytics';
+import { INGGRIS, bagian, tr } from '@/lib/i18n';
 import { whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
 import { NAV_ITEMS } from './navbar';
@@ -27,10 +28,10 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                         )}
                     </div>
 
-                    <nav aria-label="Tautan footer" className="lg:col-span-2 lg:col-start-5">
-                        <h2 className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">Jelajahi</h2>
+                    <nav aria-label={tr('Tautan footer')} className="lg:col-span-2 lg:col-start-5">
+                        <h2 className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">{tr('Jelajahi')}</h2>
                         <ul className="mt-5 space-y-3">
-                            {[...NAV_ITEMS, { id: 'kontak', label: 'Kontak' }].map((item) => (
+                            {[...NAV_ITEMS, { id: 'kontak', label: tr('Kontak') }].map((item) => (
                                 <li key={item.id}>
                                     <a href={`#${item.id}`} className="transition-colors hover:text-stone-50">
                                         {item.label}
@@ -41,11 +42,11 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                     </nav>
 
                     <div className="lg:col-span-3">
-                        <h2 className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">Tipe unit</h2>
+                        <h2 className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">{tr('Tipe unit')}</h2>
                         <ul className="mt-5 space-y-3">
                             {services.map((s) => (
                                 <li key={s.id}>
-                                    <a href="#tipe-unit" className="transition-colors hover:text-stone-50">
+                                    <a href={`#${bagian('tipe-unit')}`} className="transition-colors hover:text-stone-50">
                                         {s.title}
                                     </a>
                                 </li>
@@ -54,7 +55,7 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                     </div>
 
                     <div className="lg:col-span-3">
-                        <h2 className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">Kantor pemasaran</h2>
+                        <h2 className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">{tr('Kantor pemasaran')}</h2>
                         <address className="mt-5 space-y-3 not-italic">
                             {site.address && (
                                 <p>
@@ -84,19 +85,19 @@ export function Footer({ site, services }: { site: Site; services: Service[] }) 
                 {/* Wordmark raksasa sebagai penutup */}
                 <div aria-hidden className="relative flex items-end gap-[2vw] overflow-hidden pt-10 select-none">
                     <RoofMark className="h-[11vw] w-auto shrink-0 text-sun-400 lg:h-[9rem]" />
-                    <p className="text-[clamp(3.5rem,15vw,13.5rem)] leading-[0.8] font-extrabold tracking-[-0.065em] whitespace-nowrap text-stone-50/90">{site.name.split(' ').slice(-1)[0]}</p>
+                    <p className="text-[clamp(3.5rem,15vw,13.5rem)] leading-[0.8] font-extrabold tracking-[-0.065em] whitespace-nowrap text-stone-50/90">{site.name.split(' ').at(INGGRIS ? 0 : -1)}</p>
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-stone-50/10 py-8 text-sm text-stone-500 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        © {year} {site.name}. Seluruh hak cipta dilindungi.
+                        © {year} {site.name}{tr('. Seluruh hak cipta dilindungi.')}
                     </p>
                     <div className="flex items-center gap-6">
                         <a href="/sitemap.xml" className="hover:text-stone-300">
                             Sitemap
                         </a>
-                        <a href="#beranda" className="group inline-flex items-center gap-2 hover:text-stone-300">
-                            Kembali ke atas <ArrowUp className="size-4 transition-transform group-hover:-translate-y-0.5" aria-hidden />
+                        <a href={`#${bagian('beranda')}`} className="group inline-flex items-center gap-2 hover:text-stone-300">
+                            {tr('Kembali ke atas')}{' '}<ArrowUp className="size-4 transition-transform group-hover:-translate-y-0.5" aria-hidden />
                         </a>
                     </div>
                 </div>

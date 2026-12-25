@@ -6,13 +6,15 @@ import { trackWhatsapp } from '@/lib/analytics';
 import { cicilanKpr, isUnitPrice, KPR_DEFAULT, PILIH_UNIT_EVENT, roundCicilan } from '@/lib/kpr';
 import { parseSpek } from '@/lib/spesifikasi';
 import type { Spek } from '@/lib/spesifikasi';
+import { bagian, INGGRIS, LOKAL, tr } from '@/lib/i18n';
+import { isiFormulir } from '@/lib/isi-formulir';
 import { cn, EASE, formatHarga, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
-import { Img, Reveal, SectionLabel, ServiceIcon, WhatsappIcon, WordReveal } from './primitives';
+import { Img, Reveal, SectionLabel, ServiceIcon, IkonTanya, WordReveal } from './primitives';
 
 function pilihUnit(service: Service) {
     window.dispatchEvent(new CustomEvent(PILIH_UNIT_EVENT, { detail: service.id }));
-    document.getElementById('simulasi')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.getElementById(bagian('simulasi'))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 /** Perkiraan cicilan dengan asumsi bawaan simulasi (DP, tenor, bunga). */
@@ -22,15 +24,15 @@ function cicilanMulai(service: Service): number | null {
 }
 
 function hargaLabel(service: Service): string {
-    if (!service.priceFrom) return 'Hubungi kami';
+    if (!service.priceFrom) return tr('Hubungi kami');
     const unit = service.priceUnit && service.priceUnit.trim() !== '/unit' ? service.priceUnit : '';
     return `${formatHarga(service.priceFrom)}${unit}`;
 }
 
 /** Tombol Simulasi KPR + WhatsApp per tipe unit (dipakai juga di peta kawasan). */
 export function UnitActions({ service, site, tone = 'dark' }: { service: Service; site: Site; tone?: 'dark' | 'light' }) {
-    const message = `Halo ${site.name}, saya tertarik dengan *${service.title}*. Boleh minta brosur & info unit yang tersedia?`;
-    const url = whatsappUrl(site.whatsappNumber, message) ?? '#kontak';
+    const message = tr('Halo {0}, saya tertarik dengan *{1}*. Boleh minta brosur & info unit yang tersedia?', site.name, service.title);
+    const wa = whatsappUrl(site.whatsappNumber, message);
     const canSimulate = isUnitPrice(service);
     return (
         <div className="flex shrink-0 items-center gap-2">
@@ -44,22 +46,22 @@ export function UnitActions({ service, site, tone = 'dark' }: { service: Service
                     )}
                 >
                     <Calculator className="size-4" aria-hidden />
-                    Simulasi<span className="sr-only"> KPR {service.title}</span>
+                    {tr('Simulasi')}<span className="sr-only">{' '}{tr('KPR')}{' '}{service.title}</span>
                 </button>
             )}
             <a
-                href={url}
-                target="_blank"
+                href={wa ?? `#${bagian('kontak')}`}
+                target={wa ? '_blank' : undefined}
                 rel="noopener"
-                onClick={() => trackWhatsapp('service_card', { service: service.title })}
-                aria-label={`Tanya via WhatsApp: ${service.title}`}
-                title={`Tanya ${service.title} via WhatsApp`}
+                onClick={() => (wa ? trackWhatsapp('service_card', { service: service.title }) : isiFormulir({ service: service.title, message }))}
+                aria-label={tr('Tanya via WhatsApp: {0}', service.title)}
+                title={tr('Tanya {0} via WhatsApp', service.title)}
                 className={cn(
                     'grid size-11 place-items-center rounded-xl transition-colors duration-300',
                     tone === 'dark' ? 'bg-night-900 text-stone-50 hover:bg-pine-600' : 'bg-sun-400 text-night-950 hover:bg-sun-300',
                 )}
             >
-                <WhatsappIcon className="size-5" />
+                <IkonTanya wa={!!wa} className="size-5" />
             </a>
         </div>
     );
@@ -68,12 +70,16 @@ export function UnitActions({ service, site, tone = 'dark' }: { service: Service
 /* ------------------------------------------------------------------ */
 /* Ubin spesifikasi                                                     */
 /* ------------------------------------------------------------------ */
+/** Tanda perkiraan; pada edisi Inggris labelnya sudah menyebut "Est.". */
+const KIRA = INGGRIS ? '' : '±';
+const SATUAN_LUAS = INGGRIS ? 'sq ft' : 'm²';
+
 function specTiles(spek: Spek) {
     return [
-        spek.lt !== null && { icon: Maximize2, label: 'Luas tanah', value: `${spek.lt}`, unit: 'm²' },
-        spek.lb !== null && { icon: Ruler, label: 'Luas bangunan', value: `${spek.lb}`, unit: 'm²' },
-        spek.kt !== null && { icon: BedDouble, label: 'Kamar tidur', value: `${spek.kt}`, unit: '' },
-        spek.km !== null && { icon: Bath, label: 'Kamar mandi', value: `${spek.km}`, unit: '' },
+        spek.lt !== null && { icon: Maximize2, label: tr('Luas tanah'), value: spek.lt.toLocaleString(LOKAL), unit: SATUAN_LUAS },
+        spek.lb !== null && { icon: Ruler, label: tr('Luas bangunan'), value: spek.lb.toLocaleString(LOKAL), unit: SATUAN_LUAS },
+        spek.kt !== null && { icon: BedDouble, label: tr('Kamar tidur'), value: `${spek.kt}`, unit: '' },
+        spek.km !== null && { icon: Bath, label: tr('Kamar mandi'), value: `${spek.km}`, unit: '' },
     ].filter(Boolean) as { icon: typeof Ruler; label: string; value: string; unit: string }[];
 }
 
@@ -136,7 +142,7 @@ function Panel({ service, site }: { service: Service; site: Site }) {
                     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night-950/55 to-transparent" />
                 </div>
 
-                {service.featured && <span className="absolute top-[14%] left-5 rounded-lg bg-sun-400 px-3 py-1.5 text-xs font-bold tracking-wide text-night-950 uppercase sm:left-6">Paling diminati</span>}
+                {service.featured && <span className="absolute top-[14%] left-5 rounded-lg bg-sun-400 px-3 py-1.5 text-xs font-bold tracking-wide text-night-950 uppercase sm:left-6">{tr('Paling diminati')}</span>}
 
                 {/* Kartu harga mengambang */}
                 <m.div
@@ -146,11 +152,11 @@ function Panel({ service, site }: { service: Service; site: Site }) {
                     transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
                     className="absolute top-[12%] right-4 rounded-2xl bg-night-900/95 px-4 py-3 text-stone-50 shadow-[0_24px_50px_-24px_rgb(10_21_16/0.8)] backdrop-blur sm:right-6 sm:px-5 sm:py-4"
                 >
-                    <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">{service.priceFrom ? 'Harga mulai' : 'Harga'}</p>
+                    <p className="text-[0.66rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">{service.priceFrom ? tr('Harga mulai') : tr('Harga')}</p>
                     <p className="mt-1 text-[1.45rem] leading-none font-bold tracking-[-0.04em] sm:text-[1.9rem]">{hargaLabel(service)}</p>
                     {cicilan && (
                         <p className="mt-1.5 text-xs text-stone-300">
-                            Cicilan ±<strong className="font-semibold text-stone-50">{formatHarga(cicilan)}</strong>/bln
+                            {tr('Cicilan ±')}<strong className="font-semibold text-stone-50">{formatHarga(cicilan)}</strong>{tr('/bln')}
                         </p>
                     )}
                 </m.div>
@@ -209,7 +215,7 @@ function Compare({ services, activeId, onPick }: { services: Service[]; activeId
             <span className="text-stone-400">–</span>
         ) : (
             <span className="flex items-center gap-3">
-                <span className="w-14 font-semibold text-stone-900 tabular-nums">{value} m²</span>
+                <span className="min-w-14 font-semibold text-stone-900 tabular-nums">{value.toLocaleString(LOKAL)} {SATUAN_LUAS}</span>
                 <span className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-stone-200 md:block" aria-hidden>
                     <m.span
                         className="block h-full rounded-full bg-pine-500"
@@ -225,45 +231,45 @@ function Compare({ services, activeId, onPick }: { services: Service[]; activeId
     return (
         <Reveal className="mt-16 lg:mt-20">
             <div className="flex flex-wrap items-end justify-between gap-3">
-                <h3 className="text-xl font-bold tracking-[-0.025em] text-stone-900">Bandingkan semua tipe</h3>
+                <h3 className="text-xl font-bold tracking-[-0.025em] text-stone-900">{tr('Bandingkan semua tipe')}</h3>
                 {has.cicilan && (
                     <p className="text-xs text-stone-500">
-                        Cicilan dengan asumsi DP {KPR_DEFAULT.dp}%, tenor {KPR_DEFAULT.tenor} tahun, bunga {KPR_DEFAULT.bunga.toLocaleString('id-ID')}%.
+                        {tr('Cicilan dengan asumsi DP')}{' '}{KPR_DEFAULT.dp}{tr('%, tenor')}{' '}{KPR_DEFAULT.tenor}{' '}{tr('tahun, bunga')}{' '}{KPR_DEFAULT.bunga.toLocaleString(LOKAL)}%.
                     </p>
                 )}
             </div>
-            <div className="scrollbar-none -mx-5 mt-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            <div className="relative scrollbar-none -mx-5 mt-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
                 <table className="w-full min-w-[46rem] border-separate border-spacing-0 text-left text-sm whitespace-nowrap">
                     <thead>
                         <tr className="text-[0.72rem] font-semibold tracking-[0.12em] text-stone-500 uppercase">
                             <th scope="col" className="border-b border-stone-300 py-3 pr-4 font-semibold">
-                                Tipe
+                                {tr('Tipe')}
                             </th>
                             {has.lt && (
                                 <th scope="col" className="border-b border-stone-300 px-4 py-3 font-semibold">
-                                    Luas tanah
+                                    {tr('Luas tanah')}
                                 </th>
                             )}
                             {has.lb && (
                                 <th scope="col" className="border-b border-stone-300 px-4 py-3 font-semibold">
-                                    Luas bangunan
+                                    {tr('Luas bangunan')}
                                 </th>
                             )}
                             {has.kamar && (
                                 <th scope="col" className="border-b border-stone-300 px-4 py-3 font-semibold">
-                                    Kamar
+                                    {tr('Kamar')}
                                 </th>
                             )}
                             <th scope="col" className="border-b border-stone-300 px-4 py-3 font-semibold">
-                                Harga mulai
+                                {tr('Harga mulai')}
                             </th>
                             {has.cicilan && (
                                 <th scope="col" className="border-b border-stone-300 px-4 py-3 font-semibold">
-                                    Cicilan/bln
+                                    {tr('Cicilan/bln')}
                                 </th>
                             )}
                             <th scope="col" className="border-b border-stone-300 py-3 pl-4">
-                                <span className="sr-only">Aksi</span>
+                                <span className="sr-only">{tr('Aksi')}</span>
                             </th>
                         </tr>
                     </thead>
@@ -290,18 +296,18 @@ function Compare({ services, activeId, onPick }: { services: Service[]; activeId
                                     )}
                                     {has.kamar && (
                                         <td className="border-b border-stone-200 px-4 py-4 text-stone-700 tabular-nums">
-                                            {[spek.kt !== null && `${spek.kt} KT`, spek.km !== null && `${spek.km} KM`].filter(Boolean).join(' · ') || '–'}
+                                            {[spek.kt !== null && tr('{0} KT', spek.kt), spek.km !== null && tr('{0} KM', spek.km)].filter(Boolean).join(' · ') || '–'}
                                         </td>
                                     )}
                                     <td className="border-b border-stone-200 px-4 py-4 font-bold whitespace-nowrap text-stone-900">{hargaLabel(service)}</td>
-                                    {has.cicilan && <td className="border-b border-stone-200 px-4 py-4 whitespace-nowrap text-stone-700">{cicilan ? `±${formatHarga(cicilan)}` : '–'}</td>}
+                                    {has.cicilan && <td className="border-b border-stone-200 px-4 py-4 whitespace-nowrap text-stone-700">{cicilan ? `${KIRA}${formatHarga(cicilan)}` : '–'}</td>}
                                     <td className="border-b border-stone-200 py-4 pl-4 text-right">
                                         <button
                                             type="button"
                                             onClick={() => onPick(service)}
                                             className="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-semibold whitespace-nowrap text-pine-700 transition-colors hover:bg-pine-100"
                                         >
-                                            Lihat<span className="sr-only"> {service.title}</span>
+                                            {tr('Lihat')}<span className="sr-only"> {service.title}</span>
                                             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden />
                                         </button>
                                     </td>
@@ -321,14 +327,14 @@ function ActiveKpr({ service }: { service: Service }) {
     if (!cicilan) return null;
     return (
         <div className="siteplan relative mt-6 hidden overflow-hidden rounded-2xl bg-sun-100 p-5 ring-1 ring-sun-200 lg:block">
-            <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-sun-700 uppercase">Cicilan mulai</p>
+            <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-sun-700 uppercase">{tr('Cicilan mulai')}</p>
             <p className="mt-1.5 text-[1.9rem] leading-none font-bold tracking-[-0.04em] text-night-950">
                 <AnimatePresence mode="wait" initial={false}>
                     <m.span key={cicilan} className="inline-block" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }}>
-                        ±{formatHarga(cicilan)}
+                        {KIRA}{formatHarga(cicilan)}
                     </m.span>
                 </AnimatePresence>
-                <span className="ml-1 text-sm font-medium tracking-normal text-stone-600">/bulan</span>
+                <span className="ml-1 text-sm font-medium tracking-normal text-stone-600">{tr('/bulan')}</span>
             </p>
             <p className="mt-1 text-sm text-stone-600">{service.title}</p>
             <button
@@ -336,7 +342,7 @@ function ActiveKpr({ service }: { service: Service }) {
                 onClick={() => pilihUnit(service)}
                 className="group mt-4 inline-flex items-center gap-2 rounded-xl bg-night-900 py-2.5 pr-2.5 pl-4 text-sm font-semibold text-stone-50 transition-colors hover:bg-pine-700"
             >
-                Atur DP & tenor
+                {tr('Atur DP & tenor')}
                 <span className="grid size-7 place-items-center rounded-lg bg-sun-400 text-night-950 transition-transform duration-500 ease-soft group-hover:rotate-45">
                     <ArrowUpRight className="size-3.5" aria-hidden />
                 </span>
@@ -372,17 +378,17 @@ export function Services({ services, site }: { services: Service[]; site: Site }
     };
 
     return (
-        <section id="tipe-unit" aria-labelledby="tipe-unit-title" className="section-y relative bg-stone-50">
+        <section id={bagian('tipe-unit')} aria-labelledby="tipe-unit-title" className="section-y relative bg-stone-50">
             <div className="container-x">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="03">Tipe unit</SectionLabel>
-                        <WordReveal id="tipe-unit-title" text="Pilih rumah yang pas untuk keluarga Anda hari ini dan nanti." highlight="pas" className="mt-6 font-display text-display-md text-stone-900" />
+                        <SectionLabel index="03">{tr('Tipe unit')}</SectionLabel>
+                        <WordReveal id="tipe-unit-title" text={tr('Pilih rumah yang pas untuk keluarga Anda hari ini dan nanti.')} highlight={tr('pas')} className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.15}>
-                        <p className="text-stone-600">Harga di bawah adalah harga mulai per tipe. Luas, spesifikasi teknis, dan unit yang masih tersedia ada di brosur. Minta lewat WhatsApp, kami kirim hari ini.</p>
-                        <a href="#simulasi" className="group mt-5 inline-flex items-center gap-2 font-semibold text-pine-700 hover:text-pine-600">
-                            <Calculator className="size-4" aria-hidden /> Hitung cicilan KPR
+                        <p className="text-stone-600">{tr('Harga di bawah adalah harga mulai per tipe. Luas, spesifikasi teknis, dan unit yang masih tersedia ada di brosur. Minta lewat WhatsApp, kami kirim hari ini.')}</p>
+                        <a href={`#${bagian('simulasi')}`} className="group mt-5 inline-flex items-center gap-2 font-semibold text-pine-700 hover:text-pine-600">
+                            <Calculator className="size-4" aria-hidden />{' '}{tr('Hitung cicilan KPR')}
                             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden />
                         </a>
                     </Reveal>
@@ -393,14 +399,14 @@ export function Services({ services, site }: { services: Service[]; site: Site }
                     <Reveal className="min-w-0 lg:col-span-4">
                         <div
                             role="tablist"
-                            aria-label="Tipe unit"
+                            aria-label={tr('Tipe unit')}
                             aria-orientation="vertical"
                             className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0 lg:flex-col lg:gap-1.5 lg:overflow-visible"
                         >
                             {services.map((service, i) => {
                                 const selected = service.id === active.id;
                                 const spek = parseSpek(service);
-                                const meta = [spek.lt !== null && `LT ${spek.lt}`, spek.lb !== null && `LB ${spek.lb} m²`].filter(Boolean).join(' · ');
+                                const meta = [spek.lt !== null && tr('LT {0}', spek.lt.toLocaleString(LOKAL)), spek.lb !== null && tr('LB {0} m²', spek.lb.toLocaleString(LOKAL))].filter(Boolean).join(' · ');
                                 return (
                                     <button
                                         key={service.id}

@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { bagian, tr } from '@/lib/i18n';
 import type { Site } from '@/types';
 import { GableReveal, Img, Reveal, SectionLabel, WordReveal } from './primitives';
 
@@ -8,11 +9,11 @@ export function About({ site }: { site: Site }) {
     const paragraphs = (about.body ?? '').split(/\n\s*\n/).filter(Boolean);
 
     return (
-        <section id="kawasan" aria-labelledby="kawasan-title" className="section-y relative overflow-hidden">
+        <section id={bagian('kawasan')} aria-labelledby="kawasan-title" className="section-y relative overflow-hidden">
             <div className="container-x relative grid gap-16 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-6 lg:pt-6">
-                    <SectionLabel index="01">{about.eyebrow || 'Tentang kawasan'}</SectionLabel>
-                    <WordReveal id="kawasan-title" text={about.title ?? site.name} highlight="hijau" className="mt-6 font-display text-display-md text-stone-900" />
+                    <SectionLabel index="01">{about.eyebrow || tr('Tentang kawasan')}</SectionLabel>
+                    <WordReveal id="kawasan-title" text={about.title ?? site.name} highlight={tr('hijau')} className="mt-6 font-display text-display-md text-stone-900" />
                     <div className="mt-8 space-y-5 text-lead text-pretty text-stone-600">
                         {paragraphs.map((p, i) => (
                             <Reveal key={i} as="p" delay={0.1 + i * 0.08}>
@@ -49,7 +50,7 @@ export function About({ site }: { site: Site }) {
                     )}
                     {about.foundedYear && (
                         <Reveal delay={0.4} className="absolute top-[18%] left-[4%] rounded-2xl bg-sun-400 px-5 py-4 text-night-950 shadow-[0_20px_40px_-20px_rgb(168_108_23/0.8)]">
-                            <p className="text-xs font-semibold tracking-[0.14em] uppercase">Dibangun sejak</p>
+                            <p className="text-xs font-semibold tracking-[0.14em] uppercase">{tr('Dibangun sejak')}</p>
                             <p className="text-3xl leading-tight font-bold tracking-[-0.04em]">{about.foundedYear}</p>
                         </Reveal>
                     )}

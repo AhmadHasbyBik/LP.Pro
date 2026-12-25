@@ -1,7 +1,8 @@
 import { AnimatePresence, m } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { MessageCircle, Plus } from 'lucide-react';
 import { useId, useState } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE, whatsappUrl } from '@/lib/utils';
 import type { Faq as FaqItem, Site } from '@/types';
 import { Reveal, SectionLabel, WhatsappIcon, WordReveal } from './primitives';
@@ -51,7 +52,7 @@ function Item({ faq, open, onToggle, index }: { faq: FaqItem; open: boolean; onT
 export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
     const [open, setOpen] = useState<number | null>(0);
     if (!faqs.length) return null;
-    const wa = whatsappUrl(site.whatsappNumber, `Halo ${site.name}, saya punya pertanyaan:`);
+    const wa = whatsappUrl(site.whatsappNumber, tr('Halo {0}, saya punya pertanyaan:', site.name));
 
     return (
         <section id="faq" aria-labelledby="faq-title" className="section-y bg-stone-50">
@@ -59,13 +60,18 @@ export function Faq({ faqs, site }: { faqs: FaqItem[]; site: Site }) {
                 <div className="lg:col-span-4">
                     <div className="lg:sticky lg:top-32">
                         <SectionLabel index="08">FAQ</SectionLabel>
-                        <WordReveal id="faq-title" text="Yang sering ditanyakan sebelum booking." highlight="booking." className="mt-6 font-display text-display-md text-stone-900" />
+                        <WordReveal id="faq-title" text={tr('Yang sering ditanyakan sebelum booking.')} highlight={tr('booking.')} className="mt-6 font-display text-display-md text-stone-900" />
                         <Reveal delay={0.1} className="mt-8 rounded-2xl bg-pine-50 p-6 ring-1 ring-pine-100">
-                            <p className="font-medium text-stone-900">Pertanyaan Anda tidak ada di sini?</p>
-                            <p className="mt-1 text-sm text-stone-600">Marketing kami membalas setiap hari, termasuk akhir pekan, biasanya kurang dari 1 jam.</p>
+                            <p className="font-medium text-stone-900">{tr('Pertanyaan Anda tidak ada di sini?')}</p>
+                            <p className="mt-1 text-sm text-stone-600">{tr('Marketing kami membalas setiap hari, termasuk akhir pekan, biasanya kurang dari 1 jam.')}</p>
                             {wa && (
                                 <a href={wa} target="_blank" rel="noopener" onClick={() => trackWhatsapp('faq')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-pine-700 hover:text-pine-600">
-                                    <WhatsappIcon className="size-4" /> Tanya langsung via WhatsApp
+                                    <WhatsappIcon className="size-4" />{' '}{tr('Tanya langsung via WhatsApp')}
+                                </a>
+                            )}
+                            {!wa && (
+                                <a href={`#${bagian('kontak')}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-pine-700 hover:text-pine-600">
+                                    <MessageCircle className="size-4" /> {tr('Hubungi kami')}
                                 </a>
                             )}
                         </Reveal>

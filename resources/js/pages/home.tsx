@@ -3,6 +3,7 @@ import { FloatingActions } from '@/components/site/floating-actions';
 import { Hero } from '@/components/site/hero';
 import { Navbar } from '@/components/site/navbar';
 import { afterFirstPaint } from '@/lib/after-paint';
+import { bagian } from '@/lib/i18n';
 import type { HomeProps } from '@/types';
 
 // Section di bawah hero dimuat sebagai chunk terpisah (lihat below-fold.tsx).
@@ -25,7 +26,7 @@ export default function Home({ site, hero, ...content }: HomeProps) {
     return (
         <>
             <Navbar site={site} sectionsReady={sectionsReady} />
-            <main id="konten">
+            <main id={bagian('konten')}>
                 {hero && <Hero hero={hero} site={site} services={content.services} stats={content.stats} />}
                 {/* Placeholder setinggi layar selama chunk dimuat */}
                 <Suspense fallback={placeholder}>

@@ -1,3 +1,4 @@
+import { INGGRIS } from './i18n';
 import type { PortfolioItem, Service } from '@/types';
 
 /**
@@ -14,14 +15,20 @@ export type Spek = {
     lainnya: string[];
 };
 
-const RE = {
+/** Pola dalam bahasa Indonesia (LT/LB/KT/KM); edisi Inggris: "Lot 4,500 sq ft", "Living 1,380 sq ft", "3 bed · 2 bath". */
+const RE = INGGRIS ? {
+    lt: /\bLot\s*[:=]?\s*([\d,]+)/i,
+    lb: /\bLiving\s*[:=]?\s*([\d,]+)/i,
+    kt: /(\d+)\s*bed/i,
+    km: /(\d+(?:\.5)?)\s*bath/i,
+} : {
     lt: /\bLT\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i,
     lb: /\bLB\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i,
     kt: /(\d+)\s*KT\b/i,
     km: /(\d+)\s*KM\b/i,
 };
 
-const angka = (match: RegExpMatchArray | null) => (match ? Number(match[1].replace(',', '.')) : null);
+const angka = (match: RegExpMatchArray | null) => (match ? Number(match[1].replace(',', INGGRIS ? '' : '.')) : null);
 
 export function parseSpek(service: Service): Spek {
     const semua = service.features.join(' · ');
@@ -42,7 +49,7 @@ export function parseSpek(service: Service): Spek {
 /** "Tipe Kenari 36/72" → "Kenari": label pendek untuk pin peta & tab. */
 export function namaPendek(title: string): string {
     const pendek = title
-        .replace(/^tipe\s+/i, '')
+        .replace(/^(tipe|the)\s+/i, '')
         .replace(/\s+\d.*$/, '')
         .trim();
     return pendek || title;
@@ -50,5 +57,5 @@ export function namaPendek(title: string): string {
 
 /** Foto galeri yang berkategori fasilitas → titik fasilitas di peta kawasan. */
 export function fasilitasDariGaleri(items: PortfolioItem[]): PortfolioItem[] {
-    return items.filter((item) => /fasilitas/i.test(item.category));
+    return items.filter((item) => /fasilitas|amenit/i.test(item.category));
 }

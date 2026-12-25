@@ -4,21 +4,22 @@ import { useEffect, useRef, useState } from 'react';
 import { useActiveSection } from '@/hooks/use-active-section';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, tr } from '@/lib/i18n';
 import { cn, EASE, whatsappUrl } from '@/lib/utils';
 import type { Site } from '@/types';
 import { Logo, RoofMark, SocialIcon } from './primitives';
 
 export const NAV_ITEMS = [
-    { id: 'kawasan', label: 'Kawasan' },
-    { id: 'peta-kawasan', label: 'Siteplan' },
-    { id: 'tipe-unit', label: 'Tipe Unit' },
-    { id: 'simulasi', label: 'Simulasi KPR' },
-    { id: 'galeri', label: 'Galeri' },
-    { id: 'cara-membeli', label: 'Cara Membeli' },
+    { id: bagian('kawasan'), label: tr('Kawasan') },
+    { id: bagian('peta-kawasan'), label: tr('Siteplan') },
+    { id: bagian('tipe-unit'), label: tr('Tipe Unit') },
+    { id: bagian('simulasi'), label: tr('Simulasi KPR') },
+    { id: bagian('galeri'), label: tr('Galeri') },
+    { id: bagian('cara-membeli'), label: tr('Cara Membeli') },
     { id: 'faq', label: 'FAQ' },
 ] as const;
 
-const SECTION_IDS = [...NAV_ITEMS.map((n) => n.id), 'kontak'];
+const SECTION_IDS = [...NAV_ITEMS.map((n) => n.id), bagian('kontak')];
 
 export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsReady?: boolean }) {
     const [scrolled, setScrolled] = useState(false);
@@ -61,8 +62,8 @@ export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsRea
 
     return (
         <>
-            <a href="#konten" className="sr-only z-[80] rounded-full bg-night-900 px-4 py-2 text-stone-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-                Lewati ke konten
+            <a href={`#${bagian('konten')}`} className="sr-only z-[80] rounded-full bg-night-900 px-4 py-2 text-stone-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+                {tr('Lewati ke konten')}
             </a>
             <header
                 className={cn(
@@ -70,8 +71,8 @@ export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsRea
                     scrolled && !open ? 'bg-stone-50/80 shadow-[0_1px_0_0_rgb(28_26_23/0.08)] backdrop-blur-md backdrop-saturate-150' : 'bg-transparent',
                 )}
             >
-                <nav aria-label="Navigasi utama" className="container-x flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
-                    <a href="#" className={cn('relative z-[60] shrink-0 transition-colors', open && 'text-stone-50')} aria-label={`${site.name}, kembali ke atas`}>
+                <nav aria-label={tr('Navigasi utama')} className="container-x flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
+                    <a href="#" className={cn('relative z-[60] shrink-0 transition-colors', open && 'text-stone-50')} aria-label={tr('{0}, kembali ke atas', site.name)}>
                         <Logo name={site.name} image={open ? site.logoLight : site.logo} tone={open ? 'light' : 'dark'} />
                     </a>
 
@@ -104,13 +105,13 @@ export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsRea
 
                     <div className="flex items-center gap-2">
                         <a
-                            href="#kontak"
+                            href={`#${bagian('kontak')}`}
                             className={cn(
                                 'group hidden items-center gap-2 rounded-xl py-2 pr-2 pl-4 text-[0.92rem] font-semibold transition-colors duration-300 sm:inline-flex',
-                                active === 'kontak' ? 'bg-pine-600 text-stone-50' : 'bg-night-900 text-stone-50 hover:bg-pine-600',
+                                active === bagian('kontak') ? 'bg-pine-600 text-stone-50' : 'bg-night-900 text-stone-50 hover:bg-pine-600',
                             )}
                         >
-                            Jadwalkan Survei
+                            {tr('Jadwalkan Survei')}
                             <span className="grid size-7 place-items-center rounded-lg bg-sun-400 text-night-950 transition-transform duration-300 group-hover:rotate-45">
                                 <ArrowUpRight className="size-4" aria-hidden />
                             </span>
@@ -121,7 +122,7 @@ export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsRea
                             onClick={() => setOpen((v) => !v)}
                             aria-expanded={open}
                             aria-controls="menu-mobile"
-                            aria-label={open ? 'Tutup menu' : 'Buka menu'}
+                            aria-label={open ? tr('Tutup menu') : tr('Buka menu')}
                             className={cn(
                                 'relative z-[60] grid size-11 place-items-center rounded-xl border transition-colors xl:hidden',
                                 open ? 'border-stone-50/25 text-stone-50' : 'border-stone-300 text-stone-900',
@@ -153,9 +154,9 @@ export function Navbar({ site, sectionsReady = true }: { site: Site; sectionsRea
                         transition={{ duration: 0.55, ease: EASE }}
                     >
                         <RoofMark className="pointer-events-none absolute -right-20 bottom-0 h-[55vh] w-auto text-stone-50/[0.06]" />
-                        <nav aria-label="Navigasi seluler" className="container-x relative z-[2] flex flex-1 flex-col justify-center pt-24 pb-10">
+                        <nav aria-label={tr('Navigasi seluler')} className="container-x relative z-[2] flex flex-1 flex-col justify-center pt-24 pb-10">
                             <ul className="space-y-1">
-                                {[...NAV_ITEMS, { id: 'kontak', label: 'Kontak' } as const].map((item, i) => (
+                                {[...NAV_ITEMS, { id: bagian('kontak'), label: tr('Kontak') } as const].map((item, i) => (
                                     <li key={item.id} className="overflow-hidden">
                                         <m.a
                                             ref={i === 0 ? firstLinkRef : undefined}

@@ -10,6 +10,7 @@ use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Stat;
 use App\Models\Testimonial;
+use App\Support\Lokal;
 use App\Support\SiteContent;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -49,6 +50,12 @@ class SiteContentSeeder extends Seeder
     protected function image(string $source, string $directory): ?string
     {
         $path = base_path('assets/'.$source);
+        $inggris = base_path('assets/en/'.$source);
+
+        // Gambar yang memuat tulisan punya versi Inggris di assets/en/.
+        if (Lokal::inggris() && File::exists($inggris)) {
+            $path = $inggris;
+        }
 
         if (! File::exists($path)) {
             return null;
@@ -236,21 +243,30 @@ class SiteContentSeeder extends Seeder
         }
     }
 
-    protected function seedPortfolio(): void
+    /**
+     * Nama folder galeri => kategori.
+     *
+     * @return array<string, string>
+     */
+    protected function galleryCategories(): array
     {
-        if (PortfolioItem::query()->exists()) {
-            return;
-        }
-
-        $categoryLabels = [
+        return [
             'rumah-contoh' => 'Rumah Contoh',
             'kawasan' => 'Kawasan',
             'fasilitas' => 'Fasilitas',
             'progres' => 'Progres Pembangunan',
         ];
+    }
 
+    /**
+     * Nama file => judul, lokasi, tahun.
+     *
+     * @return array<string, array{0: string, 1: string|null, 2: string|null}>
+     */
+    protected function galleryMeta(): array
+    {
         // GANTI: judul, lokasi, dan tahun foto asli
-        $meta = [
+        return [
             'ruang-keluarga-tipe-jati' => ['Ruang Keluarga Tipe Jati', 'Rumah contoh, Cluster Jati', '2025'],
             'dapur-tipe-mahoni' => ['Dapur Tipe Mahoni', 'Rumah contoh, Cluster Mahoni', '2025'],
             'kamar-utama-tipe-rasamala' => ['Kamar Utama Tipe Rasamala', 'Rumah contoh, Cluster Rasamala', '2026'],
@@ -264,6 +280,16 @@ class SiteContentSeeder extends Seeder
             'pemasangan-rangka-atap' => ['Pemasangan Rangka Atap', 'Cluster Rasamala', '2026'],
             'serah-terima-kunci' => ['Serah Terima Kunci', 'Cluster Kenari', '2026'],
         ];
+    }
+
+    protected function seedPortfolio(): void
+    {
+        if (PortfolioItem::query()->exists()) {
+            return;
+        }
+
+        $categoryLabels = $this->galleryCategories();
+        $meta = $this->galleryMeta();
 
         $folders = collect(File::directories(base_path('assets/gallery')))
             ->sortBy(fn ($dir) => array_search(basename($dir), array_keys($categoryLabels)) === false ? 99 : array_search(basename($dir), array_keys($categoryLabels)))

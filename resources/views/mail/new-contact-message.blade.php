@@ -1,17 +1,17 @@
 <x-mail::message>
-# Pesan baru dari situs
+# {{ __('Pesan baru dari situs') }}
 
-**{{ $msg->name }}** mengirim pesan lewat formulir kontak.
+**{{ $msg->name }}** {{ __('mengirim pesan lewat formulir kontak.') }}
 
 <x-mail::table>
 | | |
 |:--|:--|
-| WhatsApp | {{ $msg->whatsapp }} |
+| {{ __('WhatsApp') }} | {{ $msg->whatsapp }} |
 @if ($msg->email)
 | Email | {{ $msg->email }} |
 @endif
-| Tipe unit | {{ $msg->service ?: '—' }} |
-| Waktu | {{ $msg->created_at?->timezone(config('app.timezone'))->format('d M Y, H:i') }} |
+| {{ __('Tipe unit') }} | {{ $msg->service ?: '—' }} |
+| {{ __('Waktu') }} | {{ $msg->created_at?->timezone(config('app.timezone'))->format(\App\Support\Lokal::polaWaktu()) }} |
 </x-mail::table>
 
 <x-mail::panel>
@@ -20,12 +20,12 @@
 
 @if ($whatsappUrl)
 <x-mail::button :url="$whatsappUrl" color="success">
-Balas via WhatsApp
+{{ __('Balas via WhatsApp') }}
 </x-mail::button>
 @endif
 
-[Buka di panel admin]({{ $adminUrl }})
+[{{ __('Buka di panel admin') }}]({{ $adminUrl }})
 
-Salam,<br>
+{{ __('Salam') }},<br>
 {{ config('app.name') }}
 </x-mail::message>

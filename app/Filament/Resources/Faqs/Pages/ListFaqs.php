@@ -12,6 +12,6 @@ class ListFaqs extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah FAQ')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah FAQ'))->icon('heroicon-o-plus')];
     }
 }

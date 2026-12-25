@@ -2,31 +2,24 @@
 
 namespace App\Filament\Resources\Stats;
 
-use App\Filament\Resources\Stats\Pages;
-use App\Models\Stat;
+use App\Filament\Concerns\LabelTerjemahan;
 use App\Filament\Support\Fields;
+use App\Models\Stat;
+use App\Support\Lokal;
 use BackedEnum;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TagsInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
 class StatResource extends Resource
 {
+    use LabelTerjemahan;
+
     protected static ?string $model = Stat::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBar;
@@ -47,13 +40,13 @@ class StatResource extends Resource
     {
         return $schema->components([
             Section::make()->columns(3)->schema([
-                TextInput::make('prefix')->label('Awalan')->placeholder('±')->maxLength(20),
-                TextInput::make('value')->label('Angka')->numeric()->required()->step(0.1)
-                    ->helperText('Hanya angka. Contoh: 240 atau 4.9'),
-                TextInput::make('suffix')->label('Akhiran')->placeholder('+ / % / th')->maxLength(20),
-                TextInput::make('label')->label('Keterangan')->required()->maxLength(80)->columnSpan(2)->placeholder('Unit terjual'),
+                TextInput::make('prefix')->label(__('Awalan'))->placeholder('±')->maxLength(20),
+                TextInput::make('value')->label(__('Angka'))->numeric()->required()->step(0.1)
+                    ->helperText(__('Hanya angka. Contoh: 240 atau 4.9')),
+                TextInput::make('suffix')->label(__('Akhiran'))->placeholder(__('+ / % / th'))->maxLength(20),
+                TextInput::make('label')->label(__('Keterangan'))->required()->maxLength(80)->columnSpan(2)->placeholder(__('Unit terjual')),
                 Fields::visible(),
-                TextInput::make('description')->label('Penjelasan singkat (opsional)')->maxLength(160)->columnSpanFull(),
+                TextInput::make('description')->label(__('Penjelasan singkat (opsional)'))->maxLength(160)->columnSpanFull(),
             ]),
         ]);
     }
@@ -62,11 +55,11 @@ class StatResource extends Resource
     {
         return Fields::sortableTable($table)
             ->columns([
-                TextColumn::make('value')->label('Angka')
-                    ->formatStateUsing(fn (Stat $record) => $record->prefix.rtrim(rtrim(number_format($record->value, 1, ',', '.'), '0'), ',').$record->suffix)
+                TextColumn::make('value')->label(__('Angka'))
+                    ->formatStateUsing(fn (Stat $record) => $record->prefix.rtrim(rtrim(Lokal::angka($record->value, 1), '0'), ',.').$record->suffix)
                     ->weight('bold')->size('lg'),
-                TextColumn::make('label')->label('Keterangan')->searchable(),
-                TextColumn::make('description')->label('Penjelasan')->limit(50)->toggleable(),
+                TextColumn::make('label')->label(__('Keterangan'))->searchable(),
+                TextColumn::make('description')->label(__('Penjelasan'))->limit(50)->toggleable(),
                 Fields::visibleColumn(),
             ])
             ->filters([Fields::visibleFilter()]);

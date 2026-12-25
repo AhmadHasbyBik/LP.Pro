@@ -3,6 +3,7 @@ import type { MotionValue } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, MapPin, Trees } from 'lucide-react';
 import { useRef } from 'react';
 import { trackWhatsapp } from '@/lib/analytics';
+import { bagian, LOKAL, tr } from '@/lib/i18n';
 import { cheapestUnit, cicilanKpr, KPR_DEFAULT, roundCicilan } from '@/lib/kpr';
 import { formatHarga, whatsappUrl } from '@/lib/utils';
 import type { Hero as HeroData, Service, Site, Stat } from '@/types';
@@ -20,7 +21,7 @@ function UnitTicker({ services }: { services: Service[] }) {
                 <li key={`${s.id}-${i}`} className="flex items-center gap-3 px-7 whitespace-nowrap">
                     <RoofMark className="h-3.5 w-4 text-pine-700" />
                     <span className="font-semibold text-night-950">{s.title}</span>
-                    <span className="text-sun-700">mulai</span>
+                    <span className="text-sun-700">{tr('mulai')}</span>
                     <span className="font-bold text-pine-700">{formatHarga(s.priceFrom ?? 0)}</span>
                 </li>
             ))}
@@ -76,7 +77,7 @@ export function Hero({ hero, site, services, stats = [] }: { hero: HeroData; sit
     const stat = stats[0];
 
     const wa = whatsappUrl(site.whatsappNumber, site.whatsappMessage);
-    const primaryUrl = hero.primaryCta.url || wa || '#kontak';
+    const primaryUrl = hero.primaryCta.url || wa || `#${bagian('kontak')}`;
     const primaryIsWa = !hero.primaryCta.url && !!wa;
 
     const unit = cheapestUnit(services);
@@ -86,7 +87,7 @@ export function Hero({ hero, site, services, stats = [] }: { hero: HeroData; sit
     return (
         <section
             ref={ref}
-            id="beranda"
+            id={bagian('beranda')}
             aria-labelledby="hero-title"
             className="relative overflow-hidden bg-stone-50 pt-24 sm:pt-28 lg:pt-32"
             onPointerMove={(e) => {
@@ -143,7 +144,7 @@ export function Hero({ hero, site, services, stats = [] }: { hero: HeroData; sit
                                 {...(primaryIsWa ? { target: '_blank', rel: 'noopener', onClick: () => trackWhatsapp('hero') } : {})}
                                 className="group inline-flex items-center gap-3 rounded-2xl bg-pine-600 py-3 pr-3 pl-6 text-base font-semibold text-stone-50 shadow-[0_18px_40px_-18px_rgb(19_47_36/0.85)] transition-colors duration-300 hover:bg-pine-700"
                             >
-                                {hero.primaryCta.label || 'Jadwalkan Survei'}
+                                {hero.primaryCta.label || tr('Jadwalkan Survei')}
                                 <span className="grid size-9 place-items-center rounded-xl bg-sun-400 text-night-950 transition-transform duration-500 ease-soft group-hover:rotate-45">
                                     <ArrowUpRight className="size-4" aria-hidden />
                                 </span>
@@ -151,7 +152,7 @@ export function Hero({ hero, site, services, stats = [] }: { hero: HeroData; sit
                         </Magnetic>
                         {hero.secondaryCta.label && (
                             <a
-                                href={hero.secondaryCta.url || '#tipe-unit'}
+                                href={hero.secondaryCta.url || `#${bagian('tipe-unit')}`}
                                 className="group inline-flex items-center gap-2 border-b-2 border-stone-300 pb-1 text-base font-semibold text-stone-800 transition-colors hover:border-pine-500 hover:text-pine-700"
                             >
                                 {hero.secondaryCta.label}
@@ -201,7 +202,7 @@ export function Hero({ hero, site, services, stats = [] }: { hero: HeroData; sit
                                 <span className="leading-tight">
                                     <span className="block text-lg font-bold tracking-[-0.03em] text-stone-900 tabular-nums">
                                         {stat.prefix}
-                                        {stat.value.toLocaleString('id-ID', { minimumFractionDigits: stat.decimals, maximumFractionDigits: stat.decimals })}
+                                        {stat.value.toLocaleString(LOKAL, { minimumFractionDigits: stat.decimals, maximumFractionDigits: stat.decimals })}
                                         <span className="text-pine-600">{stat.suffix}</span>
                                     </span>
                                     <span className="block text-xs text-stone-600">{stat.label}</span>
@@ -228,19 +229,19 @@ export function Hero({ hero, site, services, stats = [] }: { hero: HeroData; sit
                         <m.div style={{ y: yCard }} className="absolute top-[22%] -right-1 sm:-right-4">
                             <m.div style={dCard}>
                             <a
-                                href="#simulasi"
+                                href={`#${bagian('simulasi')}`}
                                 className="intro-fade-up group block w-[13.5rem] rounded-2xl bg-night-900 p-5 text-stone-50 shadow-[0_30px_60px_-24px_rgb(10_21_16/0.7)] transition-transform duration-500 ease-soft hover:-translate-y-1 sm:w-60"
                                 style={{ animationDelay: '1s' }}
                             >
                                 <p className="flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">
-                                    <RoofMark className="h-3.5 w-4" /> Mulai dari
+                                    <RoofMark className="h-3.5 w-4" />{' '}{tr('Mulai dari')}
                                 </p>
                                 <p className="mt-2 text-[2rem] leading-none font-bold tracking-[-0.04em]">{formatHarga(price)}</p>
                                 {unit && <p className="mt-1 text-xs text-stone-400">{unit.title}</p>}
                                 {monthly && (
                                     <p className="mt-4 flex items-center justify-between gap-3 border-t border-stone-50/10 pt-3 text-sm text-stone-200">
                                         <span>
-                                            Cicilan ±<strong className="font-semibold text-stone-50">{formatHarga(roundCicilan(monthly))}</strong>/bln
+                                            {tr('Cicilan ±')}<strong className="font-semibold text-stone-50">{formatHarga(roundCicilan(monthly))}</strong>{tr('/bln')}
                                         </span>
                                         <ArrowUpRight className="size-4 shrink-0 text-sun-300 transition-transform duration-300 group-hover:rotate-45" aria-hidden />
                                     </p>

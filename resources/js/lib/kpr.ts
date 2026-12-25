@@ -1,3 +1,4 @@
+import { INGGRIS } from './i18n';
 import type { Service } from '@/types';
 
 /**
@@ -6,18 +7,18 @@ import type { Service } from '@/types';
  */
 export const KPR_DEFAULT = {
     dp: 20, // persen dari harga unit
-    tenor: 15, // tahun
-    bunga: 7.5, // persen per tahun, fixed
-} as const;
+    tenor: INGGRIS ? 30 : 15, // tahun
+    bunga: INGGRIS ? 6.5 : 7.5, // persen per tahun, fixed
+};
 
 /** Event untuk memilih unit di kalkulator KPR dari kartu tipe unit. */
 export const PILIH_UNIT_EVENT = 'kpr:pilih-unit';
 
 export const KPR_LIMIT = {
     dp: { min: 5, max: 50, step: 5 },
-    tenor: [5, 10, 15, 20, 25] as const,
-    bunga: { min: 3, max: 13, step: 0.25 },
-} as const;
+    tenor: INGGRIS ? [10, 15, 20, 25, 30] : [5, 10, 15, 20, 25],
+    bunga: { min: 3, max: INGGRIS ? 10 : 13, step: 0.25 },
+};
 
 /**
  * Cicilan KPR per bulan dengan metode anuitas (bunga tetap).
@@ -41,9 +42,9 @@ export function cheapestUnit(services: Service[]): Service | null {
     return services.filter(isUnitPrice).reduce<Service | null>((min, s) => (!min || (s.priceFrom ?? 0) < (min.priceFrom ?? 0) ? s : min), null);
 }
 
-/** Pembulatan tampilan cicilan ke ratusan ribu terdekat. */
-export function roundCicilan(value: number): number {
-    return Math.round(value / 100_000) * 100_000;
+/** Pembulatan tampilan: ratusan ribu rupiah, atau dolar penuh pada edisi Inggris. */
+export function roundCicilan(value: number, langkah = INGGRIS ? 1 : 100_000): number {
+    return Math.round(value / langkah) * langkah;
 }
 
 /** Rincian pembayaran per tahun (anuitas): porsi pokok vs bunga. */

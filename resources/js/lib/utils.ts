@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import type { ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
+import { INGGRIS, LOKAL } from './i18n';
 
 // Daftarkan ukuran font kustom agar tidak dianggap warna & terhapus.
 const twMerge = extendTailwindMerge({
@@ -15,31 +16,21 @@ export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
 
-/** Rp350.000 → "Rp350rb", 4.800.000 → "Rp4,8jt" (ringkas untuk kartu). */
-export function formatRupiahShort(value: number): string {
-    if (value >= 1_000_000) {
-        const jt = value / 1_000_000;
-        return `Rp${jt.toLocaleString('id-ID', { maximumFractionDigits: 1 })}jt`;
-    }
-    if (value >= 1_000) {
-        return `Rp${Math.round(value / 1_000).toLocaleString('id-ID')}rb`;
-    }
-    return `Rp${value.toLocaleString('id-ID')}`;
+/** Harga lengkap: "Rp350.000" pada edisi Indonesia, "$350" pada edisi Inggris. */
+export function formatUang(value: number): string {
+    return `${INGGRIS ? (document.documentElement.dataset.uang ?? '$') : 'Rp'}${value.toLocaleString(LOKAL)}`;
 }
 
-export function formatRupiah(value: number): string {
-    return `Rp${value.toLocaleString('id-ID')}`;
-}
-
-/** Harga properti: 489.000.000 → "Rp489 jt", 1.390.000.000 → "Rp1,39 M". */
+/** Harga properti: 489.000.000 → "Rp489 jt", 1.390.000.000 → "Rp1,39 M"; edisi Inggris selalu lengkap: "$518,000". */
 export function formatHarga(value: number): string {
+    if (INGGRIS) return formatUang(value);
     if (value >= 1_000_000_000) {
         return `Rp${(value / 1_000_000_000).toLocaleString('id-ID', { maximumFractionDigits: 2 })} M`;
     }
     if (value >= 1_000_000) {
         return `Rp${(value / 1_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt`;
     }
-    return formatRupiah(value);
+    return formatUang(value);
 }
 
 export function whatsappUrl(number: string | null, message?: string): string | null {

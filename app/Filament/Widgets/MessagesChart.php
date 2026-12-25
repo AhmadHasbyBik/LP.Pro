@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\ContactMessage;
+use App\Support\Lokal;
 use Filament\Widgets\ChartWidget;
 
 /**
@@ -39,20 +40,30 @@ class MessagesChart extends ChartWidget
             })->all();
     }
 
+    public function getHeading(): string
+    {
+        return __($this->heading);
+    }
+
+    public function getDescription(): string
+    {
+        return __($this->description);
+    }
+
     protected function getData(): array
     {
         $daily = static::daily();
 
         return [
             'datasets' => [[
-                'label' => 'Pesan',
+                'label' => __('Pesan'),
                 'data' => array_values($daily),
                 'fill' => true,
                 'cubicInterpolationMode' => 'monotone',
                 'borderWidth' => 2,
                 'pointRadius' => 3,
             ]],
-            'labels' => array_map(fn (string $d) => now()->parse($d)->locale('id')->translatedFormat('j M'), array_keys($daily)),
+            'labels' => array_map(fn (string $d) => now()->parse($d)->locale(app()->getLocale())->translatedFormat(Lokal::inggris() ? 'M j' : 'j M'), array_keys($daily)),
         ];
     }
 

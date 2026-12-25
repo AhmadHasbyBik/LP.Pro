@@ -12,6 +12,6 @@ class ListTestimonials extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah Testimoni')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah Testimoni'))->icon('heroicon-o-plus')];
     }
 }

@@ -12,6 +12,6 @@ class ListServices extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah Tipe Unit')->icon('heroicon-o-plus')];
+        return [CreateAction::make()->label(__('Tambah Tipe Unit'))->icon('heroicon-o-plus')];
     }
 }

@@ -2,6 +2,7 @@ import { animate, m, useMotionValue, useReducedMotion } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { bagian, LOKAL, tr } from '@/lib/i18n';
 import { cn, EASE, initials } from '@/lib/utils';
 import type { Site, Testimonial } from '@/types';
 import { Img, Reveal, SectionLabel, Stars, WordReveal } from './primitives';
@@ -67,26 +68,26 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
     if (!items.length) return null;
 
     return (
-        <section id="testimoni" aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-stone-100">
+        <section id={bagian('testimoni')} aria-labelledby="testimoni-title" className="section-y relative overflow-hidden bg-stone-100">
             <div className="container-x">
                 <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="07">Kata penghuni</SectionLabel>
-                        <WordReveal id="testimoni-title" text="Cerita keluarga yang sudah pulang ke rumah barunya." highlight="pulang" className="mt-6 font-display text-display-md text-stone-900" />
+                        <SectionLabel index="07">{tr('Kata penghuni')}</SectionLabel>
+                        <WordReveal id="testimoni-title" text={tr('Cerita keluarga yang sudah pulang ke rumah barunya.')} highlight={tr('pulang')} className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="flex items-end justify-between gap-6 lg:col-span-5 lg:justify-end" delay={0.1}>
                         {site.rating && (
                             <div className="lg:mr-auto lg:ml-12">
-                                <p className="text-5xl leading-none font-bold tracking-[-0.05em] text-stone-900">{site.rating.value.toLocaleString('id-ID')}</p>
+                                <p className="text-5xl leading-none font-bold tracking-[-0.05em] text-stone-900">{site.rating.value.toLocaleString(LOKAL)}</p>
                                 <Stars value={site.rating.value} className="mt-2" />
-                                {site.rating.count && <p className="mt-1 text-sm text-stone-500">{site.rating.count} ulasan Google</p>}
+                                {site.rating.count && <p className="mt-1 text-sm text-stone-500">{site.rating.count}{' '}{tr('ulasan Google')}</p>}
                             </div>
                         )}
                         <div className="flex gap-2">
-                            <button type="button" onClick={() => go(-1)} aria-label="Testimoni sebelumnya" className="grid size-12 place-items-center rounded-xl border border-stone-300 text-stone-900 transition-colors hover:border-pine-600 hover:bg-pine-600 hover:text-stone-50">
+                            <button type="button" onClick={() => go(-1)} aria-label={tr('Testimoni sebelumnya')} className="grid size-12 place-items-center rounded-xl border border-stone-300 text-stone-900 transition-colors hover:border-pine-600 hover:bg-pine-600 hover:text-stone-50">
                                 <ArrowLeft className="size-5" aria-hidden />
                             </button>
-                            <button type="button" onClick={() => go(1)} aria-label="Testimoni berikutnya" className="grid size-12 place-items-center rounded-xl border border-stone-300 text-stone-900 transition-colors hover:border-pine-600 hover:bg-pine-600 hover:text-stone-50">
+                            <button type="button" onClick={() => go(1)} aria-label={tr('Testimoni berikutnya')} className="grid size-12 place-items-center rounded-xl border border-stone-300 text-stone-900 transition-colors hover:border-pine-600 hover:bg-pine-600 hover:text-stone-50">
                                 <ArrowRight className="size-5" aria-hidden />
                             </button>
                         </div>
@@ -97,7 +98,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                     className="mt-14 [clip-path:inset(-4rem_-100vw_-4rem_0)] lg:mt-16"
                     role="region"
                     aria-roledescription="carousel"
-                    aria-label="Testimoni penghuni"
+                    aria-label={tr('Testimoni penghuni')}
                     onPointerEnter={() => setPaused(true)}
                     onPointerLeave={() => setPaused(false)}
                     onFocusCapture={() => setPaused(true)}
@@ -117,7 +118,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                             <article
                                 key={t.id}
                                 aria-roledescription="slide"
-                                aria-label={`${i + 1} dari ${items.length}`}
+                                aria-label={tr('{0} dari {1}', i + 1, items.length)}
                                 aria-hidden={i < index || i >= index + perView ? true : undefined}
                                 className={cn(
                                     'flex w-[86%] shrink-0 flex-col rounded-[1.75rem] p-8 transition-opacity duration-700 select-none sm:w-[calc(50%-0.625rem)] sm:p-10 lg:w-[calc(33.333%-0.84rem)]',
@@ -143,7 +144,7 @@ export function Testimonials({ items, site }: { items: Testimonial[]; site: Site
                                 </footer>
                                 <div className="mt-6 min-h-6">
                                     {t.project && (
-                                        <p className={cn('text-xs font-semibold tracking-[0.12em] uppercase', i % 3 === 1 ? 'text-sun-300' : 'text-stone-500')}>Unit: {t.project}</p>
+                                        <p className={cn('text-xs font-semibold tracking-[0.12em] uppercase', i % 3 === 1 ? 'text-sun-300' : 'text-stone-500')}>{tr('Unit:')}{' '}{t.project}</p>
                                     )}
                                 </div>
                             </article>

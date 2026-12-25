@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Filament\Pages\SiteSettings;
 use App\Models\SiteSetting;
+use App\Support\Lokal;
 use Filament\Widgets\Widget;
 
 /**
@@ -23,11 +24,11 @@ class SiteChecklist extends Widget
         $s = SiteSetting::current();
 
         return [
-            'Nomor WhatsApp' => filled($s->whatsapp),
-            'Email penerima pesan' => filled($s->notification_email) || filled($s->email),
-            'Alamat & peta lokasi' => filled($s->address) && (filled($s->maps_url) || filled($s->maps_embed_url)),
-            'Media sosial' => filled($s->instagram) || filled($s->facebook) || filled($s->tiktok),
-            'Judul & deskripsi Google' => filled($s->seo_title) && filled($s->seo_description),
+            ...(Lokal::inggris() ? [__('Nomor telepon') => filled($s->phone)] : [__('Nomor WhatsApp') => filled($s->whatsapp)]),
+            __('Email penerima pesan') => filled($s->notification_email) || filled($s->email),
+            __('Alamat & peta lokasi') => filled($s->address) && (filled($s->maps_url) || filled($s->maps_embed_url)),
+            __('Media sosial') => filled($s->instagram) || filled($s->facebook) || filled($s->tiktok),
+            __('Judul & deskripsi Google') => filled($s->seo_title) && filled($s->seo_description),
             'Google Analytics' => filled($s->ga4_id),
         ];
     }

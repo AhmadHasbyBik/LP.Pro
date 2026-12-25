@@ -3,13 +3,18 @@ import { ArrowUpRight, Info } from 'lucide-react';
 import { useEffect, useId, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { track, trackWhatsapp } from '@/lib/analytics';
-import { cicilanKpr, isUnitPrice, jadwalTahunan, KPR_DEFAULT, KPR_LIMIT, PILIH_UNIT_EVENT } from '@/lib/kpr';
-import { cn, EASE, formatHarga, formatRupiah, whatsappUrl } from '@/lib/utils';
+import { cicilanKpr, isUnitPrice, jadwalTahunan, KPR_DEFAULT, KPR_LIMIT, PILIH_UNIT_EVENT, roundCicilan } from '@/lib/kpr';
+import { isiFormulir } from '@/lib/isi-formulir';
+import { bagian, INGGRIS, LOKAL, tr } from '@/lib/i18n';
+import { cn, EASE, formatHarga, formatUang, whatsappUrl } from '@/lib/utils';
 import type { Service, Site } from '@/types';
-import { AnimatedNumber, Reveal, SectionLabel, WhatsappIcon, WordReveal } from './primitives';
+import { AnimatedNumber, Reveal, SectionLabel, IkonTanya, WordReveal } from './primitives';
 
-/** Batas cicilan yang umum dipakai bank: sekitar 1/3 penghasilan bersih. */
-const RASIO_CICILAN = 1 / 3;
+/** Batas cicilan yang umum dipakai bank: sekitar 1/3 penghasilan bersih (28% penghasilan kotor pada edisi Inggris). */
+const RASIO_CICILAN = INGGRIS ? 0.28 : 1 / 3;
+
+/** Angka di panel hasil dibulatkan ke ribuan rupiah atau dolar penuh. */
+const LANGKAH = INGGRIS ? 1 : 1000;
 
 function Control({ label, value, children, htmlFor }: { label: string; value: ReactNode; children: ReactNode; htmlFor?: string }) {
     return (
@@ -25,7 +30,7 @@ function Control({ label, value, children, htmlFor }: { label: string; value: Re
     );
 }
 
-function Row({ label, value, format = formatRupiah, prefix = '', suffix = '', strong = false }: { label: string; value: number; format?: (n: number) => string; prefix?: string; suffix?: string; strong?: boolean }) {
+function Row({ label, value, format = formatUang, prefix = '', suffix = '', strong = false }: { label: string; value: number; format?: (n: number) => string; prefix?: string; suffix?: string; strong?: boolean }) {
     return (
         <div className="flex items-baseline justify-between gap-4 py-2.5">
             <dt className="text-sm text-stone-400">{label}</dt>
@@ -42,16 +47,16 @@ function Row({ label, value, format = formatRupiah, prefix = '', suffix = '', st
 function TotalCost({ uangMuka, pokok, bunga }: { uangMuka: number; pokok: number; bunga: number }) {
     const total = uangMuka + pokok + bunga || 1;
     const parts = [
-        { key: 'dp', label: 'Uang muka', value: uangMuka, color: '#45413a' },
-        { key: 'pokok', label: 'Pokok', value: pokok, color: SERI.pokok },
-        { key: 'bunga', label: 'Bunga', value: bunga, color: SERI.bunga },
+        { key: 'dp', label: tr('Uang muka'), value: uangMuka, color: '#45413a' },
+        { key: 'pokok', label: tr('Pokok'), value: pokok, color: SERI.pokok },
+        { key: 'bunga', label: tr('Bunga'), value: bunga, color: SERI.bunga },
     ];
     return (
         <div className="mt-10 rounded-2xl bg-stone-100 p-5 ring-1 ring-stone-200 lg:mt-auto">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-sm font-semibold text-stone-800">Total yang dibayar sampai lunas</p>
+                <p className="text-sm font-semibold text-stone-800">{tr('Total yang dibayar sampai lunas')}</p>
                 <p className="text-xl font-bold tracking-[-0.03em] text-stone-900">
-                    <AnimatedNumber value={total} format={formatHarga} />
+                    <AnimatedNumber value={total} format={(n) => formatHarga(INGGRIS ? Math.round(n) : n)} />
                 </p>
             </div>
             <div className="mt-4 flex h-3 gap-[2px] overflow-hidden rounded-full" aria-hidden>
@@ -63,7 +68,7 @@ function TotalCost({ uangMuka, pokok, bunga }: { uangMuka: number; pokok: number
                 {parts.map((p) => (
                     <li key={p.key} className="flex items-center gap-1.5">
                         <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: p.color }} aria-hidden />
-                        {p.label} <strong className="font-semibold text-stone-900 tabular-nums">{formatHarga(Math.round(p.value / 100_000) * 100_000)}</strong>
+                        {p.label} <strong className="font-semibold text-stone-900 tabular-nums">{formatHarga(roundCicilan(p.value))}</strong>
                         <span className="text-stone-500 tabular-nums">({Math.round((p.value / total) * 100)}%)</span>
                     </li>
                 ))}
@@ -85,14 +90,14 @@ function YearlyChart({ pokok, bunga, tenor }: { pokok: number; bunga: number; te
     const shown = data[Math.min(hover ?? 0, data.length - 1)];
     if (!data.length || !shown) return null;
     const total = shown.pokok + shown.bunga || 1;
-    const rp = (n: number) => formatHarga(Math.round(n / 100_000) * 100_000);
+    const rp = (n: number) => formatHarga(roundCicilan(n));
 
     return (
         <figure className="mt-8">
             <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <span className="text-xs font-semibold tracking-[0.14em] text-stone-400 uppercase">Porsi cicilan per tahun</span>
+                <span className="text-xs font-semibold tracking-[0.14em] text-stone-400 uppercase">{tr('Porsi cicilan per tahun')}</span>
                 <span className="text-xs text-stone-300 tabular-nums" aria-live="polite">
-                    Tahun {shown.tahun}: pokok <strong className="font-semibold text-stone-50">{Math.round((shown.pokok / total) * 100)}%</strong> · bunga{' '}
+                    {tr('Tahun')}{' '}{shown.tahun}{tr(': pokok')}{' '}<strong className="font-semibold text-stone-50">{Math.round((shown.pokok / total) * 100)}%</strong>{' '}{tr('· bunga')}{' '}
                     <strong className="font-semibold text-stone-50">{Math.round((shown.bunga / total) * 100)}%</strong>
                 </span>
             </figcaption>
@@ -120,33 +125,33 @@ function YearlyChart({ pokok, bunga, tenor }: { pokok: number; bunga: number; te
                 })}
             </div>
             <div className="mt-2 flex justify-between text-[0.7rem] text-stone-500 tabular-nums" aria-hidden>
-                <span>Tahun 1</span>
-                <span>Tahun {tenor}</span>
+                <span>{tr('Tahun 1')}</span>
+                <span>{tr('Tahun')}{' '}{tenor}</span>
             </div>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-stone-300">
                 <span className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: SERI.pokok }} aria-hidden /> Pokok {rp(shown.pokok)} di tahun {shown.tahun}
+                    <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: SERI.pokok }} aria-hidden />{' '}{tr('Pokok')}{' '}{rp(shown.pokok)}{' '}{tr('di tahun')}{' '}{shown.tahun}
                 </span>
                 <span className="flex items-center gap-1.5">
-                    <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: SERI.bunga }} aria-hidden /> Bunga {rp(shown.bunga)}
+                    <span className="size-2.5 rounded-[3px]" style={{ backgroundColor: SERI.bunga }} aria-hidden />{' '}{tr('Bunga')}{' '}{rp(shown.bunga)}
                 </span>
             </div>
             {/* Versi tabel untuk pembaca layar */}
             <table className="sr-only">
-                <caption>Rincian pembayaran per tahun</caption>
+                <caption>{tr('Rincian pembayaran per tahun')}</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Tahun</th>
-                        <th scope="col">Pokok</th>
-                        <th scope="col">Bunga</th>
+                        <th scope="col">{tr('Tahun')}</th>
+                        <th scope="col">{tr('Pokok')}</th>
+                        <th scope="col">{tr('Bunga')}</th>
                     </tr>
                 </thead>
                 <tbody>
                     {data.map((d) => (
                         <tr key={d.tahun}>
                             <th scope="row">{d.tahun}</th>
-                            <td>{formatRupiah(Math.round(d.pokok))}</td>
-                            <td>{formatRupiah(Math.round(d.bunga))}</td>
+                            <td>{formatUang(Math.round(d.pokok))}</td>
+                            <td>{formatUang(Math.round(d.bunga))}</td>
                         </tr>
                     ))}
                 </tbody>
@@ -183,27 +188,27 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
     const totalBayar = cicilan * tenor * 12;
     const totalBunga = Math.max(0, totalBayar - pokok);
     const penghasilan = cicilan / RASIO_CICILAN;
-    const bulat = (n: number) => formatRupiah(Math.round(n / 1000) * 1000);
+    const bulat = (n: number) => formatUang(roundCicilan(n, LANGKAH));
 
     const pesan = [
-        `Halo ${site.name}, saya sudah mencoba simulasi KPR di situs:`,
-        `• Unit: *${unit.title}* (${formatHarga(harga)})`,
-        `• DP ${dp}% (${formatRupiah(uangMuka)}), tenor ${tenor} tahun, bunga ${bunga.toLocaleString('id-ID')}%`,
-        `• Perkiraan cicilan: *${bulat(cicilan)}/bulan*`,
-        'Boleh dibantu cek kelayakan KPR dan unit yang tersedia?',
+        tr('Halo {0}, saya sudah mencoba simulasi KPR di situs:', site.name),
+        tr('• Unit: *{0}* ({1})', unit.title, formatHarga(harga)),
+        tr('• DP {0}% ({1}), tenor {2} tahun, bunga {3}%', dp, formatUang(uangMuka), tenor, bunga.toLocaleString(LOKAL)),
+        tr('• Perkiraan cicilan: *{0}/bulan*', bulat(cicilan)),
+        tr('Boleh dibantu cek kelayakan KPR dan unit yang tersedia?'),
     ].join('\n');
     const wa = whatsappUrl(site.whatsappNumber, pesan);
 
     return (
-        <section id="simulasi" aria-labelledby="simulasi-title" className="section-y relative bg-stone-100">
+        <section id={bagian('simulasi')} aria-labelledby="simulasi-title" className="section-y relative bg-stone-100">
             <div className="container-x">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
-                        <SectionLabel index="04">Simulasi KPR</SectionLabel>
-                        <WordReveal id="simulasi-title" text="Hitung cicilannya dulu, baru putuskan dengan tenang." highlight="tenang." className="mt-6 font-display text-display-md text-stone-900" />
+                        <SectionLabel index="04">{tr('Simulasi KPR')}</SectionLabel>
+                        <WordReveal id="simulasi-title" text={tr('Hitung cicilannya dulu, baru putuskan dengan tenang.')} highlight={tr('tenang.')} className="mt-6 font-display text-display-md text-stone-900" />
                     </div>
                     <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
-                        <p className="text-stone-600">Geser uang muka, tenor, dan bunga untuk melihat perkiraan cicilan per bulan. Tim kami bantu cek kelayakan KPR ke beberapa bank rekanan, gratis.</p>
+                        <p className="text-stone-600">{tr('Geser uang muka, tenor, dan bunga untuk melihat perkiraan cicilan per bulan. Tim kami bantu cek kelayakan KPR ke beberapa bank rekanan, gratis.')}</p>
                     </Reveal>
                 </div>
 
@@ -211,7 +216,7 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
                     {/* Masukan */}
                     <Reveal className="flex flex-col rounded-[1.75rem] bg-stone-50 p-6 ring-1 ring-stone-200 sm:p-9 lg:col-span-7">
                         <fieldset>
-                            <legend className="text-sm font-semibold text-stone-800">Tipe unit</legend>
+                            <legend className="text-sm font-semibold text-stone-800">{tr('Tipe unit')}</legend>
                             <div className="mt-3 grid gap-2 sm:grid-cols-2">
                                 {units.map((u) => {
                                     const active = u.id === unit.id;
@@ -233,7 +238,7 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
                         </fieldset>
 
                         <div className="mt-9 grid gap-9">
-                            <Control label="Uang muka (DP)" value={`${dp}% · ${formatHarga(uangMuka)}`} htmlFor={ids.dp}>
+                            <Control label={tr('Uang muka (DP)')} value={`${dp}% · ${formatHarga(uangMuka)}`} htmlFor={ids.dp}>
                                 <input
                                     id={ids.dp}
                                     type="range"
@@ -242,7 +247,7 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
                                     step={KPR_LIMIT.dp.step}
                                     value={dp}
                                     onChange={(e) => setDp(Number(e.target.value))}
-                                    aria-valuetext={`${dp} persen, ${formatRupiah(uangMuka)}`}
+                                    aria-valuetext={tr('{0} persen, {1}', dp, formatUang(uangMuka))}
                                     className="range-pine w-full"
                                     style={{ '--fill': `${((dp - KPR_LIMIT.dp.min) / (KPR_LIMIT.dp.max - KPR_LIMIT.dp.min)) * 100}%` } as CSSProperties}
                                 />
@@ -254,8 +259,8 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
 
                             <fieldset>
                                 <div className="flex items-baseline justify-between gap-4">
-                                    <legend className="text-sm font-semibold text-stone-800">Tenor</legend>
-                                    <span className="text-sm font-bold text-pine-700 tabular-nums">{tenor} tahun</span>
+                                    <legend className="text-sm font-semibold text-stone-800">{tr('Tenor')}</legend>
+                                    <span className="text-sm font-bold text-pine-700 tabular-nums">{tenor}{' '}{tr('tahun')}</span>
                                 </div>
                                 <div className="mt-3 grid grid-cols-5 gap-1.5 rounded-xl bg-stone-100 p-1.5 ring-1 ring-stone-200">
                                     {KPR_LIMIT.tenor.map((t) => (
@@ -264,14 +269,14 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
                                             {tenor === t && <m.span layoutId="tenor-pill" className="absolute inset-0 rounded-lg bg-night-900" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                                             <span className={cn('relative transition-colors', tenor === t ? 'text-stone-50' : 'text-stone-600')}>
                                                 {t}
-                                                <span className="hidden sm:inline"> th</span>
+                                                <span className="hidden sm:inline">{' '}{tr('th')}</span>
                                             </span>
                                         </label>
                                     ))}
                                 </div>
                             </fieldset>
 
-                            <Control label="Bunga per tahun (fixed)" value={`${bunga.toLocaleString('id-ID')}%`} htmlFor={ids.bunga}>
+                            <Control label={tr('Bunga per tahun (fixed)')} value={`${bunga.toLocaleString(LOKAL)}%`} htmlFor={ids.bunga}>
                                 <input
                                     id={ids.bunga}
                                     type="range"
@@ -280,7 +285,7 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
                                     step={KPR_LIMIT.bunga.step}
                                     value={bunga}
                                     onChange={(e) => setBunga(Number(e.target.value))}
-                                    aria-valuetext={`${bunga.toLocaleString('id-ID')} persen per tahun`}
+                                    aria-valuetext={tr('{0} persen per tahun', bunga.toLocaleString(LOKAL))}
                                     className="range-pine w-full"
                                     style={{ '--fill': `${((bunga - KPR_LIMIT.bunga.min) / (KPR_LIMIT.bunga.max - KPR_LIMIT.bunga.min)) * 100}%` } as CSSProperties}
                                 />
@@ -295,44 +300,45 @@ export function Kpr({ services, site }: { services: Service[]; site: Site }) {
 
                     {/* Hasil */}
                     <Reveal delay={0.1} className="siteplan-light flex flex-col rounded-[1.75rem] bg-night-900 p-6 text-stone-50 sm:p-9 lg:col-span-5">
-                        <p className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">Perkiraan cicilan</p>
+                        <p className="text-xs font-semibold tracking-[0.16em] text-sun-300 uppercase">{tr('Perkiraan cicilan')}</p>
                         <p className="mt-3 text-[clamp(2.5rem,1.8rem+2.6vw,3.75rem)] leading-none font-bold tracking-[-0.05em] tabular-nums" aria-live="polite">
-                            <AnimatedNumber value={Math.round(cicilan / 1000) * 1000} format={formatRupiah} />
-                            <span className="ml-1 text-base font-medium tracking-normal text-stone-400">/bulan</span>
+                            <AnimatedNumber value={roundCicilan(cicilan, LANGKAH)} format={formatUang} />
+                            <span className="ml-1 text-base font-medium tracking-normal text-stone-400">{tr('/bulan')}</span>
                         </p>
                         <p className="mt-2 text-sm text-stone-400">
-                            selama {tenor} tahun · {unit.title}
+                            {tr('selama')}{' '}{tenor}{' '}{tr('tahun ·')}{' '}{unit.title}
                         </p>
 
                         <YearlyChart pokok={pokok} bunga={bunga} tenor={tenor} />
 
                         <dl className="mt-6 divide-y divide-stone-50/10 border-y border-stone-50/10">
-                            <Row label="Harga unit" value={harga} />
-                            <Row label={`Uang muka ${dp}%`} value={uangMuka} />
-                            <Row label="Pokok pinjaman" value={pokok} strong />
-                            <Row label="Total bunga" value={totalBunga} format={formatHarga} />
-                            <Row label="Penghasilan disarankan" value={Math.round(penghasilan / 1000) * 1000} prefix="≥ " suffix="/bln" />
+                            <Row label={tr('Harga unit')} value={harga} />
+                            <Row label={tr('Uang muka {0}%', dp)} value={uangMuka} />
+                            <Row label={tr('Pokok pinjaman')} value={pokok} strong />
+                            <Row label={tr('Total bunga')} value={INGGRIS ? Math.round(totalBunga) : totalBunga} format={formatHarga} />
+                            <Row label={tr('Penghasilan disarankan')} value={INGGRIS ? roundCicilan(penghasilan, 100) : roundCicilan(penghasilan, LANGKAH)} prefix="≥ " suffix={tr('/bln')} />
                         </dl>
 
                         <a
-                            href={wa ?? '#kontak'}
+                            href={wa ?? `#${bagian('kontak')}`}
                             target={wa ? '_blank' : undefined}
                             rel="noopener"
                             onClick={() => {
                                 track('kpr_simulation', { unit: unit.title, dp, tenor, bunga });
                                 if (wa) trackWhatsapp('kpr_simulation', { unit: unit.title });
+                                else isiFormulir({ service: unit.title, message: pesan });
                             }}
                             className="group mt-8 inline-flex items-center justify-center gap-3 rounded-2xl bg-sun-400 py-3 pr-3 pl-5 font-semibold text-night-950 transition-colors hover:bg-sun-300"
                         >
-                            <WhatsappIcon className="size-5" />
-                            Cek kelayakan KPR saya
+                            <IkonTanya wa={!!wa} className="size-5" />
+                            {tr('Cek kelayakan KPR saya')}
                             <span className="grid size-8 place-items-center rounded-xl bg-night-950 text-sun-300 transition-transform duration-500 ease-soft group-hover:rotate-45">
                                 <ArrowUpRight className="size-4" aria-hidden />
                             </span>
                         </a>
                         <p className="mt-5 flex gap-2 text-xs leading-relaxed text-stone-400">
                             <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                            Simulasi bunga tetap (anuitas), belum termasuk biaya provisi, notaris, asuransi, dan BPHTB. Angka akhir mengikuti persetujuan bank.
+                            {tr('Simulasi bunga tetap (anuitas), belum termasuk biaya provisi, notaris, asuransi, dan BPHTB. Angka akhir mengikuti persetujuan bank.')}
                         </p>
                     </Reveal>
                 </div>

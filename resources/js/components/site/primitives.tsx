@@ -7,21 +7,11 @@ import {
     useSpring,
 } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
-import {
-    Building2,
-    House,
-    HousePlus,
-    KeyRound,
-    LandPlot,
-    LayoutGrid,
-    Store,
-    TreePine,
-    Trees,
-    Warehouse,
-} from 'lucide-react';
+import { Building2, House, HousePlus, KeyRound, LandPlot, LayoutGrid, MessageCircle, Store, TreePine, Trees, Warehouse } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
+import { LOKAL, tr } from '@/lib/i18n';
 import { cn, EASE } from '@/lib/utils';
 import type { ResponsiveImage } from '@/types';
 
@@ -259,7 +249,7 @@ export function Counter({ value, decimals = 0, className }: { value: number; dec
     const ref = useRef<HTMLSpanElement>(null);
     const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
     const reduce = useReducedMotion();
-    const format = (n: number) => n.toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const format = (n: number) => n.toLocaleString(LOKAL, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     const [display, setDisplay] = useState(() => format(0));
 
     useEffect(() => {
@@ -423,7 +413,7 @@ export function Logo({
 /* ------------------------------------------------------------------ */
 export function Stars({ value, className }: { value: number; className?: string }) {
     return (
-        <span className={cn('inline-flex gap-0.5', className)} role="img" aria-label={`Rating ${value} dari 5`}>
+        <span className={cn('inline-flex gap-0.5', className)} role="img" aria-label={tr('Rating {0} dari 5', value)}>
             {Array.from({ length: 5 }, (_, i) => (
                 <svg key={i} viewBox="0 0 20 20" className={cn('size-4', i < Math.round(value) ? 'text-sun-400' : 'text-stone-300')} fill="currentColor" aria-hidden>
                     <path d="m10 1.6 2.6 5.3 5.8.85-4.2 4.1 1 5.8L10 14.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85L10 1.6Z" />
@@ -431,4 +421,9 @@ export function Stars({ value, className }: { value: number; className?: string 
             ))}
         </span>
     );
+}
+
+/** Ikon tombol tanya: logo WhatsApp bila nomornya diisi, selain itu gelembung pesan biasa. */
+export function IkonTanya({ wa, className }: IconProps & { wa: boolean }) {
+    return wa ? <WhatsappIcon className={className} /> : <MessageCircle className={className} aria-hidden />;
 }

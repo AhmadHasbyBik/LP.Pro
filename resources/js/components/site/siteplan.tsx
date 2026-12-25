@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { fasilitasDariGaleri, namaPendek, parseSpek } from '@/lib/spesifikasi';
+import { bagian, LOKAL, tr } from '@/lib/i18n';
 import { cn, EASE, formatHarga } from '@/lib/utils';
 import type { PortfolioItem, Service, Site } from '@/types';
 import { Img, Reveal, SectionLabel, WordReveal } from './primitives';
@@ -284,7 +285,7 @@ function MapArt({ spots, active, hover, show }: { spots: Spot[]; active: string;
                 <path d="M0 -22 L7 4 L0 0 L-7 4 Z" fill="#1d4b37" />
                 <path d="M0 22 L7 -4 L0 0 L-7 -4 Z" fill="#a9bf9b" />
                 <text y="-34" textAnchor="middle" fontSize="13" fontWeight="700" fill="#45413a">
-                    U
+                    {tr('U')}
                 </text>
             </g>
         </svg>
@@ -299,9 +300,9 @@ function Detail({ spot, site }: { spot: Spot; site: Site }) {
         const { service } = spot;
         const spek = parseSpek(service);
         const facts = [
-            spek.lt !== null && ['Luas tanah', `${spek.lt} m²`],
-            spek.lb !== null && ['Luas bangunan', `${spek.lb} m²`],
-            (spek.kt !== null || spek.km !== null) && ['Kamar', [spek.kt !== null && `${spek.kt} KT`, spek.km !== null && `${spek.km} KM`].filter(Boolean).join(' · ')],
+            spek.lt !== null && [tr('Luas tanah'), tr('{0} m²', spek.lt.toLocaleString(LOKAL))],
+            spek.lb !== null && [tr('Luas bangunan'), tr('{0} m²', spek.lb.toLocaleString(LOKAL))],
+            (spek.kt !== null || spek.km !== null) && [tr('Kamar'), [spek.kt !== null && tr('{0} KT', spek.kt), spek.km !== null && tr('{0} KM', spek.km)].filter(Boolean).join(' · ')],
         ].filter(Boolean) as [string, string][];
 
         return (
@@ -311,11 +312,11 @@ function Detail({ spot, site }: { spot: Spot; site: Site }) {
                     <span className="absolute bottom-3 left-3 grid size-9 place-items-center rounded-xl bg-sun-400 text-sm font-bold text-night-950">{spot.letter}</span>
                     {service.featured && (
                         <span className="absolute right-3 bottom-3 rounded-lg bg-night-950/80 px-2.5 py-1 text-[0.7rem] font-bold tracking-wide text-sun-300 uppercase backdrop-blur">
-                            Paling diminati
+                            {tr('Paling diminati')}
                         </span>
                     )}
                 </div>
-                <p className="mt-5 text-[0.72rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">Tipe unit</p>
+                <p className="mt-5 text-[0.72rem] font-semibold tracking-[0.16em] text-sun-300 uppercase">{tr('Tipe unit')}</p>
                 <h3 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-stone-50">{service.title}</h3>
                 {service.summary && <p className="mt-2 line-clamp-3 text-[0.94rem] leading-relaxed text-stone-300">{service.summary}</p>}
                 {facts.length > 0 && (
@@ -330,8 +331,8 @@ function Detail({ spot, site }: { spot: Spot; site: Site }) {
                 )}
                 <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-stone-50/10 pt-5">
                     <div>
-                        <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-stone-400 uppercase">{service.priceFrom ? 'Harga mulai' : 'Harga'}</p>
-                        <p className="mt-1 text-[1.6rem] leading-none font-bold tracking-[-0.04em] text-stone-50">{service.priceFrom ? formatHarga(service.priceFrom) : 'Hubungi kami'}</p>
+                        <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-stone-400 uppercase">{service.priceFrom ? tr('Harga mulai') : tr('Harga')}</p>
+                        <p className="mt-1 text-[1.6rem] leading-none font-bold tracking-[-0.04em] text-stone-50">{service.priceFrom ? formatHarga(service.priceFrom) : tr('Hubungi kami')}</p>
                     </div>
                     <UnitActions service={service} site={site} tone="light" />
                 </div>
@@ -423,19 +424,19 @@ export function SitePlan({ services, portfolio, site }: { services: Service[]; p
     const facilitySpots = spots.filter((s) => s.kind === 'fasilitas');
 
     return (
-        <section id="peta-kawasan" aria-labelledby="peta-title" className="section-y siteplan-light relative overflow-hidden bg-night-950 text-stone-50">
+        <section id={bagian('peta-kawasan')} aria-labelledby="peta-title" className="section-y siteplan-light relative overflow-hidden bg-night-950 text-stone-50">
             <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[60rem] -translate-x-1/2 rounded-full bg-pine-700/30 blur-[120px]" />
             <div className="container-x relative">
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                     <div className="lg:col-span-7">
                         <SectionLabel index="02" tone="light">
-                            Peta kawasan
+                            {tr('Peta kawasan')}
                         </SectionLabel>
-                        <WordReveal id="peta-title" text="Kenali setiap sudut kawasan dari satu peta." highlight="sudut" highlightClassName="text-sun-300" className="mt-6 font-display text-display-md text-stone-50" />
+                        <WordReveal id="peta-title" text={tr('Kenali setiap sudut kawasan dari satu peta.')} highlight={tr('sudut')} highlightClassName="text-sun-300" className="mt-6 font-display text-display-md text-stone-50" />
                     </div>
                     <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
                         <p className="text-stone-300">
-                            Klik blok tipe unit atau titik fasilitas untuk melihat foto, spesifikasi, dan harganya. Peta ini ilustrasi; posisi kavling pasti ditunjukkan di siteplan resmi saat survei.
+                            {tr('Klik blok tipe unit atau titik fasilitas untuk melihat foto, spesifikasi, dan harganya. Peta ini ilustrasi; posisi kavling pasti ditunjukkan di siteplan resmi saat survei.')}
                         </p>
                     </Reveal>
                 </div>
@@ -447,7 +448,7 @@ export function SitePlan({ services, portfolio, site }: { services: Service[]; p
                             <div
                                 ref={mapRef}
                                 role="group"
-                                aria-label="Peta kawasan interaktif. Gunakan tombol panah untuk berpindah titik."
+                                aria-label={tr('Peta kawasan interaktif. Gunakan tombol panah untuk berpindah titik.')}
                                 className="relative aspect-[1200/760] min-w-[42rem] overflow-hidden rounded-[1.75rem] shadow-[0_40px_90px_-40px_rgb(0_0_0/0.8)] ring-1 ring-stone-50/10 sm:min-w-0"
                             >
                                 <MapArt spots={spots} active={active} hover={hover} show={mapInView} />
@@ -464,7 +465,7 @@ export function SitePlan({ services, portfolio, site }: { services: Service[]; p
                                             type="button"
                                             aria-pressed={isActive}
                                             aria-controls="peta-detail"
-                                            aria-label={spot.kind === 'unit' ? `Blok ${spot.letter}: ${spot.service.title}` : `Fasilitas: ${spot.label}`}
+                                            aria-label={spot.kind === 'unit' ? tr('Blok {0}: {1}', spot.letter, spot.service.title) : tr('Fasilitas: {0}', spot.label)}
                                             onClick={() => setActive(spot.key)}
                                             onKeyDown={onPinKey}
                                             onPointerEnter={() => setHover(spot.key)}
@@ -504,14 +505,14 @@ export function SitePlan({ services, portfolio, site }: { services: Service[]; p
                             </div>
                         </div>
                         <p className="mt-3 flex items-center gap-2 text-xs text-stone-400 sm:hidden">
-                            <Hand className="size-3.5" aria-hidden /> Geser peta ke kiri atau kanan
+                            <Hand className="size-3.5" aria-hidden />{' '}{tr('Geser peta ke kiri atau kanan')}
                         </p>
 
                         {/* Legenda = pilihan cepat */}
                         <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
                             {[
-                                ['Tipe unit', unitSpots],
-                                ['Fasilitas', facilitySpots],
+                                [tr('Tipe unit'), unitSpots],
+                                [tr('Fasilitas'), facilitySpots],
                             ].map(([title, list]) =>
                                 (list as Spot[]).length ? (
                                     <div key={title as string} className="min-w-0 max-w-full">
@@ -554,10 +555,10 @@ export function SitePlan({ services, portfolio, site }: { services: Service[]; p
                                     </span>
                                 </p>
                                 <div className="flex gap-1.5">
-                                    <button type="button" onClick={() => go(-1)} aria-label="Titik sebelumnya" className="grid size-9 place-items-center rounded-xl text-stone-200 ring-1 ring-stone-50/15 transition-colors hover:bg-stone-50/10">
+                                    <button type="button" onClick={() => go(-1)} aria-label={tr('Titik sebelumnya')} className="grid size-9 place-items-center rounded-xl text-stone-200 ring-1 ring-stone-50/15 transition-colors hover:bg-stone-50/10">
                                         <ChevronLeft className="size-4" aria-hidden />
                                     </button>
-                                    <button type="button" onClick={() => go(1)} aria-label="Titik berikutnya" className="grid size-9 place-items-center rounded-xl text-stone-200 ring-1 ring-stone-50/15 transition-colors hover:bg-stone-50/10">
+                                    <button type="button" onClick={() => go(1)} aria-label={tr('Titik berikutnya')} className="grid size-9 place-items-center rounded-xl text-stone-200 ring-1 ring-stone-50/15 transition-colors hover:bg-stone-50/10">
                                         <ChevronRight className="size-4" aria-hidden />
                                     </button>
                                 </div>

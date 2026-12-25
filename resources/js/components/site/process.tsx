@@ -1,6 +1,7 @@
 import { m, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
+import { bagian, tr } from '@/lib/i18n';
 import { EASE } from '@/lib/utils';
 import type { ProcessStep } from '@/types';
 import { Reveal, SectionLabel, WordReveal } from './primitives';
@@ -13,23 +14,23 @@ export function Process({ steps }: { steps: ProcessStep[] }) {
     if (!steps.length) return null;
 
     return (
-        <section id="cara-membeli" aria-labelledby="cara-membeli-title" className="section-y relative bg-stone-100">
+        <section id={bagian('cara-membeli')} aria-labelledby="cara-membeli-title" className="section-y relative bg-stone-100">
             <div className="container-x grid gap-14 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                     <div className="lg:sticky lg:top-32">
-                        <SectionLabel index="06">Cara membeli</SectionLabel>
+                        <SectionLabel index="06">{tr('Cara membeli')}</SectionLabel>
                         <WordReveal
                             id="cara-membeli-title"
-                            text="Dari survei sampai terima kunci, didampingi di setiap langkah."
-                            highlight="didampingi"
+                            text={tr('Dari survei sampai terima kunci, didampingi di setiap langkah.')}
+                            highlight={tr('didampingi')}
                             className="mt-6 font-display text-display-md text-stone-900"
                         />
                         <Reveal delay={0.1}>
                             <p className="mt-6 max-w-md text-stone-600">
-                                Satu marketing in-house mendampingi Anda dari kunjungan pertama, pengajuan KPR, sampai serah terima. Semua biaya ditulis di awal, tanpa biaya tambahan di tengah jalan.
+                                {tr('Satu marketing in-house mendampingi Anda dari kunjungan pertama, pengajuan KPR, sampai serah terima. Semua biaya ditulis di awal, tanpa biaya tambahan di tengah jalan.')}
                             </p>
-                            <a href="#kontak" className="group mt-8 inline-flex items-center gap-2 border-b-2 border-stone-300 pb-1 font-semibold text-stone-900 transition-colors hover:border-pine-500 hover:text-pine-700">
-                                Jadwalkan survei lokasi
+                            <a href={`#${bagian('kontak')}`} className="group mt-8 inline-flex items-center gap-2 border-b-2 border-stone-300 pb-1 font-semibold text-stone-900 transition-colors hover:border-pine-500 hover:text-pine-700">
+                                {tr('Jadwalkan survei lokasi')}
                                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden />
                             </a>
                         </Reveal>
