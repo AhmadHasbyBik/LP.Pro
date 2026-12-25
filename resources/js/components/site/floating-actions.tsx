@@ -47,7 +47,7 @@ export function FloatingActions({ site }: { site: Site }) {
                         rel="noopener"
                         onClick={() => trackWhatsapp('floating_button')}
                         aria-label={`Chat WhatsApp dengan ${site.name}`}
-                        className="group pointer-events-auto flex items-center gap-3 rounded-full bg-ink-900 py-2 pr-2 pl-2 text-stone-50 shadow-[0_18px_40px_-14px_rgb(20_26_22/0.7)] sm:pl-5"
+                        className="group pointer-events-auto flex items-center gap-3 rounded-full bg-ink-900 py-2 pr-2 pl-2 text-stone-50 shadow-[0_18px_40px_-14px_rgb(22_21_20/0.7)] sm:pl-5"
                         initial={{ opacity: 0, y: 16, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 16, scale: 0.9 }}

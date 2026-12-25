@@ -13,7 +13,7 @@ template agensi: banyak ruang kosong, garis tegas, material alami.
 | Peran | Nama token | Nilai kunci | Dipakai untuk |
 | --- | --- | --- | --- |
 | Primer | `clay` (terakota) | 500 `#a9482a`, 600 `#8f3a21` | Tombol utama, sorotan judul, garis proses |
-| Sekunder | `ink` (hijau tinta) | 800 `#243029`, 950 `#141a16` | Section gelap, footer, teks besar di latar terang |
+| Sekunder | `ink` (grafit hangat) | 800 `#2a2724`, 950 `#161514` | Section gelap, footer, teks besar di latar terang |
 | Aksen | `brass` (kuningan) | 300 `#dcc18e`, 400 `#c9a15b` | Detail kecil: nomor, garis tipis, badge di latar gelap |
 | Netral | `stone` hangat 50–900 | 50 `#faf7f2` … 900 `#1c1a17` | Latar halaman, teks isi, garis pembatas |
 

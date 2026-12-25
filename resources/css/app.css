@@ -23,15 +23,15 @@
     --color-clay-800: #552315;
     --color-clay-900: #3a180e;
 
-    /* Sekunder: hijau tinta */
-    --color-ink-50: #eef2ef;
-    --color-ink-100: #d5dfd8;
-    --color-ink-300: #8ba595;
-    --color-ink-500: #3f6b4e;
-    --color-ink-700: #2c3a31;
-    --color-ink-800: #243029;
-    --color-ink-900: #1e2a23;
-    --color-ink-950: #141a16;
+    /* Sekunder: grafit hangat (arang, beton) */
+    --color-ink-50: #f1efec;
+    --color-ink-100: #e0dcd6;
+    --color-ink-300: #a69d92;
+    --color-ink-500: #6b6157;
+    --color-ink-700: #36322e;
+    --color-ink-800: #2a2724;
+    --color-ink-900: #201e1c;
+    --color-ink-950: #161514;
 
     /* Aksen: kuningan */
     --color-brass-200: #ecdcbb;

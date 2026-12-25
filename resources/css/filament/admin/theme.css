@@ -7,7 +7,7 @@
 /* ——— Branding Lawang di panel admin ——— */
 :root {
     --lawang-clay: #a9482a;
-    --lawang-ink: #1e2a23;
+    --lawang-ink: #201e1c;
     --lawang-brass: #c9a15b;
     --lawang-stone: #faf7f2;
 }
@@ -44,7 +44,7 @@
 .dark .fi-simple-layout {
     background:
         radial-gradient(60rem 40rem at 110% -10%, rgb(169 72 42 / 0.22), transparent 60%),
-        #141a16;
+        #161514;
 }
 .fi-simple-main {
     border-radius: 1.25rem;
